@@ -1,0 +1,7 @@
+replays/*.json
+!replays/.gitkeep
+agent-data/runtime/*
+agent-data/strategies/*
+!agent-data/runtime/.gitkeep
+!agent-data/strategies/.gitkeep
+vendor/*.tgz

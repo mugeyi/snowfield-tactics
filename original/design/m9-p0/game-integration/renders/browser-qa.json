@@ -1,0 +1,368 @@
+{
+  "generatedAt": "2026-12-10T12:30:37.256Z",
+  "screenshots": {
+    "idle": "./design\\m9-p0\\game-integration\\renders\\blue-red-idle.png",
+    "walk": "./design\\m9-p0\\game-integration\\renders\\walk.png",
+    "run": "./design\\m9-p0\\game-integration\\renders\\run.png",
+    "attack": "./design\\m9-p0\\game-integration\\renders\\attack.png",
+    "death": "./design\\m9-p0\\game-integration\\renders\\death.png",
+    "replay": "./design\\m9-p0\\game-integration\\renders\\replay-jump-attack.png",
+    "multiUnitCombat": "./design\\m9-p0\\game-integration\\renders\\multi-unit-combat.png"
+  },
+  "diagnostics": {
+    "status": "ready",
+    "error": null,
+    "loadCount": 1,
+    "url": "/design/m9-p0/character-animation/standard_infantry_animated.glb",
+    "source": "standard_infantry_animated.glb",
+    "scale": 0.72,
+    "clips": [
+      "Attack",
+      "Block",
+      "Death",
+      "Idle",
+      "Run",
+      "Walk"
+    ],
+    "materialNames": [
+      "BlueTeam_Armor",
+      "BlueTeam_Body",
+      "Infantry_Joint_Dark",
+      "Infantry_Metal",
+      "Infantry_Shield_Face",
+      "Infantry_Sword_Grip"
+    ],
+    "materialVariantCount": 4,
+    "restBounds": {
+      "min": [
+        -0.690000049850942,
+        4.2524127933744215e-8,
+        -0.164000004529953
+      ],
+      "max": [
+        0.520000014468711,
+        1.7179999351501465,
+        0.279999935981431
+      ],
+      "dimensions": [
+        1.2100000643196531,
+        1.7179998926260185,
+        0.44399994051138403
+      ]
+    },
+    "registeredUnits": 8,
+    "readyUnits": 8,
+    "activeAnimationControllers": 8,
+    "blockConnected": false,
+    "gaitReference": {
+      "walkMetersPerSecond": 0.468276630748402,
+      "runMetersPerSecond": 0.7536942064762115,
+      "walkPlaybackRange": [
+        0.75,
+        2.4
+      ],
+      "runPlaybackRange": [
+        0.85,
+        2.7
+      ],
+      "idleSpeed": 0.12,
+      "walkRunBlend": [
+        2.55,
+        2.9
+      ]
+    }
+  },
+  "skeletonIndependence": {
+    "player": "ad8ceee4-3d37-4e3f-906e-bf037e89c924",
+    "enemy": "3be4ca75-db38-4449-bb6f-78f1f1ea5536"
+  },
+  "factionMaterials": {
+    "blue": {
+      "name": "BlueTeam_Armor",
+      "uuid": "5bccf653-3dd1-421a-9dcb-72d3e6e49259",
+      "color": "6189aa"
+    },
+    "red": {
+      "name": "BlueTeam_Armor",
+      "uuid": "a42a5500-2ac4-473c-ae90-2472396fbf5c",
+      "color": "8f352c"
+    }
+  },
+  "idlePresentation": {
+    "blue": {
+      "id": 11,
+      "side": "player",
+      "type": "sword",
+      "position": {
+        "x": -0.9,
+        "z": 0
+      },
+      "visualVisible": true,
+      "visualPosition": {
+        "x": -0.9,
+        "y": 0,
+        "z": 0
+      },
+      "visualScale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "modelVisible": true,
+      "modelScale": 0.72,
+      "ready": true,
+      "state": "Idle",
+      "sample": {
+        "time": 0.03333333333333333,
+        "speed": 0,
+        "state": "Idle",
+        "weights": {
+          "Idle": 1,
+          "Walk": 0,
+          "Run": 0,
+          "Attack": 0,
+          "Block": 0,
+          "Death": 0
+        },
+        "actionTimes": {
+          "Idle": 0.0333,
+          "Walk": 0.025,
+          "Run": 0.0283,
+          "Attack": 1,
+          "Block": 0.0333,
+          "Death": 1.5
+        },
+        "walkRate": 0.75,
+        "runRate": 0.85
+      },
+      "skeletonRootId": "ad8ceee4-3d37-4e3f-906e-bf037e89c924",
+      "materials": [
+        {
+          "name": "BlueTeam_Armor",
+          "uuid": "5bccf653-3dd1-421a-9dcb-72d3e6e49259",
+          "color": "6189aa"
+        },
+        {
+          "name": "BlueTeam_Body",
+          "uuid": "436c6d2b-e8e1-4704-a60a-56c051e5e3c7",
+          "color": "97b3cd"
+        },
+        {
+          "name": "Infantry_Joint_Dark",
+          "uuid": "cc1169fb-4f62-4f02-901b-071c3563d7f1",
+          "color": "4d5761"
+        },
+        {
+          "name": "Infantry_Metal",
+          "uuid": "e21e0a22-514c-48da-926a-c02a8e115af7",
+          "color": "dde3ea"
+        },
+        {
+          "name": "Infantry_Shield_Face",
+          "uuid": "df8b70b2-2a65-4430-a585-aa6dbd3f14cb",
+          "color": "c2cbd4"
+        },
+        {
+          "name": "Infantry_Sword_Grip",
+          "uuid": "3b7b5941-5c50-4dc3-8454-f45f38426fad",
+          "color": "6f6155"
+        }
+      ],
+      "presentation": {
+        "attackStartedAt": null,
+        "deathStartedAt": null,
+        "attackSequence": 0,
+        "blockActive": false
+      }
+    },
+    "red": {
+      "id": 36,
+      "side": "enemy",
+      "type": "sword",
+      "position": {
+        "x": 0.9,
+        "z": 0
+      },
+      "visualVisible": true,
+      "visualPosition": {
+        "x": 0.9,
+        "y": 0,
+        "z": 0
+      },
+      "visualScale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "modelVisible": true,
+      "modelScale": 0.72,
+      "ready": true,
+      "state": "Idle",
+      "sample": {
+        "time": 0.03333333333333333,
+        "speed": 0,
+        "state": "Idle",
+        "weights": {
+          "Idle": 1,
+          "Walk": 0,
+          "Run": 0,
+          "Attack": 0,
+          "Block": 0,
+          "Death": 0
+        },
+        "actionTimes": {
+          "Idle": 0.0333,
+          "Walk": 0.025,
+          "Run": 0.0283,
+          "Attack": 1,
+          "Block": 0.0333,
+          "Death": 1.5
+        },
+        "walkRate": 0.75,
+        "runRate": 0.85
+      },
+      "skeletonRootId": "3be4ca75-db38-4449-bb6f-78f1f1ea5536",
+      "materials": [
+        {
+          "name": "BlueTeam_Armor",
+          "uuid": "a42a5500-2ac4-473c-ae90-2472396fbf5c",
+          "color": "8f352c"
+        },
+        {
+          "name": "BlueTeam_Body",
+          "uuid": "10938b98-5ede-42aa-87c5-bd983bd32d25",
+          "color": "64362f"
+        },
+        {
+          "name": "Infantry_Joint_Dark",
+          "uuid": "cc1169fb-4f62-4f02-901b-071c3563d7f1",
+          "color": "4d5761"
+        },
+        {
+          "name": "Infantry_Metal",
+          "uuid": "e21e0a22-514c-48da-926a-c02a8e115af7",
+          "color": "dde3ea"
+        },
+        {
+          "name": "Infantry_Shield_Face",
+          "uuid": "df8b70b2-2a65-4430-a585-aa6dbd3f14cb",
+          "color": "c2cbd4"
+        },
+        {
+          "name": "Infantry_Sword_Grip",
+          "uuid": "3b7b5941-5c50-4dc3-8454-f45f38426fad",
+          "color": "6f6155"
+        }
+      ],
+      "presentation": {
+        "attackStartedAt": null,
+        "deathStartedAt": null,
+        "attackSequence": 0,
+        "blockActive": false
+      }
+    }
+  },
+  "pauseFrozenAt": 0.0333,
+  "attackEvents": [
+    {
+      "type": "attack",
+      "time": 1.167,
+      "tick": 35,
+      "side": "player",
+      "unitId": 11,
+      "unitType": "sword",
+      "targetId": 36,
+      "attackSequence": 1,
+      "startedAt": 1.167,
+      "hitAt": 1.277
+    },
+    {
+      "type": "attack",
+      "time": 1.167,
+      "tick": 35,
+      "side": "enemy",
+      "unitId": 36,
+      "unitType": "sword",
+      "targetId": 11,
+      "attackSequence": 1,
+      "startedAt": 1.167,
+      "hitAt": 1.277
+    }
+  ],
+  "deathEvents": [
+    {
+      "type": "death",
+      "time": 1.833,
+      "tick": 55,
+      "side": "enemy",
+      "unitId": 36,
+      "unitType": "sword",
+      "killerId": null
+    }
+  ],
+  "replayRepeatSampleStable": true,
+  "finalRenderingState": {
+    "status": "ready",
+    "error": null,
+    "loadCount": 1,
+    "url": "/design/m9-p0/character-animation/standard_infantry_animated.glb",
+    "source": "standard_infantry_animated.glb",
+    "scale": 0.72,
+    "clips": [
+      "Attack",
+      "Block",
+      "Death",
+      "Idle",
+      "Run",
+      "Walk"
+    ],
+    "materialNames": [
+      "BlueTeam_Armor",
+      "BlueTeam_Body",
+      "Infantry_Joint_Dark",
+      "Infantry_Metal",
+      "Infantry_Shield_Face",
+      "Infantry_Sword_Grip"
+    ],
+    "materialVariantCount": 4,
+    "restBounds": {
+      "min": [
+        -0.690000049850942,
+        4.2524127933744215e-8,
+        -0.164000004529953
+      ],
+      "max": [
+        0.520000014468711,
+        1.7179999351501465,
+        0.279999935981431
+      ],
+      "dimensions": [
+        1.2100000643196531,
+        1.7179998926260185,
+        0.44399994051138403
+      ]
+    },
+    "registeredUnits": 8,
+    "readyUnits": 8,
+    "activeAnimationControllers": 8,
+    "blockConnected": false,
+    "gaitReference": {
+      "walkMetersPerSecond": 0.468276630748402,
+      "runMetersPerSecond": 0.7536942064762115,
+      "walkPlaybackRange": [
+        0.75,
+        2.4
+      ],
+      "runPlaybackRange": [
+        0.85,
+        2.7
+      ],
+      "idleSpeed": 0.12,
+      "walkRunBlend": [
+        2.55,
+        2.9
+      ]
+    }
+  },
+  "browserErrors": []
+}

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f3" />
+    <title>雪原兵符 · Snowfield Tactics</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="battlefield" aria-label="三维雪原战场"></canvas>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <header class="brand-bar">
+        <button class="brand" id="brand-button" type="button" aria-label="返回编军">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+          <span>
+            <strong>雪原兵符</strong>
+            <small>SNOWFIELD / V0.6.0</small>
+          </span>
+        </button>
+        <div class="battle-stamp" id="battle-stamp" hidden>
+          <span id="battle-clock">00:00</span>
+          <i></i>
+          <span id="weather-label">无风 · 能见度 100%</span>
+        </div>
+        <div class="brand-actions">
+          <span class="api-pill" id="api-pill" title="Agent 命令桥接状态">
+            <i></i>
+            <span>本地接口</span>
+          </span>
+          <button class="text-button history-entry" id="agent-center-button" type="button">Agent</button>
+          <a class="text-button history-entry" href="/replay.html">实验复盘</a>
+          <button class="text-button history-entry" id="replay-library-button" type="button">战录</button>
+          <button class="icon-button" id="help-button" type="button" aria-label="操作说明">?</button>
+        </div>
+      </header>
+
+      <section class="deployment" id="deployment">
+        <div class="deployment-heading">
+          <p class="eyebrow">BATTLE CONSTRUCTION / 战前编军</p>
+          <div class="heading-row">
+            <div>
+              <h1>白地相逢，唯余兵锋。</h1>
+              <p class="heading-note">配军、择阵、上马。你只决定去向，刀剑会自己找到敌人。</p>
+            </div>
+            <div class="budget-editor">
+              <label for="budget-input">单方军费</label>
+              <div class="budget-input-wrap">
+                <span>¤</span>
+                <input id="budget-input" type="number" min="800" max="5000" step="100" value="2000" />
+              </div>
+              <small>双方各自使用同等军费</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="deployment-grid">
+          <aside class="army-builder player-builder" aria-label="我方编军">
+            <div class="panel-title">
+              <div>
+                <span class="side-sigil player-sigil"></span>
+                <strong>玄甲军</strong>
+              </div>
+              <span class="live-total" id="player-live-total">¤ 0</span>
+            </div>
+            <div class="budget-track" aria-hidden="true">
+              <span id="player-budget-fill"></span>
+            </div>
+            <div class="roster" id="player-roster"></div>
+            <div class="builder-footer">
+              <span>剩余 <strong id="player-remaining">¤ 0</strong></span>
+              <button class="text-button" id="balanced-army" type="button">均衡配军</button>
+            </div>
+          </aside>
+
+          <section class="formation-space" aria-label="阵型预览">
+            <div class="formation-caption">
+              <span>战场示意</span>
+              <span>敌方在上 · 我方在下</span>
+            </div>
+            <div class="formation-field" id="formation-field" aria-label="两军阵型预览">
+              <div class="formation-line enemy-line" id="enemy-line"></div>
+              <div class="formation-axis">
+                <span>敌阵</span>
+                <i></i>
+                <span>中军</span>
+                <i></i>
+                <span>我阵</span>
+              </div>
+              <div class="formation-line player-line" id="player-line"></div>
+              <div class="commander-token player-commander" title="我方主帅">
+                <i></i>
+                帅
+              </div>
+            </div>
+            <div class="formation-legend">
+              <span><i class="legend-spear"></i>长枪</span>
+              <span><i class="legend-sword"></i>刀盾</span>
+              <span><i class="legend-archer"></i>弓手</span>
+              <span><i class="legend-cavalry"></i>骑兵</span>
+            </div>
+          </section>
+
+          <aside class="army-builder enemy-builder" aria-label="敌方编军">
+            <div class="panel-title">
+              <div>
+                <span class="side-sigil enemy-sigil"></span>
+                <strong>赤烬军</strong>
+              </div>
+              <button class="text-button" id="reroll-enemy" type="button">重排敌阵 ↻</button>
+            </div>
+            <div class="budget-track enemy-track" aria-hidden="true">
+              <span id="enemy-budget-fill"></span>
+            </div>
+            <div class="enemy-summary" id="enemy-summary"></div>
+            <div class="enemy-doctrine">
+              <span>统御方式</span>
+              <strong id="enemy-doctrine-label">赤烬中军 · 自适应</strong>
+            </div>
+            <div class="agent-callout">
+              <div class="agent-glyph" aria-hidden="true">///</div>
+              <div>
+                <strong>留给 Agent 的军令台</strong>
+                <p>开战后可切换为外部控制。任何能发送 HTTP 请求的 Agent 都能读取战况、下达军令或接管整场作战。</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="deployment-footer">
+          <div class="tips">
+            <span><kbd>WASD</kbd> 纵马</span>
+            <span><kbd>右键</kbd> 观察</span>
+            <span><kbd>1–6</kbd> 军令</span>
+          </div>
+          <button class="battle-button" id="start-battle" type="button">
+            <span>列阵开战</span>
+            <small>ENGAGE</small>
+          </button>
+        </footer>
+      </section>
+
+      <div class="game-hud" id="game-hud" hidden>
+        <div class="army-score player-score">
+          <div>
+            <span class="side-sigil player-sigil"></span>
+            <strong>玄甲军</strong>
+            <b id="player-count">0</b>
+          </div>
+          <div class="score-track"><span id="player-strength"></span></div>
+        </div>
+        <div class="clash-mark" aria-hidden="true">
+          <i></i>
+          <span>×</span>
+          <i></i>
+        </div>
+        <div class="army-score enemy-score">
+          <div>
+            <b id="enemy-count">0</b>
+            <strong>赤烬军</strong>
+            <span class="side-sigil enemy-sigil"></span>
+          </div>
+          <div class="score-track"><span id="enemy-strength"></span></div>
+        </div>
+
+        <aside class="intel-panel">
+          <div class="panel-kicker">COMMAND / AGENT</div>
+          <div class="intel-row">
+            <span>敌阵统御</span>
+            <div class="mode-switch" id="enemy-mode-switch">
+              <button class="active" type="button" data-mode="cpu">电脑</button>
+              <button type="button" data-mode="external">API</button>
+            </div>
+          </div>
+          <div class="intel-row">
+            <span>我方军令</span>
+            <div class="mode-switch" id="player-mode-switch">
+              <button class="active" type="button" data-mode="manual">手令</button>
+              <button type="button" data-mode="cpu">电脑</button>
+              <button type="button" data-mode="external">托管</button>
+            </div>
+          </div>
+          <div class="agent-bindings">
+            <div class="agent-binding" data-agent-side="player">
+              <div>
+                <span>我方 Agent</span>
+                <select id="player-agent-select" aria-label="绑定我方 Agent" disabled>
+                  <option value="">未绑定</option>
+                </select>
+              </div>
+              <small id="player-agent-status">等待外部接管</small>
+            </div>
+            <div class="agent-binding" data-agent-side="enemy">
+              <div>
+                <span>敌方 Agent</span>
+                <select id="enemy-agent-select" aria-label="绑定敌方 Agent" disabled>
+                  <option value="">未绑定</option>
+                </select>
+              </div>
+              <small id="enemy-agent-status">等待外部接管</small>
+            </div>
+          </div>
+          <p class="intel-note" id="enemy-ai-note">中军正在观察两翼与接敌距离。</p>
+        </aside>
+
+        <section class="camera-toolbar" aria-label="镜头模式">
+          <span>镜头</span>
+          <div class="mode-switch" id="camera-mode-switch">
+            <button class="active" type="button" data-camera-mode="commander">主帅</button>
+            <button type="button" data-camera-mode="free">自由</button>
+            <button type="button" data-camera-mode="selection">选中部队</button>
+          </div>
+          <small id="camera-mode-label">跟随主帅</small>
+        </section>
+
+        <aside class="selection-panel" id="selection-panel" hidden>
+          <div class="panel-kicker">SELECTION / 临时编队</div>
+          <div class="selection-heading">
+            <strong id="selection-count">选中 0 人</strong>
+            <span id="selection-types">无</span>
+          </div>
+          <div class="selection-details">
+            <span>命令：<b id="selection-order">无</b></span>
+            <span>阵型：<b id="selection-formation">横列</b></span>
+            <span>中心：<b id="selection-center">—</b></span>
+          </div>
+          <div class="formation-slots">
+            <span>编队</span>
+            <button type="button" data-formation-slot="1">1</button>
+            <button type="button" data-formation-slot="2">2</button>
+            <button type="button" data-formation-slot="3">3</button>
+            <button type="button" data-formation-slot="4">4</button>
+            <button type="button" id="save-selection-formation">保存</button>
+            <button type="button" id="dissolve-selection-formation">解散</button>
+          </div>
+          <div class="intervention-row">
+            <button type="button" id="intervention-toggle">临时人工接管</button>
+            <small id="intervention-state">当前为观察模式</small>
+          </div>
+        </aside>
+
+        <aside class="battle-log" id="battle-log" aria-live="polite">
+          <div class="log-head">
+            <span>战报</span>
+            <button class="tiny-button" id="log-toggle" type="button" aria-label="收起战报">—</button>
+          </div>
+          <div id="log-lines"></div>
+        </aside>
+
+        <section class="commander-status" id="commander-status">
+          <div class="commander-emblem">
+            <span class="horse-icon" aria-hidden="true"></span>
+          </div>
+          <div>
+            <span class="panel-kicker">YOU / 主帅</span>
+            <strong>谢无咎</strong>
+            <div class="commander-meter">
+              <span id="commander-health"></span>
+            </div>
+          </div>
+          <div class="commander-stat">
+            <span id="commander-hp-text">100 / 100</span>
+            <small>自动迎敌</small>
+          </div>
+        </section>
+
+        <nav class="command-dock" id="command-dock" aria-label="群体军令">
+          <button type="button" data-order="charge" data-group="infantry">
+            <kbd>1</kbd>
+            <span>步兵冲锋</span>
+            <small>CHARGE</small>
+          </button>
+          <button type="button" data-order="volley" data-group="archer">
+            <kbd>2</kbd>
+            <span>弓手齐射</span>
+            <small>VOLLEY</small>
+          </button>
+          <button type="button" data-order="hold" data-group="infantry">
+            <kbd>3</kbd>
+            <span>步兵坚守</span>
+            <small>HOLD</small>
+          </button>
+          <button type="button" data-order="flank" data-group="cavalry">
+            <kbd>4</kbd>
+            <span>骑兵侧击</span>
+            <small>FLANK</small>
+          </button>
+          <button type="button" data-order="follow" data-group="all">
+            <kbd>5</kbd>
+            <span>全军随我</span>
+            <small>FOLLOW</small>
+          </button>
+          <button type="button" data-order="regroup" data-group="all">
+            <kbd>6</kbd>
+            <span>重整阵线</span>
+            <small>FORM</small>
+          </button>
+        </nav>
+
+        <nav class="command-context" id="command-context" hidden aria-label="选中部队军令">
+          <div class="command-context-head">
+            <span>选中部队军令</span>
+            <small>点击需要地图目标的命令后，再点击战场；Esc 取消</small>
+          </div>
+          <div class="context-command-row">
+            <strong>移动</strong>
+            <button type="button" data-unit-command="move">移动到位置</button>
+            <button type="button" data-unit-command="advance">持续前进</button>
+            <button type="button" data-unit-command="attackMove">攻击前进</button>
+            <button type="button" data-unit-command="retreat">撤退</button>
+            <button type="button" data-unit-command="holdPosition">坚守</button>
+            <button type="button" data-unit-command="follow">跟随主帅</button>
+            <button type="button" data-unit-command="regroup">重新集结</button>
+          </div>
+          <div class="context-command-row">
+            <strong>战斗</strong>
+            <button type="button" data-unit-command="charge">冲锋</button>
+            <button type="button" data-unit-command="flank">侧翼包抄</button>
+            <button type="button" data-unit-command="focus">集中目标</button>
+            <button type="button" data-unit-command="pursue">追击</button>
+            <button type="button" data-unit-command="stopPursuit">停止追击</button>
+            <button type="button" data-unit-command="protect">保护友军</button>
+            <button type="button" data-unit-command="defendArea">防守区域</button>
+            <select id="priority-target-type" aria-label="优先兵种">
+              <option value="nearest">最近目标</option>
+              <option value="spear">长枪兵</option>
+              <option value="sword">刀盾兵</option>
+              <option value="archer">弓兵</option>
+              <option value="lancer">枪骑兵</option>
+              <option value="horsearcher">弓骑兵</option>
+            </select>
+            <button type="button" data-unit-command="prioritize">优先兵种</button>
+          </div>
+          <div class="context-command-row">
+            <strong>远程</strong>
+            <button type="button" data-unit-command="volley">区域齐射</button>
+            <button type="button" data-unit-command="fireAtWill">连续射击</button>
+            <button type="button" data-unit-command="ceasefire">停止射击</button>
+          </div>
+          <div class="context-command-row">
+            <strong>阵型</strong>
+            <button type="button" data-unit-formation="line">横列</button>
+            <button type="button" data-unit-formation="wedge">楔形</button>
+            <button type="button" data-unit-formation="square">方阵</button>
+            <button type="button" data-unit-formation="loose">散阵</button>
+          </div>
+        </nav>
+
+        <div class="selection-box" id="selection-box" hidden aria-hidden="true"></div>
+        <div class="target-command-banner" id="target-command-banner" hidden>
+          请选择战场目标 · Esc 取消
+        </div>
+
+        <div class="order-flash" id="order-flash" aria-live="assertive"></div>
+
+        <div class="map-tools">
+          <button class="icon-button" id="pause-button" type="button" aria-label="暂停">Ⅱ</button>
+          <span>滚轮缩放 · 右键拖拽观察</span>
+        </div>
+      </div>
+
+      <section class="result-screen" id="result-screen" hidden aria-live="assertive">
+        <div class="result-rule"></div>
+        <p class="eyebrow" id="result-eyebrow">BATTLE COMPLETE</p>
+        <h2 id="result-title">胜</h2>
+        <p id="result-subtitle">赤烬军主帅落马，敌军溃散。</p>
+        <div class="result-stats">
+          <div><span>用时</span><strong id="result-time">00:00</strong></div>
+          <div><span>我方折损</span><strong id="result-losses">0</strong></div>
+          <div><span>敌军折损</span><strong id="result-kills">0</strong></div>
+        </div>
+        <div class="result-actions">
+          <button class="ghost-button" id="return-deploy" type="button">重新编军</button>
+          <button class="ghost-button" id="replay-battle" type="button">战斗回放</button>
+          <button class="battle-button compact" id="rematch" type="button">
+            <span>同阵再战</span>
+            <small>AGAIN</small>
+          </button>
+        </div>
+        <div class="result-rule bottom"></div>
+      </section>
+
+      <div class="modal-backdrop" id="help-modal" hidden>
+        <section class="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <div class="sheet-head">
+            <div>
+              <p class="eyebrow">FIELD MANUAL</p>
+              <h2 id="help-title">马上手令</h2>
+            </div>
+            <button class="icon-button" id="close-help" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="help-grid">
+            <div>
+              <h3>行动</h3>
+              <p><kbd>W A S D</kbd> 移动主帅，<kbd>Shift</kbd> 冲刺。主帅靠近敌军后会自动拔刀，不需要点选攻击。</p>
+            </div>
+            <div>
+              <h3>视角</h3>
+              <p>按住鼠标右键旋转视角，滚轮拉近或推远。镜头始终追随主帅。</p>
+            </div>
+            <div>
+              <h3>军令</h3>
+              <p>数字键向全体步兵、弓兵或骑兵下达指令。军令改变群体意图，不会直接操纵每个士兵。</p>
+            </div>
+            <div>
+              <h3>Agent 接口</h3>
+              <p>运行 <code>node server.mjs</code> 后，V1 Agent 使用 <code>/api/agent/v1</code>；V2 Agent 可通过 <code>/api/agent/v2</code> 指挥具体 unitIds 和持久编队。</p>
+            </div>
+          </div>
+          <button class="battle-button compact" id="help-confirm" type="button">
+            <span>继续观战</span>
+            <small>CLOSE</small>
+          </button>
+        </section>
+      </div>
+
+      <div class="pause-veil" id="pause-veil" hidden>
+        <button type="button" id="resume-button">
+          <span>暂停</span>
+          <small>点击继续</small>
+        </button>
+      </div>
+
+      <section class="replay-hud" id="replay-hud" hidden aria-label="战斗回放控制">
+        <div class="replay-title">
+          <p class="eyebrow">BATTLE RECORD / 检查点插值回放</p>
+          <strong id="replay-time">00:00 / 00:00</strong>
+        </div>
+        <div class="replay-events" id="replay-events" aria-live="polite"></div>
+        <div class="replay-controls">
+          <button class="tiny-button replay-event-nav" id="replay-prev-event" type="button">‹ 事件</button>
+          <button class="icon-button" id="replay-play" type="button" aria-label="播放或暂停">Ⅱ</button>
+          <label>
+            <span class="sr-only">播放速度</span>
+            <select id="replay-speed">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+          <input id="replay-progress" type="range" min="0" max="1" value="0" step="1" aria-label="回放进度" />
+          <button class="tiny-button replay-event-nav" id="replay-next-event" type="button">事件 ›</button>
+          <button class="ghost-button" id="exit-replay" type="button">退出回放</button>
+        </div>
+      </section>
+
+      <div class="modal-backdrop" id="replay-library" hidden>
+        <section class="help-sheet replay-library-sheet" role="dialog" aria-modal="true" aria-labelledby="replay-library-title">
+          <div class="sheet-head">
+            <div>
+              <p class="eyebrow">BATTLE ARCHIVE / 历史战录</p>
+              <h2 id="replay-library-title">选择一场战斗</h2>
+            </div>
+            <button class="icon-button" id="close-replay-library" type="button" aria-label="关闭">×</button>
+          </div>
+          <div class="replay-library-list" id="replay-library-list">
+            <p class="text-muted">正在读取战录…</p>
+          </div>
+          <div class="replay-library-footer">
+            <small>回放使用记录的检查点帧和插值，不宣称从种子重新精确模拟。</small>
+            <button class="text-button" id="refresh-replay-library" type="button">刷新 ↻</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-backdrop agent-center-backdrop" id="agent-center" hidden>
+        <section class="agent-center-sheet" role="dialog" aria-modal="true" aria-labelledby="agent-center-title">
+          <div class="sheet-head agent-center-head">
+            <div>
+              <p class="eyebrow">LOCAL COMMAND / AGENT CONTROL</p>
+              <h2 id="agent-center-title">Agent 管理中心</h2>
+              <p class="agent-center-lead">上传策略、启动独立进程、绑定阵营并观察实时决策。</p>
+            </div>
+            <div class="agent-center-head-actions">
+              <span class="agent-local-badge"><i></i> 仅本机</span>
+              <button class="icon-button" id="close-agent-center" type="button" aria-label="关闭">×</button>
+            </div>
+          </div>
+
+          <div class="agent-center-status" id="agent-center-status" role="status" aria-live="polite">
+            正在连接本地管理服务…
+          </div>
+
+          <div class="agent-center-grid">
+            <section class="agent-admin-panel strategy-library-panel" aria-labelledby="strategy-library-title">
+              <div class="agent-panel-head">
+                <div>
+                  <span class="panel-kicker">01 / STRATEGIES</span>
+                  <h3 id="strategy-library-title">策略库</h3>
+                </div>
+                <button class="tiny-button" id="refresh-agent-center" type="button">刷新 ↻</button>
+              </div>
+              <form class="strategy-upload-form" id="strategy-upload-form">
+                <label>
+                  <span>上传 .mjs 策略</span>
+                  <input id="strategy-file" name="strategyFile" type="file" accept=".mjs,text/javascript" required />
+                </label>
+                <label>
+                  <span>Agent 协议</span>
+                  <select id="strategy-protocol-version">
+                    <option value="1" selected>V1 · 全局/兵种</option>
+                    <option value="2">V2 · 单位/编队</option>
+                  </select>
+                </label>
+                <button class="ghost-button compact-ghost" type="submit">上传到策略库</button>
+              </form>
+              <p class="agent-panel-note">上传只保存文件，不会启动。自定义 JavaScript 以本机 Node.js 权限运行，不是安全沙箱。</p>
+              <div class="strategy-list" id="strategy-list">
+                <p class="text-muted">正在读取策略…</p>
+              </div>
+              <input id="replace-strategy-file" type="file" accept=".mjs,text/javascript" hidden />
+            </section>
+
+            <section class="agent-admin-panel instance-panel" aria-labelledby="agent-instance-title">
+              <div class="agent-panel-head">
+                <div>
+                  <span class="panel-kicker">02 / PROCESSES</span>
+                  <h3 id="agent-instance-title">Agent 实例</h3>
+                </div>
+                <span class="agent-instance-count" id="agent-instance-count">0 运行中</span>
+              </div>
+              <form class="agent-start-form" id="agent-start-form">
+                <label>
+                  <span>策略</span>
+                  <select id="agent-strategy-select" required></select>
+                </label>
+                <label>
+                  <span>Agent ID</span>
+                  <input id="agent-id-input" type="text" maxlength="64" pattern="[A-Za-z0-9_.\-]+" required />
+                </label>
+                <label>
+                  <span>阵营</span>
+                  <select id="agent-side-select">
+                    <option value="player">我方</option>
+                    <option value="enemy">敌方</option>
+                  </select>
+                </label>
+                <label>
+                  <span>决策间隔</span>
+                  <select id="agent-decision-select">
+                    <option value="600">600 ms</option>
+                    <option value="900">900 ms</option>
+                    <option value="1200" selected>1200 ms</option>
+                    <option value="1800">1800 ms</option>
+                    <option value="2500">2500 ms</option>
+                  </select>
+                </label>
+                <button class="battle-button compact agent-start-button" type="submit">
+                  <span>启动 Agent</span>
+                  <small>SPAWN</small>
+                </button>
+              </form>
+              <div class="agent-instance-list" id="agent-instance-list">
+                <p class="text-muted">尚未启动 Agent。</p>
+              </div>
+            </section>
+
+            <section class="agent-admin-panel binding-panel" aria-labelledby="agent-binding-title">
+              <div class="agent-panel-head">
+                <div>
+                  <span class="panel-kicker">03 / SIDE BINDING</span>
+                  <h3 id="agent-binding-title">阵营绑定</h3>
+                </div>
+              </div>
+              <div class="agent-binding-manager">
+                <div class="binding-manager-row" data-bind-side="player">
+                  <span class="side-sigil player-sigil"></span>
+                  <div>
+                    <strong>玄甲军 · 我方</strong>
+                    <small id="player-binding-current">未绑定</small>
+                  </div>
+                  <select id="player-admin-agent-select" aria-label="选择我方 Agent">
+                    <option value="">选择运行中的 Agent</option>
+                  </select>
+                  <button class="ghost-button compact-ghost" type="button" data-bind-agent="player">绑定</button>
+                </div>
+                <div class="binding-manager-row" data-bind-side="enemy">
+                  <span class="side-sigil enemy-sigil"></span>
+                  <div>
+                    <strong>赤烬军 · 敌方</strong>
+                    <small id="enemy-binding-current">未绑定</small>
+                  </div>
+                  <select id="enemy-admin-agent-select" aria-label="选择敌方 Agent">
+                    <option value="">选择运行中的 Agent</option>
+                  </select>
+                  <button class="ghost-button compact-ghost" type="button" data-bind-agent="enemy">绑定</button>
+                </div>
+              </div>
+              <p class="agent-panel-note">每个阵营只保留一个绑定实例。战斗中更换 Agent 会立即接管该阵营。</p>
+            </section>
+
+            <section class="agent-admin-panel agent-log-panel" aria-labelledby="agent-log-title">
+              <div class="agent-panel-head">
+                <div>
+                  <span class="panel-kicker">04 / LIVE LOG</span>
+                  <h3 id="agent-log-title">实时日志</h3>
+                </div>
+                <div class="agent-log-actions">
+                  <span id="agent-log-instance">未选择实例</span>
+                  <button class="tiny-button" id="clear-agent-log" type="button">清空显示</button>
+                </div>
+              </div>
+              <pre class="agent-log-output" id="agent-log-output" aria-live="polite">从实例卡片选择“日志”开始查看。</pre>
+            </section>
+          </div>
+
+          <footer class="agent-center-footer">
+            <span>管理凭证仅保存在当前页面内存中。Agent Token 不会发送到浏览器。</span>
+            <span>关闭中心不会停止已启动的 Agent。</span>
+          </footer>
+        </section>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+    <script type="module" src="src/agent-admin.js"></script>
+  </body>
+</html>

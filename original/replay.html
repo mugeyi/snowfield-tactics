@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>雪原兵符 · 战斗复盘</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/replay.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="replay-app">
+      <canvas id="replay-field" aria-label="战斗复盘三维战场"></canvas>
+      <header class="replay-topbar">
+        <a class="replay-brand" href="/">
+          <span class="replay-mark"><i></i><i></i></span>
+          <span>
+            <strong>雪原兵符 / 战录</strong>
+            <small>READ-ONLY BATTLE REPLAY</small>
+          </span>
+        </a>
+        <div class="match-heading">
+          <strong id="match-title">选择一场比赛</strong>
+          <span id="match-subtitle">历史事件 · 采样状态 · 只读复盘</span>
+        </div>
+        <div class="replay-capabilities" id="capability-badges"></div>
+      </header>
+
+      <aside class="replay-browser" id="replay-browser">
+        <div class="browser-heading">
+          <div>
+            <span>EXPERIMENTS</span>
+            <strong>实验与比赛</strong>
+          </div>
+          <button type="button" id="refresh-experiments">刷新 ↻</button>
+        </div>
+        <label class="field">
+          <span>实验</span>
+          <select id="experiment-select"></select>
+        </label>
+        <div class="filter-grid">
+          <label class="field"><span>策略</span><select id="strategy-filter"><option value="">全部</option></select></label>
+          <label class="field"><span>胜负</span><select id="outcome-filter"><option value="">全部</option><option value="player">玄甲胜</option><option value="enemy">赤烬胜</option><option value="draw">平局</option></select></label>
+          <label class="field"><span>时长</span><select id="duration-filter"><option value="">全部</option><option value="30">30 秒</option><option value="60">60 秒</option></select></label>
+          <label class="field"><span>能力</span><select id="capability-filter"><option value="">全部</option><option value="sampled_state">完整采样</option><option value="partial_replay">部分回放</option></select></label>
+          <label class="field"><span>种子</span><input id="seed-filter" type="number" placeholder="全部" /></label>
+          <label class="field"><span>结束原因</span><input id="reason-filter" placeholder="全部" /></label>
+        </div>
+        <div class="match-list" id="match-list" aria-live="polite"></div>
+        <div class="browser-actions">
+          <button type="button" id="import-replay">导入 Replay JSON</button>
+          <input id="import-replay-file" type="file" accept=".json,.snowfield-replay.json" hidden />
+          <button type="button" id="export-replay" disabled>导出当前回放</button>
+          <button type="button" id="compare-replay" class="wide" disabled>设为对比基准</button>
+          <button type="button" id="clear-compare" class="wide" hidden>清除对比基准</button>
+        </div>
+      </aside>
+
+      <div class="replay-status" id="replay-status">正在读取实验目录…</div>
+
+      <button class="browser-toggle" id="browser-toggle" type="button">比赛库</button>
+
+      <aside class="replay-detail" id="replay-detail">
+        <nav class="detail-tabs" id="detail-tabs">
+          <button type="button" data-tab="events" class="active">事件</button>
+          <button type="button" data-tab="decision">决策</button>
+          <button type="button" data-tab="unit">单位</button>
+          <button type="button" data-tab="formation">编队</button>
+          <button type="button" data-tab="movement">移动</button>
+          <button type="button" data-tab="synergy">协同</button>
+          <button type="button" data-tab="stats">统计</button>
+        </nav>
+        <section class="detail-body" id="detail-body">
+          <p class="empty-copy">选择比赛后，此处显示复盘数据。</p>
+        </section>
+      </aside>
+
+      <section class="replay-controls">
+        <div class="control-main">
+          <button type="button" id="replay-reset" title="回到开头">⏮</button>
+          <button type="button" id="replay-prev-key" title="上一个关键事件">关键 ‹</button>
+          <button type="button" id="replay-prev" title="上一个事件">事件 ‹</button>
+          <button class="play-button" type="button" id="replay-play" title="播放/暂停">▶</button>
+          <button type="button" id="replay-next" title="下一个事件">事件 ›</button>
+          <button type="button" id="replay-next-key" title="下一个关键事件">关键 ›</button>
+          <button type="button" id="replay-end" title="跳到结尾">⏭</button>
+          <label class="speed-control">
+            <span>速度</span>
+            <select id="replay-speed">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="4">4×</option>
+              <option value="8">8×</option>
+            </select>
+          </label>
+          <span class="frame-kind" id="frame-kind">未加载</span>
+          <strong class="clock" id="replay-clock">00:00.00 / 00:00.00</strong>
+        </div>
+        <div class="timeline-row">
+          <input type="range" id="replay-timeline" min="0" max="1" value="0" step="0.01" aria-label="复盘时间轴" />
+        </div>
+        <div class="timeline-filters">
+          <select id="event-type-filter">
+            <option value="">全部事件</option>
+            <option value="agent_decision">Agent 决策</option>
+            <option value="command">命令</option>
+            <option value="movement">移动</option>
+            <option value="attack">攻击</option>
+            <option value="block">格挡</option>
+            <option value="death">伤害与死亡</option>
+            <option value="synergy_interaction">协同</option>
+            <option value="replay_snapshot">Keyframe</option>
+          </select>
+          <select id="event-side-filter"><option value="">双方</option><option value="player">玄甲</option><option value="enemy">赤烬</option></select>
+          <div class="event-markers" id="event-markers" aria-label="事件标记"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="src/replay-ui.js"></script>
+  </body>
+</html>

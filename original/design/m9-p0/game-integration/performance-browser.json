@@ -1,0 +1,131 @@
+{
+  "generatedAt": "2026-12-10T12:30:06.627Z",
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.61\\msedge.exe",
+  "note": "Paused Idle render baseline to isolate skeletal rendering cost.",
+  "results": [
+    {
+      "standardInfantry": 1,
+      "sceneUnits": 3,
+      "idleOnlySimulationPaused": true,
+      "fps": 7.05,
+      "rafFrameTimeMs": {
+        "p50": 133.4,
+        "p95": 278.7
+      },
+      "rendererRenderMs": {
+        "count": 27,
+        "average": 83.24,
+        "median": 0.7,
+        "p95": 438.4
+      },
+      "drawCalls": 32,
+      "triangles": 3801,
+      "glbLoadCount": 1,
+      "activeAnimationControllers": 1,
+      "jsHeapBytes": 9945101,
+      "mainThreadCpuPercent": 20.85,
+      "geometries": 30,
+      "textures": 3,
+      "releasedRenderResources": {
+        "active": 0,
+        "ready": 0,
+        "loadCount": 1,
+        "textures": 0,
+        "geometries": 15
+      }
+    },
+    {
+      "standardInfantry": 10,
+      "sceneUnits": 12,
+      "idleOnlySimulationPaused": true,
+      "fps": 7.4,
+      "rafFrameTimeMs": {
+        "p50": 121.2,
+        "p95": 151.6
+      },
+      "rendererRenderMs": {
+        "count": 54,
+        "average": 72.44,
+        "median": 1.1,
+        "p95": 438.4
+      },
+      "drawCalls": 118,
+      "triangles": 35759,
+      "glbLoadCount": 1,
+      "activeAnimationControllers": 10,
+      "jsHeapBytes": 11771461,
+      "mainThreadCpuPercent": 4.88,
+      "geometries": 30,
+      "textures": 30,
+      "releasedRenderResources": {
+        "active": 0,
+        "ready": 0,
+        "loadCount": 1,
+        "textures": 0,
+        "geometries": 15
+      }
+    },
+    {
+      "standardInfantry": 30,
+      "sceneUnits": 32,
+      "idleOnlySimulationPaused": true,
+      "fps": 6.75,
+      "rafFrameTimeMs": {
+        "p50": 145.4,
+        "p95": 169.7
+      },
+      "rendererRenderMs": {
+        "count": 79,
+        "average": 70.66,
+        "median": 1.4,
+        "p95": 438.4
+      },
+      "drawCalls": 323,
+      "triangles": 106999,
+      "glbLoadCount": 1,
+      "activeAnimationControllers": 30,
+      "jsHeapBytes": 18198148,
+      "mainThreadCpuPercent": 5.51,
+      "geometries": 30,
+      "textures": 90,
+      "releasedRenderResources": {
+        "active": 0,
+        "ready": 0,
+        "loadCount": 1,
+        "textures": 0,
+        "geometries": 15
+      }
+    },
+    {
+      "standardInfantry": 50,
+      "sceneUnits": 52,
+      "idleOnlySimulationPaused": true,
+      "fps": 5.87,
+      "rafFrameTimeMs": {
+        "p50": 163.6,
+        "p95": 169.7
+      },
+      "rendererRenderMs": {
+        "count": 110,
+        "average": 64.32,
+        "median": 2.1,
+        "p95": 316.6
+      },
+      "drawCalls": 523,
+      "triangles": 178159,
+      "glbLoadCount": 1,
+      "activeAnimationControllers": 50,
+      "jsHeapBytes": 24608093,
+      "mainThreadCpuPercent": 3.09,
+      "geometries": 45,
+      "textures": 150,
+      "releasedRenderResources": {
+        "active": 0,
+        "ready": 0,
+        "loadCount": 1,
+        "textures": 0,
+        "geometries": 15
+      }
+    }
+  ]
+}
