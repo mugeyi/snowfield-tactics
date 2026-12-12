@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 镜像评估：node tools/evaluate.mjs <你的策略.mjs> [种子数=10] [起始种子=10000] [seconds=60]
-// 对当前强度梯队 6 个对手（MiniMax/Muse 0.6.0/DeepSeek/Gemini/Muse 0.5.0/Adaptive）
+// 对当前强度梯队 6 个对手（MiniMax 2.0.0/Muse 0.7.1/DeepSeek 1.1.0/Gemini 2.7.0/Muse 0.7.0/Adaptive）
 // 各打 种子数×2 场（每种子红蓝互换），等阵容，打印胜-平-负表。接近的对局请用 20 种子=40 场。
 // 例：node tools/evaluate.mjs strategies/template-agent.mjs 10 10000
 // 评估卫生：调参用一组种子、汇报用另一组没见过的种子（改起始种子即可），不要对着固定种子过拟合。
@@ -25,11 +25,11 @@ console.log(`评估 ${candidate.meta.name} v${candidate.meta.version}（协议 V
 console.log(`阵容 枪15/刀10/弓12/枪骑8/弓骑5 等阵容镜像，每对手 ${seedCount} 种子×2 边=${seedCount * 2} 场，${seconds}s 上限，种子 ${startSeed}–${startSeed + seedCount - 1}\n`);
 
 const opponents = [
-  ['minimax-1.0.0', 'strategies/minimax-v2-agent-1.0.0.mjs'],
-  ['muse-0.6.0', 'strategies/muse-v2-agent-0.6.0.mjs'],
-  ['deepseek-warlord', 'strategies/deepseek-warlord-1.0.0.mjs'],
-  ['gemini-1.0.0', 'strategies/gemini-v2-agent-1.0.0.mjs'],
-  ['muse-0.5.0', 'strategies/muse-v2-agent-0.5.0.mjs'],
+  ['minimax-2.0.0', 'strategies/minimax-v2-agent-2.0.0.mjs'],
+  ['muse-0.7.1', 'strategies/muse-v2-agent-0.7.1.mjs'],
+  ['deepseek-warlord-1.1.0', 'strategies/deepseek-warlord-1.1.0.mjs'],
+  ['gemini-2.7.0', 'strategies/gemini-v2-agent-2.7.0.mjs'],
+  ['muse-0.7.0', 'strategies/muse-v2-agent-0.7.0.mjs'],
   ['adaptive-v2', 'strategies/adaptive-v2.mjs'],
 ];
 

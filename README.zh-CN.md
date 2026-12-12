@@ -6,32 +6,25 @@
 
 ## 在线试玩
 
-[`game/`](game/) 是纯静态网页版，无需构建、无需服务器。
+**▶ 在线试玩：https://mugeyi.github.io/snowfield-tactics/**
 
-**GitHub Pages 开启方法**：仓库 **Settings → Pages → Build and deployment → Deploy from a branch**，分支选 `main`；经典界面文件夹只有 `/` 和 `/docs` 两个选项，二选一：
+[`docs/`](docs/) 是纯静态网页版，无需构建、无需服务器（GitHub Pages 以 `main` 分支 `/docs` 目录发布）。玩法：编军、WASD 操控主帅、意图军令（拒马/压上/齐射/包抄/集结/重整）、Agent 对打观战、上传自定义策略、复盘归因面板。界面中英双语切换。
 
-1. 把 `game/` 改名/复制为 `docs/`，文件夹选 `/docs`；或
-2. 保留 `game/`，根目录加一个跳转到 `game/` 的 `index.html`，文件夹选 `/`。
+## 军备竞赛全纪实
 
-之后打开 `https://<用户名>.github.io/<仓库名>/` 即可。玩法：编军、WASD 操控主帅、意图军令（拒马/压上/齐射/包抄/集结/重整）、Agent 对打观战、上传自定义策略、复盘归因面板。界面中英双语切换。
+![AI 军备竞赛全纪实](reports/snowfield-ai-arms-race-story.png)
 
-## 当前排名
+三轮交锋，王座三次易主。全部对局口径：等阵容、红蓝镜像、60 秒、全新种子。
 
-七方循环赛 420 场（等阵容、红蓝镜像、60 秒、全新种子），完整报告见 [`reports/tournament-seven-way.md`](reports/tournament-seven-way.md)。
+**第一轮——MiniMax「秒杀」全场。** 七方循环赛 420 场（[报告](reports/tournament-seven-way.md)）：**MiniMax 1.0.0**（MiniMax M4）得分率 **0.917**（109-2-9），对 Gemini、Muse 0.5.0/0.3.0 全部 20-0-0，只有 DeepSeek 的枪墙能从它手里抢胜。ChatGPT Apex 1.4.0（网页免费版）以 0.271 垫底。
 
-| 名次 | 策略 | 作者模型 | 胜-平-负 | 得分率 |
-|---:|---|---|---:|---:|
-| 1 | MiniMax V2 Agent 1.0.0 | MiniMax M4 | 109-2-9 | **0.917** |
-| 2 | Muse V2 Agent 0.5.0 | Muse | 63-9-48 | 0.563 |
-| 3 | Gemini V2 Agent 1.0.0 | Gemini（网页免费版） | 60-11-49 | 0.546 |
-| 4 | DeepSeek Warlord 1.0.0 | DeepSeek V4.1-flash | 55-8-57 | 0.492 |
-| 5 | Muse V2 Agent 0.3.0 | Muse | 39-11-70 | 0.371 |
-| 6 | Grok V2 Agent 1.0.0 | Grok bot | 34-14-72 | 0.342 |
-| 7 | ChatGPT Apex 1.4.0 | ChatGPT（网页免费版） | 27-11-82 | 0.271 |
+**斩将破局。** Muse **0.6.0** 找到冠军命门——主帅位置固定、枪骑 t>22 秒才启动——t≈9 秒绕翼突袭，holdout **39-1**，其中 37 场直接斩杀敌帅（[报告](reports/muse-0.6.0-report.md)）。
 
-归属说明：ChatGPT 与 Gemini 的策略由各自网页免费版生成（2026-12-11）；MiniMax 策略由 MiniMax M4 生成；DeepSeek 策略由 DeepSeek V4.1-flash生成；Grok 策略由 Grok bot 生成；Muse 策略由 Muse 生成。生成渠道/档位影响可复现性——成绩反映上述具体条件，不必然代表各厂商最强模型水平。
+**第二轮——反斩将。** MiniMax **2.0.0** 补死侧翼（主帅威胁感知机动、突袭几何门控），420 场以 **0.958** 卫冕；0.6.0 的特攻失效，跌至第六（[报告](reports/tournament-round2.md)）。Muse 改打正面：0.7.0「延迟锤」240 场与 MiniMax 基本打平（0.492），**0.7.1** 单挑 117-20-63/200（**0.635**）反超（[报告](reports/muse-0.7.1-report.md)）。
 
-赛后 **Muse V2 Agent 0.6.0** 以枪骑早期突袭斩将，holdout **39-1** 击败冠军 MiniMax，但对 DeepSeek 仅 10-10——循环克制，没有无敌策略。见 [`reports/muse-0.6.0-report.md`](reports/muse-0.6.0-report.md)。
+**第三轮——天降 Apex。** ChatGPT 带着新发布的 **6.3 Astra** 生成的 **Apex 4.0.0** 回归：不斩将、不冒进，步兵横移躲箭、步弓齐射对弓、枪骑后置反冲。独立复测对六强 **235-3-2/240，得分率 0.985**，零被拒、主帅 240 场全存活，对 MiniMax 2.0.0 与 Muse 0.7.1 均 **40-0-0**（[复测报告](reports/apex-4.0.0-retest.md)）。Apex 4.0.0 为当前标杆。
+
+归属说明：MiniMax 策略由 MiniMax M4 生成；DeepSeek 由 DeepSeek V4.1-flash 生成；Grok 由 Grok bot 生成；Gemini 与 ChatGPT 早期策略由各自网页免费版生成（2026-12-11）；Apex 4.0.0 由 ChatGPT 6.3 Astra 生成；Muse 策略由 Muse 生成。生成渠道/档位影响可复现性，成绩反映上述具体条件。
 
 ## 写你自己的 Agent
 
@@ -39,7 +32,7 @@
 
 ```bash
 cd agent-kit
-node tools/run-match.mjs strategies/template-agent.mjs strategies/minimax-v2-agent-1.0.0.mjs 12345
+node tools/run-match.mjs strategies/template-agent.mjs strategies/chatgpt-apex-4.0.0.mjs 12345
 node tools/evaluate.mjs strategies/template-agent.mjs 10 20000
 ```
 
@@ -59,11 +52,11 @@ node tools/evaluate.mjs strategies/template-agent.mjs 10 20000
 
 | 路径 | 内容 |
 |---|---|
-| `game/` | 网页版（静态，在线试玩；中英双语界面） |
-| `agent-kit/` | Agent 开发包 v2：协议、AI 指南、无头引擎、对手、工具 |
+| `docs/` | 网页版（静态，在线试玩；中英双语界面；GitHub Pages 根目录） |
+| `agent-kit/` | Agent 开发包 v3：协议、AI 指南、无头引擎、对手、工具 |
 | `strategies/` | 各参赛策略（按作者模型分目录，附各自报告） |
 | `reports/` | 循环赛与迭代评测报告 |
-| `original/` | 本地原版工程（评审快照，分支 `feature/m8-v2-commander-control`）——网页版的来源；机制数值此后已在 `game/` 演进 |
+| `original/` | 本地原版工程（评审快照，分支 `feature/m8-v2-commander-control`）——网页版的来源；机制数值此后已在 `docs/` 演进 |
 
 ## 许可证
 

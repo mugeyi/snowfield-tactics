@@ -27,7 +27,7 @@ existing replay test file.
 The pre-M8 worktree was created at:
 
 ```text
-C:\Users\shawe\.codex\worktrees\snowfield\m8-pre-control
+<local worktree>
 ```
 
 Comparison:
