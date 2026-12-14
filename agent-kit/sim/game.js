@@ -5,6 +5,10 @@
    模拟、协议校验、命令执行逻辑与网页版完全一致 —— 这是刻意的：
    保证你在本地测的胜负与网页版一致。不要手工改本文件来"优化"，
    改了就与线上游戏不一致了。 */
+/* B-stage headless evaluation hooks (no combat rule changes):
+   - endBattle records its original outcome/reason in game.engineResult;
+   - window.__snowfield exposes stepSimulationTick (one 1/30 s updateBattle call)
+     so the evaluator can advance exact integer ticks without the frame loop. */
 
 (function(){
 "use strict";
@@ -1326,7 +1330,7 @@ var game={
   formations:{spear:"line",sword:"line",archer:"line",lancer:"wedge",horsearcher:"loose"},
   enemyRoster:{},enemyFormations:{},
   units:[],projectiles:[],stuckArrows:[],logs:[],
-  elapsed:0,tick:0,paused:false,resultShown:false,speed:1,
+  elapsed:0,tick:0,paused:false,resultShown:false,engineResult:null,speed:1,
   control:{player:"manual",enemy:"cpu"},
   agentKey:{player:null,enemy:null},
   battleSeq:0,battleId:"session-0",
@@ -1573,7 +1577,7 @@ function startBattle(){
   clearBattle();
   seedRng(game.seed);
   game.phase="battle";game.elapsed=0;game.tick=0;
-  game.paused=false;game.resultShown=false;
+  game.paused=false;game.resultShown=false;game.engineResult=null;
   game.battleSeq++;game.battleId="session-"+game.battleSeq;
   game.commanderOrders={player:null,enemy:null};
   ["player","enemy"].forEach(function(side){
@@ -1637,7 +1641,7 @@ function returnToDeployment(){
   game.phase="deploy";
   game.selection=[];game.tempFormations={};game.pendingCommand=null;
   targetMarker.visible=false;
-  game.paused=false;game.resultShown=false;
+  game.paused=false;game.resultShown=false;game.engineResult=null;
   clearBattle();
   grid.material.opacity=0.16;
   $("deployment").hidden=false;
@@ -1652,6 +1656,7 @@ function returnToDeployment(){
 }
 function endBattle(outcome,reason){
   if(game.phase!=="battle"||game.resultShown)return;
+  game.engineResult={outcome:outcome,reason:reason,tick:game.tick,elapsed:game.elapsed};
   cancelTargetCommand();
   targetMarker.visible=false;
   game.selection=[];game.pendingCommand=null;
@@ -5223,7 +5228,8 @@ window.__snowfield={
   startBattle:startBattle,issueOrder:issueOrder,handleCommand:handleCommand,setSelection:setSelection,
   setController:setController,controllerName:controllerName,
   strategies:allStrategies,loadCustomStrategyText:loadCustomStrategyText,
-  openAgentCenter:openAgentCenter,closeAgentCenter:closeAgentCenter
+  openAgentCenter:openAgentCenter,closeAgentCenter:closeAgentCenter,
+  stepSimulationTick:updateBattle
 };
 veil.hidden=true;
 requestAnimationFrame(animate);
