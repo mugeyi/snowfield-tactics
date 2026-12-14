@@ -1,0 +1,9 @@
+{
+  "name": "snowfield-agent-kit",
+  "private": true,
+  "type": "module",
+  "description": "Snowfield Tactics agent kit — headless simulation, tick-exact evaluator, and strategy tools",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs"
+  }
+}

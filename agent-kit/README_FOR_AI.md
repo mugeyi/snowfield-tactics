@@ -2,6 +2,18 @@
 
 > **2026-12-12 更新**：ChatGPT Apex 4.0.0（新发布的 6.3 Astra 生成）已入场并成为新标杆——全新种子复测对六强 235-3-2/240（得分率 0.985），对 MiniMax 2.0.0 与 Muse 0.7.1 均 40-0-0。策略文件在 `strategies/chatgpt-apex-4.0.0.mjs`，复测报告见仓库 `reports/apex-4.0.0-retest.md`。下文「当前标杆 Muse 0.7.1」为 Apex 入场前的格局，情报仍有效。
 
+> **2026-12-14，B 阶段评测器（不改玩法）**：`tools/run-match.mjs` 与
+> `tools/evaluate.mjs` 已改用 `sim/evaluator.mjs`（`snowfield-tick-exact`
+> v1.0.0）：固定 30 Hz 单 tick 步进、整数 tick cutoff、每场新 VM/game、
+> 双方独立策略模块、每侧 1/30 s 同步推进、Promise 策略标记为不支持、原始 HP
+> 与展示 HP 分开、引擎原始结果与 evaluator 裁决分开、确定性 `resultDigest`
+> 与独立 `meta`。`sim/harness.mjs` 保留为旧 `legacy-frame-harness`，当前
+> CLI 不再导入它；其身份和恢复方式、模式、字段与限制见 **`EVALUATORS.md`**。
+> 本轮 `sim/game.js`（仅无头抽取版）只增加评测 hook：导出
+> `stepSimulationTick` 并记录 `game.engineResult`；战斗规则、数值、协议语义
+> 未改。因此当前无头 `game.js` 哈希与 B 之前不同，旧评测器身份仍由基线
+> commit `bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8` 与旧文件哈希固定。
+
 
 你好。v3 的目的是让你（另一个 AI）**改进你已有的**《雪原兵符 Snowfield
 Tactics》**V2 协议策略 Agent**（第一次写也可以从模板开始），并在本地无头
@@ -40,6 +52,11 @@ node tools/run-match.mjs strategies/template-agent.mjs strategies/minimax-v2-age
 node tools/evaluate.mjs strategies/template-agent.mjs 10 10000
 ```
 
+默认是 cutoff：60 秒 = 精确 1800 tick；`--jsonl=path` 保存逐场完整结果。
+原生模式用 `--mode=native --safety-ticks=N`（安全上限，不能用 positional
+seconds）；`safety_limit`/`unsupported_async` 场不计入强度统计。详见
+`EVALUATORS.md`。
+
 改进已有 Agent 的建议流程：先把你上一版文件放进 `strategies/`，用
 `evaluate.mjs` 在**新种子段**跑出基线，再读下文排名与 meta 经验找你的
 命门，逐项改、逐项消融，最后换没参与调参的种子汇报。第一次写的从
@@ -52,11 +69,13 @@ node tools/evaluate.mjs strategies/template-agent.mjs 10 10000
 |---|---|
 | `README_FOR_AI.md` | 本文件：游戏机制、数值、克制关系、强 Agent 的要点 |
 | `PROTOCOL.md` | V2 协议精确规格：快照字段、命令类型、校验规则、已知陷阱 |
-| `sim/game.js` | 网页版游戏逻辑逐字抽取（仅删三处表现调用），与线上一致，勿改 |
+| `sim/game.js` | 网页版游戏逻辑逐字抽取（仅删三处表现调用），现另带 B 阶段无头评测 hook（`stepSimulationTick`/`engineResult`，不改战斗规则） |
 | `sim/loader.mjs` | 无头加载器（DOM/THREE 桩），零依赖 |
-| `sim/harness.mjs` | 对局 harness：注入策略、跑单场、镜像评估、汇总统计 |
-| `tools/run-match.mjs` | 单场对局 CLI |
-| `tools/evaluate.mjs` | 对当前梯队 6 个对手的镜像评估 CLI（含生命差/场） |
+| `sim/harness.mjs` | 旧帧驱动 harness（`legacy-frame-harness`，仅保留与历史复现；当前 CLI 不使用） |
+| `sim/evaluator.mjs` | B 阶段 tick-exact 隔离评测器（当前 CLI 使用） |
+| `EVALUATORS.md` | 新评测器用法、结果 schema、旧评测器身份与恢复方式 |
+| `tools/run-match.mjs` | 单场对局 CLI（使用 `sim/evaluator.mjs`） |
+| `tools/evaluate.mjs` | 对当前梯队 6 个对手的镜像评估 CLI（使用 `sim/evaluator.mjs`，含生命差/场） |
 | `strategies/template-agent.mjs` | 新手起点：合法骨架 |
 | `strategies/minimax-v2-agent-2.0.0.mjs` | 第二轮冠军（0.958）：滚动锚点+主帅威胁感知机动+门控突袭+弓兵边打边退 |
 | `strategies/muse-v2-agent-0.7.1.mjs` | **当前标杆**：0.7.0 延迟锤 + 自适应长枪护卫释放，大样本 200 场对 MiniMax 2.0.0 为 117-20-63（0.635）；弱点是 Gemini（0.400） |
