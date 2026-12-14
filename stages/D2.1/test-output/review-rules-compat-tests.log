@@ -1,0 +1,11 @@
+✔ war-record rules identity matches the D2.1 evaluator rules identity (2.0228ms)
+✔ war-record identity classifier distinguishes current, unknown and incompatible (1.508ms)
+✔ web review code stamps new records/exports and blocks replay for unknown/incompatible identity (0.7532ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.6874

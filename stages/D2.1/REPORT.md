@@ -2,10 +2,15 @@
 
 日期：2026-12-15（Asia/Shanghai）
 
-**状态：** 第一部分稳定基线已完成推送与标签；D2.1 的实际修复、测试和证据已完成，位于开发分支
-`feature/d2.1-lancer-cooldown`，**等待独立评审**。D2.1 没有合并 `main`，没有正式发布标签，未进入 D2.2。
-D2.1 实现提交（代码、测试、身份与 fixture）：`69ea68ee6e0d4ee43f5395b6d50b9ba16aaebb20`；
-本报告与证据位于其后的归档提交，最终分支 HEAD 以 GitHub 分支页为准。
+**状态（2026-12-15 发布更新）：** D2.1 已通过独立评审，验收提交为
+`a9685d6c73dd6004e1e0d70b2791c428e1fb1fba`；随后仅追加网页战录规则身份兼容性保护，并合并
+`main`、发布稳定标签 **`stable-2026-12-15-d2.1`**。旧的
+`stable-2026-12-15-b-c-d1` 标签、旧 C/D1 成绩与原始归档保持保留。本报告 §0–§7 保留验收时的
+M-01 实现、证据与四场定向对照（当时完整测试为 26/26）；发布追加内容、兼容性测试与最终
+29/29 见 [`RELEASE_NOTES.md`](RELEASE_NOTES.md)、[`COMPATIBILITY.md`](COMPATIBILITY.md) 与 §8。
+未进入 D2.2。
+
+D2.1 实现提交（代码、测试、身份与 fixture）：`69ea68ee6e0d4ee43f5395b6d50b9ba16aaebb20`。
 
 ## 0. 核心结论
 
@@ -311,7 +316,7 @@ npm test
   3. 是否进一步追查历史 M-02、prioritize 等已登记问题（不在本轮）。
 - 反事实 D1 临时策略不是参赛策略；本轮没有改动或复用为正式策略。
 
-## 7. 交付位置与复现
+## 7. 交付位置与复现（验收时）
 
 - 仓库：<https://github.com/mugeyi/snowfield-tactics>
 - 开发分支：`feature/d2.1-lancer-cooldown`（本轮独立评审用；尚未建正式 tag）
@@ -333,9 +338,22 @@ npm test
 # 旧规则：检出 stable-2026-12-15-b-c-d1，复制新的 M-01 测试到 agent-kit/test 后运行
 node --test test/lancer-charge-cooldown.test.mjs     # 4 fail / 2 pass
 # 新规则（当前 D2.1 分支）
-cd agent-kit && npm test                            # 26/26 pass
+cd agent-kit && npm test                            # 验收时 26/26 pass
 node ../stages/D2.1/scripts/analyze_lancer_compare.mjs
 ```
 
-**停止位置：** 稳定基线已推送并带有标签；D2.1 实际开发、测试和证据已推送到开发分支，
-等待独立评审。不得将 D2.1 合并 main，不得为未验收 D2.1 建正式发布标签，不进入 D2.2。
+## 8. 验收后追加与正式发布
+
+- 独立评审接受 M-01 修复，验收提交 `a9685d6c73dd6004e1e0d70b2791c428e1fb1fba` 保持不变，不调整
+  冷却计时、数值、规则身份或评测器裁决。未重跑 80 场或历史联赛。
+- 唯一追加行为是**网页战录规则身份兼容性保护**：新战录及导出 JSON 明确记录 `d2.1-m01` 规则
+  身份；旧/未知/不兼容战录仍可查看与导出，但确定性重演被明确提示并限制；不改写或删除旧记录。
+  说明与实现链接见 [`COMPATIBILITY.md`](COMPATIBILITY.md)。
+- 最终自动测试 **29/29 通过**（原 26 项全部保持通过 + 3 项兼容性单测）；真实 Chrome 159
+  headless smoke **26/26** 通过，逐项覆盖页面加载、编军、开战、军令、枪骑实际冲锋、暂停、4×
+  倍速、正常结束并生成战录、新规则战录重演校验、旧/不兼容身份提示及 0 浏览器错误。证据见
+  [`browser-smoke/browser-smoke-results.json`](browser-smoke/browser-smoke-results.json) 和
+  [`test-output/full-npm-test.log`](test-output/full-npm-test.log)。
+- 正式发布：D2.1 合并 `main`；保留旧标签和旧规则成绩，新标签
+  `stable-2026-12-15-d2.1` 指向最终发布提交；更新 `STABLE_BASELINES.md`、活动问题登记
+  `ISSUES.md`（关闭 M-01）及发布说明。**停止在已发布 D2.1，不进入 D2.2。**

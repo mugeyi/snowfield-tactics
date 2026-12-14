@@ -296,7 +296,7 @@ import {
 cd agent-kit
 npm test
 # 等价于
-node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs
+node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs test/review-rules-compat.test.mjs
 ```
 
 测试覆盖：精确 cutoff tick/决策数、提前结束、native 与安全上限、异步不支持、

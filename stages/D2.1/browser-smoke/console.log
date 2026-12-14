@@ -1,0 +1,22 @@
+{
+  "out": "D:\\workspace\\_snowfield_review_20261214\\repo\\stages\\D2.1\\browser-smoke",
+  "passed": 26,
+  "checks": 26,
+  "browser": {
+    "product": "Chrome/159.0.8154.58",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "protocolVersion": "1.3",
+    "mode": "headless=new via CDP",
+    "localUrl": "http://127.0.0.1:60071/index.html"
+  },
+  "screenshots": [
+    "01-deploy-edited.png",
+    "02-battle-charge.png",
+    "03-result.png",
+    "04-new-record-review.png",
+    "05-new-record-replay-end.png",
+    "06-legacy-record-warning.png",
+    "07-incompatible-record-warning.png"
+  ],
+  "failure": null
+}

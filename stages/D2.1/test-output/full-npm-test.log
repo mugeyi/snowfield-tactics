@@ -1,39 +1,42 @@
 
 > test
-> node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs
+> node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs test/review-rules-compat.test.mjs
 
-✔ 60 s cutoff is exactly 1800 ticks and 50 synchronous decisions per side (5464.6358ms)
-✔ engine termination before the cutoff keeps its actual tick and is not padded (5572.5997ms)
-✔ native mode runs to the engine end and records a stable observed tick (7030.3852ms)
+✔ 60 s cutoff is exactly 1800 ticks and 50 synchronous decisions per side (2167.4322ms)
+✔ engine termination before the cutoff keeps its actual tick and is not padded (2072.0131ms)
+✔ native mode runs to the engine end and records a stable observed tick (4335.9417ms)
 ℹ native engine endpoint observed at tick 7201
-✔ safety limit is abnormal and is not counted in strength statistics (31.973ms)
-✔ Promise-returning strategies are marked unsupported and excluded (1008.8421ms)
-✔ result schema, hashes, deterministic digest, and run metadata are separated (1303.1836ms)
-✔ HP draw adjudication uses raw HP, not rounded display HP (39.1336ms)
-✔ simultaneous non-commander wipe records engine and evaluator outcomes separately (23.9534ms)
-✔ an engine exception is classified as abnormal and does not produce a winner (28.8782ms)
-✔ runMirrored counts both sides from the candidate perspective (993.2273ms)
-✔ legacy frame evaluator identity stays pinned to the baseline commit (3.4016ms)
-✔ first decision is at tick 1; later decisions are 36 ticks apart (770.5996ms)
-✔ same-file self-play gives each side its own strategy module and context.memory (756.31ms)
-✔ strategy module state and context.memory reset for each new match (1458.1321ms)
-✔ results are independent of match order and batch position (12451.7877ms)
-✔ representative D2.1 matches agree with the frozen D2.1 rule reference (1.4529ms)
-✔ D2.1 fixed-tick health, positions, orders, and decision states match the new baseline trace (8.9628ms)
-✔ the seed 357108 Muse 0.7.0 vs Apex 4.0.0 case is repeatable (1.2851ms)
-✔ M-01: initial charge cooldown is zero and first charge accelerates immediately (74.7259ms)
-✔ M-01: impact sets 5.5s, each later tick decrements once, zero is reached at exactly 165 ticks, then recharge works (291.0059ms)
-✔ M-01: while cooldown is positive, charge order with ready phase and distant target cannot re-accelerate (49.9792ms)
-✔ M-01: braced/blocked impact still sets 5.5s exactly once and extends recovery to 2.2s unchanged (244.6733ms)
-✔ M-01: interrupting a charging lancer enters 0.7s recovery without setting a cooldown (229.862ms)
-✔ M-01: dead lancer no longer advances its cooldown or starts another charge (261.3976ms)
-✔ D2.1 web and headless charge state machine functions are identical (5.2878ms)
-✔ D2.1 both rule copies have exactly one cooldown decrement and no legacy duplicate line (0.7626ms)
-ℹ tests 26
+✔ safety limit is abnormal and is not counted in strength statistics (28.1058ms)
+✔ Promise-returning strategies are marked unsupported and excluded (976.2352ms)
+✔ result schema, hashes, deterministic digest, and run metadata are separated (1206.1326ms)
+✔ HP draw adjudication uses raw HP, not rounded display HP (33.8314ms)
+✔ simultaneous non-commander wipe records engine and evaluator outcomes separately (34.3899ms)
+✔ an engine exception is classified as abnormal and does not produce a winner (25.4696ms)
+✔ runMirrored counts both sides from the candidate perspective (904.6837ms)
+✔ legacy frame evaluator identity stays pinned to the baseline commit (3.3783ms)
+✔ first decision is at tick 1; later decisions are 36 ticks apart (790.7336ms)
+✔ same-file self-play gives each side its own strategy module and context.memory (758.4615ms)
+✔ strategy module state and context.memory reset for each new match (1645.9051ms)
+✔ results are independent of match order and batch position (13092.8625ms)
+✔ representative D2.1 matches agree with the frozen D2.1 rule reference (2.6241ms)
+✔ D2.1 fixed-tick health, positions, orders, and decision states match the new baseline trace (11.214ms)
+✔ the seed 357108 Muse 0.7.0 vs Apex 4.0.0 case is repeatable (0.6776ms)
+✔ M-01: initial charge cooldown is zero and first charge accelerates immediately (83.8635ms)
+✔ M-01: impact sets 5.5s, each later tick decrements once, zero is reached at exactly 165 ticks, then recharge works (380.3387ms)
+✔ M-01: while cooldown is positive, charge order with ready phase and distant target cannot re-accelerate (44.5344ms)
+✔ M-01: braced/blocked impact still sets 5.5s exactly once and extends recovery to 2.2s unchanged (254.7874ms)
+✔ M-01: interrupting a charging lancer enters 0.7s recovery without setting a cooldown (208.4392ms)
+✔ M-01: dead lancer no longer advances its cooldown or starts another charge (302.7906ms)
+✔ war-record rules identity matches the D2.1 evaluator rules identity (2.1721ms)
+✔ war-record identity classifier distinguishes current, unknown and incompatible (0.5199ms)
+✔ web review code stamps new records/exports and blocks replay for unknown/incompatible identity (0.6613ms)
+✔ D2.1 web and headless charge state machine functions are identical (5.7121ms)
+✔ D2.1 both rule copies have exactly one cooldown decrement and no legacy duplicate line (1.1624ms)
+ℹ tests 29
 ℹ suites 0
-ℹ pass 26
+ℹ pass 29
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 73344.3145
+ℹ duration_ms 67035.356

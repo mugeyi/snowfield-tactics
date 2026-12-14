@@ -836,6 +836,7 @@ body.replaying .map-tools{display:none}
 </main>
 <script src="assets/three.min.js"></script>
 <script src="assets/agent-strategies.js"></script>
+<script src="assets/review-rules-compat.js"></script>
 <script>
 (function(){
 "use strict";
@@ -2595,6 +2596,38 @@ var REVIEW_METHODS=["melee","arrow","charge","braceReflect"];
 var REVIEW_METHOD_NAMES={melee:"近战",arrow:"箭矢",charge:"冲锋",braceReflect:"拒马反伤"};
 var FAIR_ROSTER={spear:15,sword:10,archer:12,lancer:8,horsearcher:5};
 var FAIR_FORMATIONS={spear:"line",sword:"line",archer:"line",lancer:"wedge",horsearcher:"loose"};
+var REVIEW_RULES=window.SnowfieldReviewRules||null;
+function reviewRulesCurrentIdentity(){
+  return REVIEW_RULES?REVIEW_RULES.currentIdentity():null;
+}
+function reviewRulesIdentityDesc(identity){
+  if(!identity)return "未知";
+  return (identity.id||"?")+" / "+(identity.version||"?")
+    +(identity.engineVersion?"（engine "+identity.engineVersion+"）":"");
+}
+function reviewRulesCompatibility(record){
+  if(!REVIEW_RULES){
+    return{status:"unknown",compatible:false,shortLabel:"规则身份未知",
+      message:"规则身份模块未加载，已限制确定性重演；账本与导出仍可查看。",
+      blockedToast:"规则身份模块未加载，已限制确定性重演"};
+  }
+  var verdict=REVIEW_RULES.classifyRecord(record);
+  var identity=record&&record.rulesIdentity;
+  if(verdict.compatible){
+    var label=identity.engineVersion?"D2.1 规则 · "+identity.version:"当前规则 · "+identity.version;
+    return{status:"current",compatible:true,shortLabel:label,message:"",blockedToast:""};
+  }
+  if(verdict.status==="incompatible"){
+    return{status:"incompatible",compatible:false,shortLabel:"规则不兼容",
+      message:"规则不兼容：该战录绑定的规则是 "+reviewRulesIdentityDesc(identity)
+        +"；当前页面规则为 "+reviewRulesIdentityDesc(REVIEW_RULES.CURRENT_IDENTITY)
+        +"。账本、生命曲线、伤害账本和导出仍可查看，但已限制确定性重演，避免按错误规则重放。",
+      blockedToast:"战录规则与当前页面不兼容，已限制确定性重演"};
+  }
+  return{status:"unknown",compatible:false,shortLabel:"旧战录 · 规则身份未知",
+    message:"规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前 D2.1 规则。",
+    blockedToast:"旧战录未记录规则身份，已限制确定性重演"};
+}
 var reviewTimelineFilter="key";
 var reviewVolleyState={player:{windowStart:-99,count:0,lastEvent:-99},enemy:{windowStart:-99,count:0,lastEvent:-99}};
 var reviewLastManualSample=null;
@@ -2773,6 +2806,7 @@ function beginReviewRecord(){
   reviewLastManualSample=null;
   var record={
     schemaVersion:REVIEW_SCHEMA_VERSION,
+    rulesIdentity:reviewRulesCurrentIdentity(),
     id:"battle-"+Date.now().toString(36)+"-"+game.seed+"-"+game.battleSeq,
     battleId:game.battleId,
     startedAt:new Date().toISOString(),
@@ -3213,6 +3247,8 @@ function loadReviewHistory(){
   try{
     var raw=window.localStorage.getItem(REVIEW_STORAGE_KEY);
     var parsed=raw?JSON.parse(raw):[];
+    /* Legacy records have no rulesIdentity. Keep them (and their ledgers/stats)
+       untouched for viewing/export; replay eligibility is decided per record. */
     game.reviewHistory=Array.isArray(parsed)?parsed.filter(function(record){
       return record&&record.id&&record.schemaVersion===REVIEW_SCHEMA_VERSION;
     }):[];
@@ -3270,6 +3306,7 @@ function reviewExportData(record){
   return{
     schemaVersion:REVIEW_SCHEMA_VERSION,
     exportedAt:new Date().toISOString(),
+    rulesIdentity:record&&record.rulesIdentity?reviewClone(record.rulesIdentity):null,
     fieldNotes:{
       purpose:"Snowfield 战后复盘与归因数据，供人或 AI 诊断胜负原因；不是策略协议快照。",
       sides:"player=蓝方玄甲，enemy=红方赤烬；outcome victory/defeat 以蓝方视角计。",
@@ -3279,7 +3316,8 @@ function reviewExportData(record){
       hpSeries:"约每 2 秒采样；totalHp 含主帅，combatHp 不含主帅，byType 给各兵种生命与存活数。",
       decisions:"decisions 按时间记录 Agent/CPU/手动决策摘要、接受与被拒数量；timeline 为对齐后的关键事件与决策索引。",
       phases:"phases 按首箭/首接敌与生命/兵力/主帅临界点拆分；阶段伤害按 2 秒时间桶中点归属，为近似归因。",
-      replay:"replay.events 是被接受军令与手动命令在原 tick 的重放指令，manualInputEvents 是主帅移动输入变化；同种子重放应复现原场。"
+      rulesIdentity:"本战录的战斗规则身份（id/version/engineVersion/baselineTag）。缺失或 null 表示旧战录未记录规则身份，不得当作当前 D2.1 规则，也不能按当前规则确定性重演；旧账本与统计不因此改写。",
+      replay:"replay.events 是被接受军令与手动命令在原 tick 的重放指令，manualInputEvents 是主帅移动输入变化；仅当规则身份与当前页面一致时，确定性重演才可用于复现原场。"
     },
     battle:record
   };
@@ -3454,6 +3492,7 @@ function renderReviewHistory(){
   }
   box.innerHTML=game.reviewHistory.map(function(record){
     var when=record.finishedAt?new Date(record.finishedAt):null;
+    var ruleTag=reviewRulesCompatibility(record).shortLabel;
     var whenText=when&&isFinite(when.getTime())
       ?when.toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})
       :"时间未知";
@@ -3463,7 +3502,8 @@ function renderReviewHistory(){
       +escapeHtml(record.controllers.enemy.displayName)
       +"<small>"+escapeHtml(whenText)+" · 用时 "+formatTime(record.duration)
       +" · 种子 "+record.seed+(record.fairDuel?" · 公平对决":"")
-      +" · 折损蓝 "+record.casualties.player+" / 红 "+record.casualties.enemy+"</small></div>"
+      +" · 折损蓝 "+record.casualties.player+" / 红 "+record.casualties.enemy
+      +" · "+escapeHtml(ruleTag)+"</small></div>"
       +'<div class="review-history-actions">'
       +'<button type="button" data-review-action="view" data-review-id="'+escapeHtml(record.id)+'">查看</button>'
       +'<button type="button" data-review-action="export" data-review-id="'+escapeHtml(record.id)+'">导出</button>'
@@ -3516,6 +3556,7 @@ function reviewMethodHtml(record,side){
     +"</output></div>";
 }
 function reviewTimelineHtml(record){
+  var seekAllowed=reviewRulesCompatibility(record).compatible;
   var events=record.timeline.filter(function(event){
     if(reviewTimelineFilter==="all")return true;
     if(reviewTimelineFilter==="key")return event.key;
@@ -3533,7 +3574,8 @@ function reviewTimelineHtml(record){
     volley:"齐射",controller_change:"统御",manual_order:"军令",battle_end:"结束"};
   return events.map(function(event){
     return '<button type="button" class="timeline-row" data-review-seek="'+event.t
-      +'" title="跳到该时刻重演"><time>'+formatTime(event.t)+'</time>'
+      +'" title="'+(seekAllowed?"跳到该时刻重演":"规则身份未知或不兼容，不能确定性重演")
+      +'"'+(seekAllowed?"":" disabled")+'><time>'+formatTime(event.t)+'</time>'
       +'<span class="timeline-kind">'+escapeHtml(kindNames[event.kind]||event.kind)+"</span>"
       +'<span class="timeline-copy"><strong>'+escapeHtml(event.title)+"</strong>"
       +(event.detail?"<small>"+escapeHtml(event.detail)+"</small>":"")
@@ -3553,13 +3595,14 @@ function renderReview(){
   renderReviewHistory();
   var replayable=record.replay&&Array.isArray(record.replay.events)
     &&!record.replay.strippedForStorage;
+  var rulesState=reviewRulesCompatibility(record);
   var liveBattle=game.phase==="battle"&&!game.replayActive;
   $("review-subtitle").textContent=record.outcomeLabel+" · 蓝方 "
     +record.controllers.player.displayName+" vs 红方 "
     +record.controllers.enemy.displayName+" · 种子 "+record.seed
     +" · 用时 "+formatTime(record.duration)
     +(record.fairDuel?" · 公平对决同阵容":"")
-    +"。"+record.reason;
+    +" · 规则 "+rulesState.shortLabel+"。"+record.reason;
   var metricRows=reviewMetricRows(record).map(function(row){
     return "<tr><td>"+escapeHtml(row[0])+'</td><td class="blue">'
       +escapeHtml(row[1])+'</td><td class="red">'+escapeHtml(row[2])+"</td></tr>";
@@ -3574,9 +3617,10 @@ function renderReview(){
       +"<br>主帅承伤 蓝 "+phase.commanderDamage.player
       +" / 红 "+phase.commanderDamage.enemy+"</p></div>";
   }).join("");
+  var seekDisabled=rulesState.compatible?"":" disabled";
   var turningHtml=record.turningPoints.length?record.turningPoints.map(function(point){
     return '<div class="turning-item"><strong>'+escapeHtml(point.title)+"</strong> "
-      +'<button type="button" data-review-seek="'+point.t+'">'
+      +'<button type="button" data-review-seek="'+point.t+'"'+seekDisabled+'>'
       +formatTime(point.t)+" 重演</button><br>"+escapeHtml(point.detail)+"</div>";
   }).join(""):'<div class="turning-item">本场没有显著摆动窗口，胜负更像全程交换的累积。</div>';
   var filters=[["key","关键事件"],["all","全部"],["decision","决策"],
@@ -3587,11 +3631,12 @@ function renderReview(){
   content.innerHTML=
     '<div class="review-actions">'
     +'<button type="button" class="primary" data-review-action="replay"'
-    +(!replayable||liveBattle?" disabled":"")+">进入视觉重演</button>"
+    +(!replayable||liveBattle||!rulesState.compatible?" disabled":"")+">进入视觉重演</button>"
     +'<button type="button" data-review-action="export-current">导出 JSON（给 AI）</button>'
     +'<button type="button" data-review-action="copy-current">复制一页战报</button>'
     +(liveBattle?'<span class="review-note">战斗进行中不可进入重演，以免中断本场；可先查看历史战录。</span>'
       :!replayable?'<span class="review-note">这场战录为节省本机空间已去掉重演军令，账本与导出仍完整。</span>'
+      :!rulesState.compatible?'<span class="review-note">'+escapeHtml(rulesState.message)+'</span>'
       :'<span class="review-note">重演按种子与录制军令确定性重跑，结束时校验伤亡与关键统计是否与原场一致。</span>')
     +"</div>"
     +'<section class="review-section"><h3>战果总览</h3><div class="review-summary">'
@@ -3906,6 +3951,11 @@ function restartReplaySimulation(record){
 }
 function startReplay(record,seekSeconds,autoplay){
   if(!record||!record.replay||record.replay.strippedForStorage)return false;
+  var rulesState=reviewRulesCompatibility(record);
+  if(!rulesState.compatible){
+    showToast(rulesState.blockedToast);
+    return false;
+  }
   if(game.phase==="battle"&&!game.replayActive){
     showToast("战斗进行中不可进入重演，以免中断本场");
     return false;
@@ -7915,6 +7965,7 @@ window.__snowfield={
   randomSeed:randomSeed,setSeed:setSeed,rematchWithNewSeed:rematchWithNewSeed,
   openReviewCenter:openReviewCenter,closeReviewCenter:closeReviewCenter,
   selectedReviewRecord:selectedReviewRecord,reviewExportData:reviewExportData,
+  reviewRulesCompatibility:reviewRulesCompatibility,
   reviewSummaryText:reviewSummaryText,startReplay:startReplay,
   seekReplay:seekReplay,exitReplay:exitReplay,verifyReplay:verifyReplay
 };
@@ -7986,6 +8037,9 @@ var EXACT={
 "包含当前选择的临时编队已解散":"Squad containing the selection disbanded",
 "战录已删除":"Record deleted","复盘 JSON 已导出":"Review JSON exported",
 "一页战报已复制":"One-page report copied","复制失败，请导出 JSON":"Copy failed — export the JSON instead",
+"规则不兼容：该战录绑定的规则是 ":"Incompatible rules: this record is bound to ",
+"；当前页面规则为 ":"; current page rules are ",
+"。账本、生命曲线、伤害账本和导出仍可查看，但已限制确定性重演，避免按错误规则重放。":". Its ledger, HP curves, damage ledger and export remain viewable, but deterministic replay is blocked to avoid replaying under the wrong rules.",
 "先结束本场战斗":"Finish this battle first","单位军令无效":"Invalid unit order",
 "请先选择优先兵种":"Choose a priority unit type first",
 "选中单位中没有可射击的弓兵":"No archers in the selection",
@@ -8014,7 +8068,14 @@ var EXACT={
 "转折点：":"Turning points:","《雪原兵符》一页战报":"Snowfield Tactics — One-Page Battle Report",
 "尚无战录。打完一局后，这里会保留最近 ":"No battle records yet. After a battle, the latest ",
 "还没有可复盘的战斗。先在编军页选好双方统御——测 Agent 强弱建议先点「公平对决」——打完一局后回来，这里会有完整账本。":
-"No battle to review yet. Pick both controllers on the deployment screen — for Agent testing, start with Fair Duel — finish a battle, then come back for the full ledger."
+"No battle to review yet. Pick both controllers on the deployment screen — for Agent testing, start with Fair Duel — finish a battle, then come back for the full ledger.",
+"旧战录 · 规则身份未知":"Legacy record · rules identity unknown",
+"规则不兼容":"Incompatible rules",
+"规则身份未知或不兼容，不能确定性重演":"Rules identity unknown or incompatible — deterministic replay unavailable",
+"规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前 D2.1 规则。":
+"Rules identity unknown: this legacy record has no recorded rules version. Its ledger, HP curves, damage ledger and export remain unchanged; deterministic replay is blocked so it is not silently labelled as the current D2.1 rules.",
+"旧战录未记录规则身份，已限制确定性重演":"Legacy record has no rules identity — deterministic replay is blocked",
+"战录规则与当前页面不兼容，已限制确定性重演":"Record rules are incompatible with this page — deterministic replay is blocked"
 };
 /* Fragment dictionary: longest match wins, so full sentences beat terms. */
 var DICT={

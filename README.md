@@ -57,9 +57,9 @@ A strategy is a single zero-import `.mjs` file exporting `meta` and a synchronou
 | `strategies/` | All entrant strategies by author model, with their reports |
 | `reports/` | Tournament and iteration evaluation reports |
 | `original/` | Original local project (review snapshot, branch `feature/m8-v2-commander-control`) — the Windows/server version the web port derives from; mechanics/numbers have since evolved in `docs/` |
-| `stages/` | Accepted A/B/C/D1 stage reports, manifests, scripts and evidence (`stages/README.md`); large D1 raw traces are in one ZIP |
+| `stages/` | Accepted A/B/C/D1 archive (`stages/README.md`) and the D2.1 report, release notes, tests and evidence (`stages/D2.1/README.md`); large D1 raw traces are in one ZIP |
 
-**Stable baseline:** [`stable-2026-12-15-b-c-d1`](STABLE_BASELINES.md) records the reviewed repository baseline and version-axis meanings. Later development branches (e.g. D2.1 rules repair) are not part of that tag until independently accepted.
+**Stable baselines:** [`STABLE_BASELINES.md`](STABLE_BASELINES.md) lists the preserved A/B/C/D1 baseline `stable-2026-12-15-b-c-d1` and the current D2.1 release `stable-2026-12-15-d2.1` (accepted M-01 lancer cooldown fix plus web battle-record rules-identity guard). D2.1 keeps old-rule results separate. Current issue status: [`ISSUES.md`](ISSUES.md) (M-01 closed).
 
 ## License
 
