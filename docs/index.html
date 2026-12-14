@@ -2614,7 +2614,8 @@ function reviewRulesCompatibility(record){
   var verdict=REVIEW_RULES.classifyRecord(record);
   var identity=record&&record.rulesIdentity;
   if(verdict.compatible){
-    var label=identity.engineVersion?"D2.1 规则 · "+identity.version:"当前规则 · "+identity.version;
+    var versionTag=(identity.engineVersion||"").replace(/^d/i,"");
+    var label=versionTag?"D"+versionTag+" 规则 · "+identity.version:"当前规则 · "+identity.version;
     return{status:"current",compatible:true,shortLabel:label,message:"",blockedToast:""};
   }
   if(verdict.status==="incompatible"){
@@ -2625,7 +2626,7 @@ function reviewRulesCompatibility(record){
       blockedToast:"战录规则与当前页面不兼容，已限制确定性重演"};
   }
   return{status:"unknown",compatible:false,shortLabel:"旧战录 · 规则身份未知",
-    message:"规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前 D2.1 规则。",
+    message:"规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前规则。",
     blockedToast:"旧战录未记录规则身份，已限制确定性重演"};
 }
 var reviewTimelineFilter="key";
@@ -3316,7 +3317,7 @@ function reviewExportData(record){
       hpSeries:"约每 2 秒采样；totalHp 含主帅，combatHp 不含主帅，byType 给各兵种生命与存活数。",
       decisions:"decisions 按时间记录 Agent/CPU/手动决策摘要、接受与被拒数量；timeline 为对齐后的关键事件与决策索引。",
       phases:"phases 按首箭/首接敌与生命/兵力/主帅临界点拆分；阶段伤害按 2 秒时间桶中点归属，为近似归因。",
-      rulesIdentity:"本战录的战斗规则身份（id/version/engineVersion/baselineTag）。缺失或 null 表示旧战录未记录规则身份，不得当作当前 D2.1 规则，也不能按当前规则确定性重演；旧账本与统计不因此改写。",
+      rulesIdentity:"本战录的战斗规则身份（id/version/engineVersion/baselineTag）。缺失或 null 表示旧战录未记录规则身份，不得当作当前规则，也不能按当前规则确定性重演；旧账本与统计不因此改写。",
       replay:"replay.events 是被接受军令与手动命令在原 tick 的重放指令，manualInputEvents 是主帅移动输入变化；仅当规则身份与当前页面一致时，确定性重演才可用于复现原场。"
     },
     battle:record
@@ -3602,7 +3603,7 @@ function renderReview(){
     +record.controllers.enemy.displayName+" · 种子 "+record.seed
     +" · 用时 "+formatTime(record.duration)
     +(record.fairDuel?" · 公平对决同阵容":"")
-    +" · 规则 "+rulesState.shortLabel+"。"+record.reason;
+    +" · "+rulesState.shortLabel+"。"+record.reason;
   var metricRows=reviewMetricRows(record).map(function(row){
     return "<tr><td>"+escapeHtml(row[0])+'</td><td class="blue">'
       +escapeHtml(row[1])+'</td><td class="red">'+escapeHtml(row[2])+"</td></tr>";
@@ -6916,6 +6917,7 @@ function checkBattleEnd(){
   if(playerCommander.dead&&enemyCommander.dead)endBattle("draw","两军主帅同归于尽，残部各自收兵。");
   else if(playerCommander.dead)endBattle("defeat","谢无咎落马，玄甲军失去中军号令。");
   else if(enemyCommander.dead)endBattle("victory","赤烬主帅落马，敌阵随即溃散。");
+  else if(enemyAlive===0&&playerAlive===0)endBattle("draw","两军士卒尽没，双方主帅各自收兵，此战不分胜负。");
   else if(enemyAlive===0)endBattle("victory","赤烬军阵已空，战场只剩风雪与残旗。");
   else if(playerAlive===0)endBattle("defeat","玄甲军士卒尽没，主帅已无力再战。");
   else if(game.elapsed>240){
@@ -8072,8 +8074,8 @@ var EXACT={
 "旧战录 · 规则身份未知":"Legacy record · rules identity unknown",
 "规则不兼容":"Incompatible rules",
 "规则身份未知或不兼容，不能确定性重演":"Rules identity unknown or incompatible — deterministic replay unavailable",
-"规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前 D2.1 规则。":
-"Rules identity unknown: this legacy record has no recorded rules version. Its ledger, HP curves, damage ledger and export remain unchanged; deterministic replay is blocked so it is not silently labelled as the current D2.1 rules.",
+"规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前规则。":
+"Rules identity unknown: this legacy record has no recorded rules version. Its ledger, HP curves, damage ledger and export remain unchanged; deterministic replay is blocked so it is not silently labelled as the current rules.",
 "旧战录未记录规则身份，已限制确定性重演":"Legacy record has no rules identity — deterministic replay is blocked",
 "战录规则与当前页面不兼容，已限制确定性重演":"Record rules are incompatible with this page — deterministic replay is blocked"
 };

@@ -1,62 +1,65 @@
-# Rules, engine, evaluator and protocol identity (D2.1)
+# Rules, engine, evaluator and protocol identity (D2.2)
 
-D2.1 changes one combat rule: the lancer `chargeCooldown` timer is advanced
-exactly once per simulation tick, with the impact tick ending at nominal 5.5s
-and the 165th subsequent tick reaching zero. The old stable baseline remains
-available at tag `stable-2026-12-15-b-c-d1`; old and D2.1 results must not be
-combined as if they used the same rules. D2.1 was independently accepted at
-commit `a9685d6c73dd6004e1e0d70b2791c428e1fb1fba` and is released under the
-new stable tag `stable-2026-12-15-d2.1` (the tag also includes the web
-battle-record compatibility guard). The rules identity values below were not
-changed by that guard.
+D2.2 is the in-development M-02 repair on branch
+`feature/d2.2-mutual-elimination`. It fixes only the simultaneous
+non-commander army wipe: with both commanders alive and both ordinary armies
+at zero after all combat/damage resolution of one complete tick, the engine
+and evaluator now both declare a draw; the evaluator's machine reason is
+`both-armies-wiped`. D2.2 is **not yet independently accepted or released**.
+The current official stable baseline remains `stable-2026-12-15-d2.1`
+(`372464d44d79b10063b34bed84492c021f0d6bf1`), whose M-01 rule remains the
+official rule. Older `stable-2026-12-15-b-c-d1` is also preserved.
 
 ## Axes
 
-| Axis | Stable baseline `stable-2026-12-15-b-c-d1` | D2.1 stable `stable-2026-12-15-d2.1` |
+| Axis | D2.1 stable `stable-2026-12-15-d2.1` | D2.2 development branch (M-02) |
 |---|---|---|
-| Engine implementation | `agent-kit/sim/game.js` sha256 `774d85d48c28da6d3db02a4ed593c800bc38f1409761b38af760205ed00daae4` | same file + M-01 repair; engineVersion `d2.1`; sha256 `17aeaa8fd07f6c720c8f3ad532428c0fba555198f1f69e8257aab873177cbb73` |
-| Rules identity | `snowfield-tactics-headless` (no separate rulesVersion; baselineCommit `bd1f259…`) | id `snowfield-tactics-headless`, rulesVersion `d2.1-m01`, engineVersion `d2.1`, baselineTag `stable-2026-12-15-b-c-d1`, baselineCommit `fa586d34b81b5ec260431e214c0e939afab5a257` |
-| Evaluator | `snowfield-tick-exact` v1.0.0 | `snowfield-tick-exact` v1.1.0 (additive identity metadata; adjudication/stop logic unchanged) |
+| Engine implementation | `agent-kit/sim/game.js` canonical SHA-256 `17aeaa8fd07f6c720c8f3ad532428c0fba555198f1f69e8257aab873177cbb73` | Same file + M-02 terminal-draw branch; engineVersion `d2.2`; SHA-256 `2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e` |
+| Rules identity | `snowfield-tactics-headless`, rulesVersion `d2.1-m01`, engineVersion `d2.1`, baselineTag `stable-2026-12-15-b-c-d1`, baselineCommit `fa586d34…` | id `snowfield-tactics-headless`, rulesVersion `d2.2-m02`, engineVersion `d2.2`, baselineTag `stable-2026-12-15-d2.1`, baselineCommit `372464d44d79b10063b34bed84492c021f0d6bf1` |
+| Evaluator | `snowfield-tick-exact` v1.1.0; canonical SHA-256 `ff5f3301…` | `snowfield-tick-exact` v1.2.0; canonical SHA-256 `22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd` |
 | Agent protocol | `snowfield-agent` v1 and v2 | unchanged: `snowfield-agent` v1 and v2; strategy files and `protocolVersion` values unchanged |
+| Result schema | `snowfield-eval-result/1` | unchanged `snowfield-eval-result/1` |
 
-The D2.1 evaluator result now reports `rules.version`, `rules.engineVersion`,
-`rules.baselineTag` and `rules.baselineCommit` in addition to the existing
-`rules.id`, source paths and source hashes. A result digest from this branch
-therefore differs from B/C/D1 results for two independent reasons: the rules
-actually changed (M-01) and the evaluator's identity/version metadata changed.
-Do not compare raw resultDigests across the two rules baselines.
+The pre-D2.1 baseline (`stable-2026-12-15-b-c-d1`, engine SHA-256 `774d85d4…`,
+evaluator v1.0.0) is still retained; its old C/D1 results belong only to that
+old rule. Do not mix results across rule identities.
 
-The current evaluator's `LEGACY_FRAME_EVALUATOR` identity remains pinned to the
-original pre-B `bd1f259…` harness and is not the legacy rules identity of this
-branch. The old rules are recovered from `stable-2026-12-15-b-c-d1` (or its
-predecessor commits), not from that constant.
+D2.2 results report `rules.version`, `rules.engineVersion`, `rules.baselineTag`,
+`rules.baselineCommit`, `rules.engineSha256` and the evaluator version/source
+hash. Raw engine results and independent evaluator results remain separately
+recorded. `outcome.conflict` is still derived from actual winner comparison;
+it is not forced false. `outcome.specialCases` keeps
+`simultaneous-noncommander-army-wipe` as a battlefield-state marker.
+
+`LEGACY_FRAME_EVALUATOR` remains pinned to the original pre-B harness commit
+`bd1f259…`; it is not the D2.1 or D2.2 rules identity. The legacy frame
+harness is intentionally left unchanged and is not the current evaluator.
 
 Source hashes above are canonical-LF SHA-256 (same convention as evaluator
-`engineSha256`). Web and headless implementations of M-01 are kept in sync:
-`docs/index.html` contains the same two changes around its inline
-`advanceChargeState` / `updateUnitCombat`. The web file's whole-document hash is
-not a rules identity; the result rules identity uses the headless canonical
-source hash.
-
-The detailed before/after evidence is under `stages/D2.1/`.
+`engineSha256`). Web and headless engines keep `checkBattleEnd` identical
+(after line-ending normalization); the D2.1 charge-cooldown functions also
+remain identical and unchanged. The web file's whole-document hash is not a
+rules identity; evaluator `rules.engineSha256` uses the headless canonical
+source.
 
 ## Web battle-record rules identity
 
-The browser's new battle records store the D2.1 rules identity in
+New D2.2 browser battle records store the D2.2 rules identity in
 `record.rulesIdentity` and in exported review JSON (top-level and under
-`battle`). The four fields mirror the evaluator's rule version:
-`id=snowfield-tactics-headless`, `version=d2.1-m01`, `engineVersion=d2.1`,
-`baselineTag=stable-2026-12-15-b-c-d1`. The last value intentionally names the
-stable baseline from which the M-01 repair was developed; it is not renamed
-retroactively to the later release tag. D2.1's release tag
-`stable-2026-12-15-d2.1` contains these same rule semantics and identity.
+`battle`): `id=snowfield-tactics-headless`, `version=d2.2-m02`,
+`engineVersion=d2.2`, `baselineTag=stable-2026-12-15-d2.1`. The
+`baselineTag` names the stable baseline from which D2.2 is derived, not a
+future release tag; D2.2 is not yet a stable release.
 
-The browser only treats a record as deterministically replayable when all four
+The browser treats a record as deterministically replayable only when all four
 fields match the page's current identity. Missing/partial fields are
-`unknown`; another id/version/engine/baseline is `incompatible`. Both keep
-their recorded ledger, HP curves, damage ledger, outcome and export data
-untouched, but the replay button/timeline jumps are disabled and the
-`startReplay` entry point refuses replay with a visible message. Old records
-are never backfilled with the current identity. This is a compatibility guard
-only, not a multi-version engine loader; no evaluator adjudication, Agent
-protocol or M-01 rule value was changed.
+`unknown`; another id/version/engine/baseline (including every D2.1 record)
+is `incompatible`. Both preserve the recorded ledger, HP curves, damage ledger,
+outcome and export data, while the replay button/timeline jumps are disabled
+and `startReplay` refuses replay with a visible message. Old records are never
+backfilled with the current identity. This is a compatibility guard only, not
+a multi-version engine loader; no Agent protocol or adjudication fields other
+than the M-02 rule were changed.
+
+The D2.1 report and evidence remain under `stages/D2.1/`; D2.2 evidence and
+the round report are under `stages/D2.2/`.

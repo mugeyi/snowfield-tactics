@@ -9,9 +9,9 @@
   "use strict";
   var CURRENT = Object.freeze({
     id: "snowfield-tactics-headless",
-    version: "d2.1-m01",
-    engineVersion: "d2.1",
-    baselineTag: "stable-2026-12-15-b-c-d1"
+    version: "d2.2-m02",
+    engineVersion: "d2.2",
+    baselineTag: "stable-2026-12-15-d2.1"
   });
   function clone(identity) {
     return {

@@ -1,0 +1,75 @@
+{
+  "provenance": {
+    "description": "D2.2 rules golden fixed-tick state traces for the tick-exact evaluator. Intentionally replaces the active matcher from the pre-D2.2 fixture; D2.1 fixtures are preserved separately.",
+    "rulesVersion": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "evaluatorId": "snowfield-tick-exact",
+    "evaluatorVersion": "1.2.0",
+    "baselineTag": "stable-2026-12-15-d2.1",
+    "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
+    "generatedAtUtc": "2026-12-14T18:22:47.830Z",
+    "note": "Test data only, not an official match record. Captured with the current D2.2 tick-exact evaluator; the only rule change vs D2.1 is M-02 simultaneous non-commander army wipe adjudication. These representative cases are not M-02 occurrences."
+  },
+  "cases": [
+    {
+      "label": "d2.2-reference-a60",
+      "terminationSource": "cutoff",
+      "actualTick": 1800,
+      "winner": "player",
+      "endReason": "hp-threshold",
+      "hpDisplay": {
+        "player": 4055,
+        "enemy": 2169
+      },
+      "survivors": {
+        "player": 43,
+        "enemy": 20
+      },
+      "decisions": {
+        "player": 50,
+        "enemy": 50
+      },
+      "resultDigest": "fb1fd9e5bb92f03543595f300aa3a105cd4904cca8b2d4301bce6023fec106f0"
+    },
+    {
+      "label": "seed991200-apex-player-minimax-enemy",
+      "terminationSource": "cutoff",
+      "actualTick": 3600,
+      "winner": "player",
+      "endReason": "hp-threshold",
+      "hpDisplay": {
+        "player": 3481,
+        "enemy": 517
+      },
+      "survivors": {
+        "player": 37,
+        "enemy": 6
+      },
+      "decisions": {
+        "player": 100,
+        "enemy": 100
+      },
+      "resultDigest": "6bbd6dc1b7fa8763bda6367e60697c3f05035f7d9afb75b323ba89f16067c51a"
+    },
+    {
+      "label": "seed357108-muse070-player-apex-enemy",
+      "terminationSource": "cutoff",
+      "actualTick": 1800,
+      "winner": "enemy",
+      "endReason": "hp-threshold",
+      "hpDisplay": {
+        "player": 2410,
+        "enemy": 3029
+      },
+      "survivors": {
+        "player": 27,
+        "enemy": 36
+      },
+      "decisions": {
+        "player": 50,
+        "enemy": 50
+      },
+      "resultDigest": "dd201554ebb028def8fc8aa8ce7defd431a70cbb42806f95579278292e5f6238"
+    }
+  ]
+}

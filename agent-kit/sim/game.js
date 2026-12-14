@@ -4311,6 +4311,7 @@ function checkBattleEnd(){
   if(playerCommander.dead&&enemyCommander.dead)endBattle("draw","两军主帅同归于尽，残部各自收兵。");
   else if(playerCommander.dead)endBattle("defeat","谢无咎落马，玄甲军失去中军号令。");
   else if(enemyCommander.dead)endBattle("victory","赤烬主帅落马，敌阵随即溃散。");
+  else if(enemyAlive===0&&playerAlive===0)endBattle("draw","两军士卒尽没，双方主帅各自收兵，此战不分胜负。");
   else if(enemyAlive===0)endBattle("victory","赤烬军阵已空，战场只剩风雪与残旗。");
   else if(playerAlive===0)endBattle("defeat","玄甲军士卒尽没，主帅已无力再战。");
   else if(game.elapsed>240){

@@ -25,13 +25,13 @@ const LOADER_FILE = path.join(HERE, 'loader.mjs');
 export const TICKS_PER_SECOND = 30;
 export const FIXED_STEP_SECONDS = 1 / TICKS_PER_SECOND;
 export const EVALUATOR_ID = 'snowfield-tick-exact';
-export const EVALUATOR_VERSION = '1.1.0';
+export const EVALUATOR_VERSION = '1.2.0';
 export const RESULT_SCHEMA_VERSION = 'snowfield-eval-result/1';
 export const DRAW_HP_THRESHOLD = 80;
-export const ENGINE_VERSION = 'd2.1';
-export const RULES_VERSION = 'd2.1-m01';
-export const RULES_BASELINE_TAG = 'stable-2026-12-15-b-c-d1';
-export const RULES_BASELINE_COMMIT = 'fa586d34b81b5ec260431e214c0e939afab5a257';
+export const ENGINE_VERSION = 'd2.2';
+export const RULES_VERSION = 'd2.2-m02';
+export const RULES_BASELINE_TAG = 'stable-2026-12-15-d2.1';
+export const RULES_BASELINE_COMMIT = '372464d44d79b10063b34bed84492c021f0d6bf1';
 const LEGACY_RULES_BASELINE_COMMIT = 'bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8';
 export const PROTOCOL_NAME = 'snowfield-agent';
 export const SUPPORTED_PROTOCOL_VERSIONS = Object.freeze([1, 2]);
@@ -270,18 +270,20 @@ function decideEvaluatorOutcome(game, finalState) {
   const enemyCommander = game.commanders.enemy;
   const playerAlive = finalState.survivors.player;
   const enemyAlive = finalState.survivors.enemy;
-  // This intentionally mirrors the legacy harness's outcome resolver. In
-  // particular, a simultaneous non-commander army wipe with both commanders
-  // alive falls through to the HP branch here; engineResult separately records
-  // the engine's own victory. B does not unify that rule.
-  if (enemyCommander.dead && !playerCommander.dead) {
-    return { winner: 'player', reason: 'enemy-commander-dead' };
-  }
-  if (playerCommander.dead && !enemyCommander.dead) {
-    return { winner: 'enemy', reason: 'player-commander-dead' };
-  }
+  // D2.2 M-02: a simultaneous non-commander army wipe with both commanders
+  // alive is an explicit draw, matching the engine's priority order. It must
+  // not fall through to the HP branch (both raw HP sums are zero in that case).
   if (playerCommander.dead && enemyCommander.dead) {
     return { winner: 'draw', reason: 'both-commanders-dead' };
+  }
+  if (playerCommander.dead) {
+    return { winner: 'enemy', reason: 'player-commander-dead' };
+  }
+  if (enemyCommander.dead) {
+    return { winner: 'player', reason: 'enemy-commander-dead' };
+  }
+  if (enemyAlive === 0 && playerAlive === 0) {
+    return { winner: 'draw', reason: 'both-armies-wiped' };
   }
   if (enemyAlive === 0 && playerAlive > 0) {
     return { winner: 'player', reason: 'enemy-army-wiped' };
@@ -522,9 +524,10 @@ export function runMatch(options = {}) {
   };
   finalState = { ...finalState, hpDecision };
 
-  // Map both raw engine outcome and the existing legacy evaluator semantics.
-  // Continue to record the legacy evaluator result even when the engine itself
-  // ended the match, so the special simultaneous-wipe case is never erased.
+  // Preserve both the raw engine result and the independent evaluator result
+  // even when the engine itself ended the match. Conflict is derived only by
+  // comparing the winners, not forced to false; specialCases still records the
+  // simultaneous-wipe battlefield state independently of adjudication.
   let terminationReason;
   if (terminationKind === 'engine') terminationReason = 'engine-ended';
   else if (terminationKind === 'cutoff') terminationReason = 'tick-cutoff';

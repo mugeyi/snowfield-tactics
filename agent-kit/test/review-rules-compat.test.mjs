@@ -1,4 +1,4 @@
-// Compatibility-focused tests for the D2.1 web battle-record guard.
+// Compatibility-focused tests for the D2.2 web battle-record guard.
 // The pure browser helper is a CommonJS-compatible UMD module, so the same
 // file used by docs/index.html is required directly here.
 import test from 'node:test';
@@ -15,16 +15,16 @@ const REPO = path.resolve(HERE, '..', '..');
 const api = require(path.join(REPO, 'docs', 'assets', 'review-rules-compat.js'));
 const html = fs.readFileSync(path.join(REPO, 'docs', 'index.html'), 'utf8');
 
-test('war-record rules identity matches the D2.1 evaluator rules identity', () => {
+test('war-record rules identity matches the D2.2 evaluator rules identity', () => {
   assert.deepEqual(api.CURRENT_IDENTITY, {
     id: 'snowfield-tactics-headless',
     version: RULES_VERSION,
     engineVersion: ENGINE_VERSION,
     baselineTag: RULES_BASELINE_TAG,
   });
-  assert.equal(api.CURRENT_IDENTITY.version, 'd2.1-m01');
-  assert.equal(api.CURRENT_IDENTITY.engineVersion, 'd2.1');
-  assert.equal(api.CURRENT_IDENTITY.baselineTag, 'stable-2026-12-15-b-c-d1');
+  assert.equal(api.CURRENT_IDENTITY.version, 'd2.2-m02');
+  assert.equal(api.CURRENT_IDENTITY.engineVersion, 'd2.2');
+  assert.equal(api.CURRENT_IDENTITY.baselineTag, 'stable-2026-12-15-d2.1');
   assert.ok(Object.isFrozen(api.CURRENT_IDENTITY));
   assert.ok(Object.isFrozen(api));
   const copy = api.currentIdentity();
@@ -47,6 +47,10 @@ test('war-record identity classifier distinguishes current, unknown and incompat
   // id/version present but no engine/baseline fields is an incomplete identity,
   // not something to silently treat as current.
   assert.deepEqual(api.classify({ id: current.id, version: current.version }), { status: 'incompatible', compatible: false });
+  // D2.1 records remain their own historical identity and are never upgraded
+  // or rewritten into D2.2. Deterministic replay of them is blocked.
+  const d21 = { id: 'snowfield-tactics-headless', version: 'd2.1-m01', engineVersion: 'd2.1', baselineTag: 'stable-2026-12-15-b-c-d1' };
+  assert.deepEqual(api.classifyRecord({ rulesIdentity: d21, outcome: 'victory', ledger: { kept: true } }), { status: 'incompatible', compatible: false });
 
   const legacy = { id: 'legacy-record', schemaVersion: 'snowfield-review/1.0', result: { hp: 123 }, hpSeries: [1, 2, 3], ledger: { damage: 42 } };
   const before = JSON.stringify(legacy);
@@ -64,6 +68,8 @@ test('web review code stamps new records/exports and blocks replay for unknown/i
   assert.ok(html.includes('rulesIdentity:record&&record.rulesIdentity?reviewClone(record.rulesIdentity):null,'));
   assert.ok(html.includes('rulesIdentity:"本战录的战斗规则身份'));
   assert.ok(html.includes('规则身份未知：这是一条未记录战斗规则版本的旧战录。'));
+  assert.ok(html.includes('var versionTag=(identity.engineVersion||"").replace(/^d/i,"");'));
+  assert.ok(!html.includes('当前 D2.1 规则'), 'current-rule warnings must not hard-code D2.1 after D2.2');
   assert.ok(html.includes('var rulesState=reviewRulesCompatibility(record);'));
   assert.ok(html.includes('if(!rulesState.compatible){'));
   assert.ok(html.includes('rulesState.compatible?"":" disabled"'));

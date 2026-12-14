@@ -1,9 +1,10 @@
 # 评测器：tick-exact 与 legacy frame harness
 
-本文件是 B 阶段「可信评测器最小修复」的使用说明，并记录 D2.1 的规则身份
-附加字段。B 阶段只改评测和记录方式，不修改战斗规则、数值、Agent V1/V2
-协议语义或历史成绩；D2.1 的 M-01 规则修复另见 [`RULES_IDENTITY.md`](RULES_IDENTITY.md)
-和 `stages/D2.1/REPORT.md`。
+本文件是 `snowfield-tick-exact` 的使用说明。B 阶段只改评测和记录方式，不修改
+战斗规则、数值、Agent V1/V2 协议语义或历史成绩；之后的规则修订分别记录。
+当前 D2.2 开发分支（M-02，待独立评审）的规则和身份见
+[`RULES_IDENTITY.md`](RULES_IDENTITY.md)；D2.1 M-01 的报告和证据保留在
+`stages/D2.1/`，D2.2 的报告和证据在 `stages/D2.2/`。
 
 当前默认 CLI：
 
@@ -11,16 +12,17 @@
 - `tools/evaluate.mjs`
 
 两者都使用 `sim/evaluator.mjs`，评测器标识为
-`snowfield-tick-exact`、版本 `1.1.0`（D2.1 规则身份字段的附加版本；裁决/停止逻辑不变），结果 schema 为
+`snowfield-tick-exact`、D2.2 开发版本 `1.2.0`，结果 schema 为
 `snowfield-eval-result/1`。
 `sim/harness.mjs` 仍是旧帧驱动评测器（`legacy-frame-harness`），保留在仓库中，
 但不再是这两个工具的实现。
 
-D2.1 在结果中增加规则身份字段 `rules.version`（`d2.1-m01`）、
-`rules.engineVersion`（`d2.1`）、`rules.baselineTag`（`stable-2026-12-15-b-c-d1`），
-并把 `rules.baselineCommit` 指向这个已验收的稳定基线提交；旧的稳定基线标签
-（`snowfield-tick-exact` v1.0.0、原 `rules.engineSha256`）仍然保留。各身份轴的
-含义与旧/新规则不可混用说明见 [`RULES_IDENTITY.md`](RULES_IDENTITY.md)。
+当前 D2.2 开发分支的规则身份为 `rules.version: d2.2-m02`、
+`rules.engineVersion: d2.2`、`rules.baselineTag: stable-2026-12-15-d2.1`、
+`rules.baselineCommit: 372464d44d79b10063b34bed84492c021f0d6bf1`。
+D2.1 正式稳定基线仍是 `stable-2026-12-15-d2.1`；更早的
+`stable-2026-12-15-b-c-d1`（`snowfield-tick-exact` v1.0.0、原 `rules.engineSha256`）
+也保留。各身份轴和旧/新规则不可混用的说明见 [`RULES_IDENTITY.md`](RULES_IDENTITY.md)。
 
 ## 1. 快速使用
 
@@ -88,32 +90,38 @@ DeepSeek Warlord 1.1.0、Gemini 2.7.0、Muse 0.7.0、Adaptive；
 - `engineResult`：引擎 `endBattle(outcome, reason)` 的**原始**结果，
   `outcome` 为 `victory`/`defeat`/`draw`，并转换为 `winner` 视角；
   只有引擎结束（`termination.source === 'engine'`）时非 null。
-- `evaluatorResult`：沿用旧 `harness.mjs` 的裁决优先级（主帅阵亡 →
-  军队全灭 → 原始 HP 差阈值）。只在正常完成（`engine` 或 `cutoff`）时非 null。
+- `evaluatorResult`：D2.2 的裁决优先级（双方主帅阵亡 → 仅蓝方主帅阵亡 →
+  仅红方主帅阵亡 → 双方普通部队同灭且双方主帅存活 → 仅单方普通部队全灭 →
+  原始 HP 差阈值）。只在正常完成（`engine` 或 `cutoff`）时非 null。
 - `outcome.winner` / `outcome.endReason`：主胜负结论。正常场景沿用旧
   evaluator 的裁决，以便历史统计口径连续；`outcome.primarySource` 说明主结论
   实际来自 `engine`、`cutoff` 还是 `evaluator`（特殊冲突时）。
 - `outcome.conflict`：引擎原始胜者与 evaluator 裁决胜者是否不同。
 
-**双方非主帅兵同时全灭、双方主帅都活着**的旧规则不一致被保留，不统一：
-引擎可能记录为蓝方胜，而旧 evaluator 的军队全灭分支只认“对方仍有人”，
-落入 HP 差分支判平。此时结果会同时有：
+**D2.2 M-02：双方普通部队同时全灭、双方主帅都活着**（以一个完整模拟 tick
+的更新和伤害结算结束后的存活数为准）时，引擎立即判平，评测器进入明确的
+`both-armies-wiped` 分支，不再经过 HP 阈值。正常引擎终局的结果为：
 
 ```json
 {
-  "engineResult": { "outcome": "victory", "winner": "player" },
-  "evaluatorResult": { "winner": "draw", "reason": "hp-threshold" },
+  "engineResult": { "outcome": "draw", "winner": "draw", "reason": "<引擎原始中文终局文案>" },
+  "evaluatorResult": { "winner": "draw", "reason": "both-armies-wiped" },
   "outcome": {
     "winner": "draw",
-    "primarySource": "evaluator",
-    "conflict": true,
+    "endReason": "both-armies-wiped",
+    "primarySource": "engine",
+    "conflict": false,
     "specialCases": ["simultaneous-noncommander-army-wipe"]
   }
 }
 ```
 
-这里主结论仍取旧 evaluator 结果（不改变旧评估口径），但两种结果都被保留。
-`outcome.specialCases` 是正常结果的一部分，不等于异常终止。
+`outcome.conflict` 仍由引擎结果与 evaluator 结果的实际胜者比较得出，没有强制设为
+false。`outcome.specialCases` 的 `simultaneous-noncommander-army-wipe` 继续表示该
+特殊战场状态，不是异常终止，也不再意味着必然冲突。`engineResult.reason` 保留引擎
+真实生成的中文终局文案；评测器的机器原因是 `both-armies-wiped`，此时
+`finalState.hpDecision.usedByEvaluator` 为 false。D2.1 的旧冲突结果作为历史证据
+原样保存在 `stages/D2.1/` 和 `stages/D2.2/raw/before/`，不代表 D2.2 当前行为。
 
 HP 字段：
 
@@ -178,16 +186,16 @@ canonical JSON 的 SHA-256；实现位于 `sim/evaluator.mjs` 的
   "schemaVersion": "snowfield-eval-result/1",
   "evaluator": {
     "id": "snowfield-tick-exact",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "source": "agent-kit/sim/evaluator.mjs",
     "sha256": "<evaluator.mjs canonical-LF sha256>"
   },
   "rules": {
     "id": "snowfield-tactics-headless",
-    "version": "d2.1-m01",
-    "engineVersion": "d2.1",
-    "baselineTag": "stable-2026-12-15-b-c-d1",
-    "baselineCommit": "fa586d34b81b5ec260431e214c0e939afab5a257",
+    "version": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "baselineTag": "stable-2026-12-15-d2.1",
+    "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
     "engineSource": "agent-kit/sim/game.js",
     "engineSha256": "<current headless game.js canonical-LF sha256>",
     "loaderSource": "agent-kit/sim/loader.mjs",
@@ -296,7 +304,7 @@ import {
 cd agent-kit
 npm test
 # 等价于
-node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs test/review-rules-compat.test.mjs
+node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs test/review-rules-compat.test.mjs test/m02-mutual-elimination.test.mjs test/d2.1-m02-history.test.mjs
 ```
 
 测试覆盖：精确 cutoff tick/决策数、提前结束、native 与安全上限、异步不支持、
@@ -341,16 +349,17 @@ node tools/evaluate.mjs strategies/template-agent.mjs 10 10000
 
 历史报告、策略文件、`evidence/` 原始记录均未改写。
 
-## 9. B 阶段没有修复、明确保留的问题
+## 9. B 阶段当时没有修复、后续状态
 
-- 枪骑 `chargeCooldown` 在同一 tick 的双重递减；
-- 双方非主帅部队同时全灭时，引擎与旧 evaluator 胜者判定不一致；
+- 枪骑 `chargeCooldown` 在同一 tick 的双重递减：已由 D2.1（M-01，`d2.1-m01`）修复并正式发布；
+- 双方非主帅部队同时全灭时，引擎与旧 evaluator 胜者判定不一致：D2.2（M-02，`d2.2-m02`）已开发，
+  待独立评审；见本文 §3 与 `stages/D2.2/`；
 - V2 `prioritize` 静默丢弃 `x`/`z`/`radius` 等字段；
 - 首次 Agent 决策时刻（仍为 tick 1，之后每 36 tick）；
 - 其他规则/数值/阵容成本/平衡，以及全历史联赛重跑（属于 C 或以后）。
 
-这些都不应被 B 阶段测试“修好”。评测器做的只是把引擎原始结果与 evaluator
-裁决分别留下来，让独立评审能看见问题。
+B 阶段当时没有改这些规则，评测器只是把引擎原始结果与 evaluator 裁决分别留下来，让独立评审
+能看见问题。之后只有经独立验收的 D2.1/D2.2 授权修改对应规则；未列明关闭的事项仍未关闭。
 
 ## 10. 已知限制
 

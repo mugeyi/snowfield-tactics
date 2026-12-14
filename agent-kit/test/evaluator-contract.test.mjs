@@ -231,7 +231,7 @@ test('HP draw adjudication uses raw HP, not rounded display HP', () => {
   assert.equal(result.finalState.hpDecision.threshold, 80);
 });
 
-test('simultaneous non-commander wipe records engine and evaluator outcomes separately', () => {
+test('D2.2 simultaneous non-commander wipe is a consistent both-armies-wiped draw', () => {
   let killed = false;
   const result = runMatch({
     playerFile: noop, enemyFile: noop, seed: 33,
@@ -249,16 +249,23 @@ test('simultaneous non-commander wipe records engine and evaluator outcomes sepa
   });
   assert.equal(result.termination.source, 'engine');
   assert.equal(result.termination.engineEnded, true);
+  assert.equal(result.termination.completed, true);
+  assert.equal(result.termination.eligibleForStrength, true);
   assert.ok(result.termination.actualTick < 20);
-  assert.equal(result.engineResult.outcome, 'victory');
-  assert.equal(result.engineResult.winner, 'player');
+  assert.equal(result.engineResult.outcome, 'draw');
+  assert.equal(result.engineResult.winner, 'draw');
+  assert.match(result.engineResult.reason, /两军士卒尽没/);
   assert.equal(result.evaluatorResult.winner, 'draw');
-  assert.equal(result.evaluatorResult.reason, 'hp-threshold');
+  assert.equal(result.evaluatorResult.reason, 'both-armies-wiped');
   assert.equal(result.outcome.winner, 'draw');
-  assert.equal(result.outcome.primarySource, 'evaluator');
-  assert.equal(result.outcome.conflict, true);
+  assert.equal(result.outcome.endReason, 'both-armies-wiped');
+  assert.equal(result.outcome.primarySource, 'engine');
+  assert.equal(result.outcome.conflict, false);
   assert.ok(result.outcome.specialCases.includes('simultaneous-noncommander-army-wipe'));
   assert.deepEqual(result.finalState.hpRaw, { player: 0, enemy: 0 });
+  assert.equal(result.finalState.hpDecision.usedByEvaluator, false);
+  assert.equal(result.finalState.commanders.player.dead, false);
+  assert.equal(result.finalState.commanders.enemy.dead, false);
 });
 
 test('an engine exception is classified as abnormal and does not produce a winner', () => {
