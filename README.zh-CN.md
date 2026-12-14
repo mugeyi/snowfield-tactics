@@ -56,10 +56,13 @@ node tools/evaluate.mjs strategies/template-agent.mjs 10 20000
 | `agent-kit/` | Agent 开发包 v3：协议、AI 指南、无头引擎、对手、工具 |
 | `strategies/` | 各参赛策略（按作者模型分目录，附各自报告） |
 | `reports/` | 循环赛与迭代评测报告 |
+| `management/` | 项目管理归档：现行独立评审交接稿、历史快照与更新规范（[README](management/README.md)） |
 | `original/` | 本地原版工程（评审快照，分支 `feature/m8-v2-commander-control`）——网页版的来源；机制数值此后已在 `docs/` 演进 |
 | `stages/` | 已验收的 A/B/C/D1 归档（见 `stages/README.md`）及 D2.1 报告、发布说明、测试与证据（见 `stages/D2.1/README.md`）；D1 大型原始轨迹为一个 ZIP |
 
 **稳定基线：** [`STABLE_BASELINES.md`](STABLE_BASELINES.md) 列出保留的 A/B/C/D1 基线 `stable-2026-12-15-b-c-d1` 与当前 D2.1 正式发布 `stable-2026-12-15-d2.1`（已验收的 M-01 枪骑冷却修复及网页战录规则身份保护）。D2.1 的旧规则成绩不混入新基线。当前问题状态见 [`ISSUES.md`](ISSUES.md)（M-01 已关闭）。
+
+**项目管理文档：** [`management/README.md`](management/README.md) 是独立评审交接与长期管理归档的索引；当前版本见 [`management/CURRENT_HANDOVER.md`](management/CURRENT_HANDOVER.md)（D2.1 正式发布后）。交接文档中的建议不构成开发授权。
 
 ## 许可证
 

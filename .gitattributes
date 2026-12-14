@@ -3,3 +3,5 @@
 stages/** -text
 stages/**/*.zip binary
 STABLE_BASELINES.md text eol=lf
+# Keep independent-review management handovers byte-exact across checkouts.
+management/** -text
