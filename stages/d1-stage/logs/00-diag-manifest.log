@@ -1,0 +1,185 @@
+{
+  "manifest": "diagnostic-manifest.json",
+  "sha256": "6c43a5b679fdc2391567d4e70b70f63e48442eb6b6ddf327af0b037e398d09eb",
+  "branch": "feature/d1-endgame-resolution",
+  "head": "a85c1d48f3379adf743638c7644902ec936369b3",
+  "status": "",
+  "cases": [
+    {
+      "diagnosticId": "D1-diag-001",
+      "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+      "role": "tail",
+      "seed": 992101,
+      "opponentKey": "minimax-2.0.0",
+      "candidateSide": "enemy",
+      "mode": "native",
+      "safetyTicks": 9000,
+      "roster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "enemyRoster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "formations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "enemyFormations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "playerFile": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+      "enemyFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "originalResultDigest": "1674dc24044cfef9998c375eecb189c7d3ba78b8f885fcd7db3cceb5842f89fc",
+      "originalActualTick": 7201,
+      "originalOutcome": "enemy",
+      "originalEndReason": "hp-threshold"
+    },
+    {
+      "diagnosticId": "D1-diag-002",
+      "originalCaseId": "C2-minimax-2.0.0-992103-player",
+      "role": "tail",
+      "seed": 992103,
+      "opponentKey": "minimax-2.0.0",
+      "candidateSide": "player",
+      "mode": "native",
+      "safetyTicks": 9000,
+      "roster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "enemyRoster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "formations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "enemyFormations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "playerFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+      "originalResultDigest": "c74707ba3cd118c8703626ac37a8e535a68d2ca73d1ad6bfa50932d5405718ce",
+      "originalActualTick": 7201,
+      "originalOutcome": "player",
+      "originalEndReason": "hp-threshold"
+    },
+    {
+      "diagnosticId": "D1-diag-003",
+      "originalCaseId": "C2-muse-0.7.1-992103-player",
+      "role": "tail",
+      "seed": 992103,
+      "opponentKey": "muse-0.7.1",
+      "candidateSide": "player",
+      "mode": "native",
+      "safetyTicks": 9000,
+      "roster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "enemyRoster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "formations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "enemyFormations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "playerFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+      "originalResultDigest": "11b600643c5822eaf90278904558e522b4728057e271e9ff68426d51458d0b99",
+      "originalActualTick": 7201,
+      "originalOutcome": "player",
+      "originalEndReason": "hp-threshold"
+    },
+    {
+      "diagnosticId": "D1-diag-004",
+      "originalCaseId": "C2-minimax-2.0.0-992100-player",
+      "role": "control-normal-army-wipe",
+      "seed": 992100,
+      "opponentKey": "minimax-2.0.0",
+      "candidateSide": "player",
+      "mode": "native",
+      "safetyTicks": 9000,
+      "roster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "enemyRoster": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "formations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "enemyFormations": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "playerFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+      "originalResultDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+      "originalActualTick": 2363,
+      "originalOutcome": "player",
+      "originalEndReason": "enemy-army-wiped"
+    }
+  ]
+}

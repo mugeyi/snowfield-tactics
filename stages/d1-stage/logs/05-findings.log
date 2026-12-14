@@ -1,0 +1,123 @@
+{
+  "diagnosticValidation": {
+    "cases": 4,
+    "allDigestsMatchOriginal": true
+  },
+  "cases": [
+    {
+      "id": "D1-diag-001",
+      "last": 2791,
+      "tailSeconds": 147,
+      "post": {
+        "player|group|move": 123,
+        "enemy|unit|retreat": 247,
+        "enemy|unit|defendArea": 123
+      },
+      "checks": {
+        "snapshotsAfterLastDamage": 75,
+        "pendingAttackSnapshotTicks": [],
+        "staggerSnapshotTicks": [],
+        "guardBrokenSnapshotTicks": [],
+        "projectileSnapshotsAfterLastDamage": []
+      }
+    },
+    {
+      "id": "D1-diag-002",
+      "last": 2776,
+      "tailSeconds": 147.5,
+      "post": {
+        "player|unit|retreat": 246,
+        "player|unit|defendArea": 123,
+        "enemy|unit|defendArea": 1,
+        "enemy|group|move": 2,
+        "enemy|unit|holdPosition": 1
+      },
+      "checks": {
+        "snapshotsAfterLastDamage": 75,
+        "pendingAttackSnapshotTicks": [],
+        "staggerSnapshotTicks": [],
+        "guardBrokenSnapshotTicks": [],
+        "projectileSnapshotsAfterLastDamage": []
+      }
+    },
+    {
+      "id": "D1-diag-003",
+      "last": 2727,
+      "tailSeconds": 149.133,
+      "post": {
+        "player|unit|retreat": 126,
+        "enemy|unit|retreat": 9,
+        "enemy|group|move": 125,
+        "player|group|move": 12
+      },
+      "checks": {
+        "snapshotsAfterLastDamage": 76,
+        "pendingAttackSnapshotTicks": [],
+        "staggerSnapshotTicks": [],
+        "guardBrokenSnapshotTicks": [],
+        "projectileSnapshotsAfterLastDamage": [
+          2760
+        ]
+      }
+    },
+    {
+      "id": "D1-diag-004",
+      "last": 2363,
+      "tailSeconds": 0,
+      "post": {},
+      "checks": {
+        "snapshotsAfterLastDamage": 0,
+        "pendingAttackSnapshotTicks": [],
+        "staggerSnapshotTicks": [],
+        "guardBrokenSnapshotTicks": [],
+        "projectileSnapshotsAfterLastDamage": []
+      }
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "D1-cf-001",
+      "origTick": 7201,
+      "cfTick": 3245,
+      "saved": 131.867,
+      "origReason": "hp-threshold",
+      "cfReason": "player-army-wiped",
+      "trigger": 2809,
+      "after": 14.533,
+      "controlEq": null
+    },
+    {
+      "id": "D1-cf-002",
+      "origTick": 7201,
+      "cfTick": 3103,
+      "saved": 136.6,
+      "origReason": "hp-threshold",
+      "cfReason": "enemy-army-wiped",
+      "trigger": 2773,
+      "after": 11,
+      "controlEq": null
+    },
+    {
+      "id": "D1-cf-003",
+      "origTick": 7201,
+      "cfTick": 6483,
+      "saved": 23.933,
+      "origReason": "hp-threshold",
+      "cfReason": "enemy-commander-dead",
+      "trigger": 2737,
+      "after": 124.867,
+      "controlEq": null
+    },
+    {
+      "id": "D1-cf-004",
+      "origTick": 2363,
+      "cfTick": 2363,
+      "saved": 0,
+      "origReason": "enemy-army-wiped",
+      "cfReason": "enemy-army-wiped",
+      "trigger": null,
+      "after": null,
+      "controlEq": true
+    }
+  ]
+}

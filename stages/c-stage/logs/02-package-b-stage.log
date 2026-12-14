@@ -1,0 +1,25 @@
+{
+  "packagedAt": "2026-12-14T15:50:12.074Z",
+  "destination": "c-stage/packaging/B阶段交付材料_20261214",
+  "files": 343,
+  "uncompressedBytes": 14192753,
+  "bManifest": {
+    "manifest": "b-stage/MANIFEST.sha256",
+    "entries": 33,
+    "checked": 33,
+    "mismatches": 0
+  },
+  "evidenceManifest": {
+    "manifest": "evidence/MANIFEST.sha256",
+    "entries": 45,
+    "checked": 45,
+    "mismatches": 0
+  },
+  "requiredMembersPresent": true,
+  "failures": [],
+  "testsRerunForPackaging": false,
+  "containsRepoSnapshotAtCommit": "a85c1d48f3379adf743638c7644902ec936369b3",
+  "excludedFromBStageCopy": [
+    "scratch"
+  ]
+}

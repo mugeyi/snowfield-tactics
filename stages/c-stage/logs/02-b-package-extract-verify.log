@@ -1,0 +1,21 @@
+{
+  "extractedTopLevel": "B阶段交付材料_20261214",
+  "bManifest": {
+    "manifest": "b-stage/MANIFEST.sha256",
+    "entries": 33,
+    "mismatches": 0
+  },
+  "evidenceManifest": {
+    "manifest": "evidence/MANIFEST.sha256",
+    "entries": 45,
+    "mismatches": 0
+  },
+  "repoSimFiles": [
+    "evaluator.mjs",
+    "game.js",
+    "harness.mjs",
+    "loader.mjs"
+  ],
+  "reportReadable": true,
+  "bPackageReadme": true
+}

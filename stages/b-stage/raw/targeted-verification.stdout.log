@@ -1,0 +1,67 @@
+{
+  "stateParity": {
+    "a60": {
+      "ticks": [
+        1,
+        600,
+        1200,
+        1800
+      ],
+      "matched": 4,
+      "total": 4
+    },
+    "a120": {
+      "ticks": [
+        1,
+        600,
+        1200,
+        1800,
+        2316
+      ],
+      "matched": 5,
+      "total": 5
+    },
+    "b60": {
+      "ticks": [
+        1,
+        600,
+        1200,
+        1800
+      ],
+      "matched": 4,
+      "total": 4
+    }
+  },
+  "prototypeMatches": {
+    "a60": {
+      "tick": 1800,
+      "winner": "player",
+      "hp": {
+        "player": 3332,
+        "enemy": 1245
+      },
+      "decisions": 50,
+      "digest": "e46cb6f70a6299d9262b256e7acb4264ff0719ec3f42ab59e99d3c6a67ec37b1"
+    },
+    "a120": {
+      "tick": 2316,
+      "winner": "player",
+      "hp": {
+        "player": 3147,
+        "enemy": 0
+      },
+      "decisions": 65,
+      "digest": "988ca973a7d9e0aa0051f2b4302b01c8fa1be68e862b66654068bfc65a21195e"
+    },
+    "b60": {
+      "winner": "enemy",
+      "hp": {
+        "player": 2410,
+        "enemy": 3029
+      },
+      "decisions": 50,
+      "digest": "2c9d76872f75dc3af918dbe240b333d8deb8c9c447a7c43d419ed4e2f2852329",
+      "equalRepeat": true
+    }
+  }
+}

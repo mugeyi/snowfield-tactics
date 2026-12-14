@@ -1,0 +1,9 @@
+{
+  "manifest": "c-stage/MANIFEST.sha256",
+  "sha256": "a25cf2a73561ac990d3b238d3641bc6759064990fee8d42babe238ac1dad5721",
+  "entries": 60,
+  "report": {
+    "path": "C阶段_小型可信基线实验报告_20261214.md",
+    "sha256": "d797bebabbba10efcd88a2714f3f10aa3bc04b11e87cdc9b43b3419656e674e2"
+  }
+}

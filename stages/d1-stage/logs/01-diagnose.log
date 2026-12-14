@@ -1,0 +1,12 @@
+[D1] running D1-diag-001 C2-minimax-2.0.0-992101-enemy
+{"diagnosticId":"D1-diag-001","originalCaseId":"C2-minimax-2.0.0-992101-enemy","role":"tail","source":"engine","actualTick":7201,"outcome":"enemy","endReason":"hp-threshold","originalDigest":"1674dc24044cfef9998c375eecb189c7d3ba78b8f885fcd7db3cceb5842f89fc","diagnosticDigest":"1674dc24044cfef9998c375eecb189c7d3ba78b8f885fcd7db3cceb5842f89fc","digestMatchesOriginal":true,"lastDamageEventTick":2791,"damageEvents":452,"snapshots":100,"commands":878}
+[D1] running D1-diag-002 C2-minimax-2.0.0-992103-player
+{"diagnosticId":"D1-diag-002","originalCaseId":"C2-minimax-2.0.0-992103-player","role":"tail","source":"engine","actualTick":7201,"outcome":"player","endReason":"hp-threshold","originalDigest":"c74707ba3cd118c8703626ac37a8e535a68d2ca73d1ad6bfa50932d5405718ce","diagnosticDigest":"c74707ba3cd118c8703626ac37a8e535a68d2ca73d1ad6bfa50932d5405718ce","digestMatchesOriginal":true,"lastDamageEventTick":2776,"damageEvents":473,"snapshots":100,"commands":780}
+[D1] running D1-diag-003 C2-muse-0.7.1-992103-player
+{"diagnosticId":"D1-diag-003","originalCaseId":"C2-muse-0.7.1-992103-player","role":"tail","source":"engine","actualTick":7201,"outcome":"player","endReason":"hp-threshold","originalDigest":"11b600643c5822eaf90278904558e522b4728057e271e9ff68426d51458d0b99","diagnosticDigest":"11b600643c5822eaf90278904558e522b4728057e271e9ff68426d51458d0b99","digestMatchesOriginal":true,"lastDamageEventTick":2727,"damageEvents":590,"snapshots":100,"commands":687}
+[D1] running D1-diag-004 C2-minimax-2.0.0-992100-player
+{"diagnosticId":"D1-diag-004","originalCaseId":"C2-minimax-2.0.0-992100-player","role":"control-normal-army-wipe","source":"engine","actualTick":2363,"outcome":"player","endReason":"enemy-army-wiped","originalDigest":"03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85","diagnosticDigest":"03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85","digestMatchesOriginal":true,"lastDamageEventTick":2363,"damageEvents":531,"snapshots":18,"commands":320}
+{
+  "allDigestsMatchOriginal": true,
+  "count": 4
+}

@@ -1,0 +1,12 @@
+Evaluator Test No-op v1.0.0（蓝） vs Evaluator Test No-op v1.0.0（红）  seed=123
+评测器: snowfield-tick-exact v1.0.0  模式=cutoff  上限=60 tick（2s）
+结束: cutoff (tick-cutoff)  tick=60  elapsed=2.000000s
+结果摘要: sha256:fac284f351564005638bd8168f9c17affebf228a031eeea65d7c8547edcf1901
+胜者: 平局  裁决来源=cutoff  原因=hp-threshold
+评测器裁决: draw (hp-threshold)
+存活: 蓝 50 / 红 50
+生命(非主帅存活): 蓝 raw=5567 display=5567 / 红 raw=5567 display=5567
+主帅: 蓝 存活 hp=210 / 红 存活 hp=210
+蓝: 决策 2 次, 执行命令 0 条（主帅令 0）, 被拒批次 0, 错误 0; 格挡 0, 破防 0, 拒马 0, 侧背击 0, 护主分担 0, 箭命中 0/0
+红: 决策 2 次, 执行命令 0 条（主帅令 0）, 被拒批次 0, 错误 0; 格挡 0, 破防 0, 拒马 0, 侧背击 0, 护主分担 0, 箭命中 0/0
+完整结果 JSON 已写入: D:\workspace\_snowfield_review_20261214\b-stage\raw\run-match-small.jsonl

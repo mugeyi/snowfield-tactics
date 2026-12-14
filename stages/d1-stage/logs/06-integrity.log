@@ -1,0 +1,52 @@
+{
+  "valid": true,
+  "failedChecks": [],
+  "branch": "feature/d1-endgame-resolution",
+  "head": "a85c1d48f3379adf743638c7644902ec936369b3",
+  "main": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+  "worktreeClean": true,
+  "cManifestEntriesVerified": 60,
+  "diagnosticDigestsMatched": 4,
+  "counterfactualSummary": [
+    {
+      "counterfactualId": "D1-cf-001",
+      "role": "tail",
+      "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+      "tick": 3245,
+      "outcome": "enemy",
+      "endReason": "player-army-wiped",
+      "firstAllApexChargeTick": 2809
+    },
+    {
+      "counterfactualId": "D1-cf-002",
+      "role": "tail",
+      "originalCaseId": "C2-minimax-2.0.0-992103-player",
+      "tick": 3103,
+      "outcome": "player",
+      "endReason": "enemy-army-wiped",
+      "firstAllApexChargeTick": 2773
+    },
+    {
+      "counterfactualId": "D1-cf-003",
+      "role": "tail",
+      "originalCaseId": "C2-muse-0.7.1-992103-player",
+      "tick": 6483,
+      "outcome": "player",
+      "endReason": "enemy-commander-dead",
+      "firstAllApexChargeTick": 2737
+    },
+    {
+      "counterfactualId": "D1-cf-004",
+      "role": "control-normal-army-wipe",
+      "originalCaseId": "C2-minimax-2.0.0-992100-player",
+      "tick": 2363,
+      "outcome": "player",
+      "triggered": false,
+      "nonIdentityFieldsEqual": true
+    }
+  ],
+  "report": {
+    "file": "D1_残局机制诊断与设计决策_20261215.md",
+    "sha256": "fb21b666d28de92c9c309f739fb75b0b5cc9123248033fe9a3c2fe67fbeb7613"
+  }
+}

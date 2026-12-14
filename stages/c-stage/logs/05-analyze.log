@@ -1,0 +1,2090 @@
+{
+  "validation": {
+    "valid": true,
+    "problems": [],
+    "counts": {
+      "C1": {
+        "expected": 40,
+        "actual": 40
+      },
+      "C2": {
+        "expected": 20,
+        "actual": 20
+      },
+      "C3": {
+        "expected": 20,
+        "actual": 20
+      }
+    },
+    "conflicts": [],
+    "rejectedBatchesTotal": 0,
+    "errorsTotal": 0
+  },
+  "summaries": {
+    "C1": {
+      "overall": {
+        "n": 40,
+        "w": 40,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.2654,
+        "medianStandardizedAdvantage": 0.2487,
+        "minStandardizedAdvantage": 0.1402,
+        "maxStandardizedAdvantage": 0.5306,
+        "meanApexRemainingFraction": 0.5612,
+        "meanOpponentRemainingFraction": 0.2958,
+        "meanRawHpMargin": 1477.46,
+        "medianRawHpMargin": 1384.74,
+        "endCategoryCounts": {
+          "cutoff-hp": 40
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 40
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      },
+      "bySide": {
+        "player": {
+          "n": 20,
+          "w": 20,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.2697,
+          "medianStandardizedAdvantage": 0.2506,
+          "minStandardizedAdvantage": 0.1598,
+          "maxStandardizedAdvantage": 0.5306,
+          "meanApexRemainingFraction": 0.5738,
+          "meanOpponentRemainingFraction": 0.3041,
+          "meanRawHpMargin": 1501.32,
+          "medianRawHpMargin": 1395.15,
+          "endCategoryCounts": {
+            "cutoff-hp": 20
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 20
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        },
+        "enemy": {
+          "n": 20,
+          "w": 20,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.2611,
+          "medianStandardizedAdvantage": 0.2448,
+          "minStandardizedAdvantage": 0.1402,
+          "maxStandardizedAdvantage": 0.4116,
+          "meanApexRemainingFraction": 0.5486,
+          "meanOpponentRemainingFraction": 0.2875,
+          "meanRawHpMargin": 1453.61,
+          "medianRawHpMargin": 1362.95,
+          "endCategoryCounts": {
+            "cutoff-hp": 20
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 20
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        }
+      },
+      "byOpponent": {
+        "minimax-2.0.0": {
+          "n": 20,
+          "w": 20,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.3181,
+          "medianStandardizedAdvantage": 0.3228,
+          "minStandardizedAdvantage": 0.1718,
+          "maxStandardizedAdvantage": 0.5306,
+          "meanApexRemainingFraction": 0.5631,
+          "meanOpponentRemainingFraction": 0.2451,
+          "meanRawHpMargin": 1770.79,
+          "medianRawHpMargin": 1796.87,
+          "endCategoryCounts": {
+            "cutoff-hp": 20
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 20
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        },
+        "muse-0.7.1": {
+          "n": 20,
+          "w": 20,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.2127,
+          "medianStandardizedAdvantage": 0.2118,
+          "minStandardizedAdvantage": 0.1402,
+          "maxStandardizedAdvantage": 0.2733,
+          "meanApexRemainingFraction": 0.5592,
+          "meanOpponentRemainingFraction": 0.3465,
+          "meanRawHpMargin": 1184.13,
+          "medianRawHpMargin": 1179.09,
+          "endCategoryCounts": {
+            "cutoff-hp": 20
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 20
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        }
+      },
+      "byOpponentSide": {
+        "minimax-2.0.0": {
+          "player": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.3135,
+            "medianStandardizedAdvantage": 0.3113,
+            "minStandardizedAdvantage": 0.1718,
+            "maxStandardizedAdvantage": 0.5306,
+            "meanApexRemainingFraction": 0.5733,
+            "meanOpponentRemainingFraction": 0.2599,
+            "meanRawHpMargin": 1745.1,
+            "medianRawHpMargin": 1733.28,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          },
+          "enemy": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.3227,
+            "medianStandardizedAdvantage": 0.331,
+            "minStandardizedAdvantage": 0.2317,
+            "maxStandardizedAdvantage": 0.4116,
+            "meanApexRemainingFraction": 0.5529,
+            "meanOpponentRemainingFraction": 0.2302,
+            "meanRawHpMargin": 1796.49,
+            "medianRawHpMargin": 1842.77,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          }
+        },
+        "muse-0.7.1": {
+          "player": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.2259,
+            "medianStandardizedAdvantage": 0.2357,
+            "minStandardizedAdvantage": 0.1598,
+            "maxStandardizedAdvantage": 0.2684,
+            "meanApexRemainingFraction": 0.5743,
+            "meanOpponentRemainingFraction": 0.3484,
+            "meanRawHpMargin": 1257.54,
+            "medianRawHpMargin": 1312.07,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          },
+          "enemy": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.1995,
+            "medianStandardizedAdvantage": 0.1956,
+            "minStandardizedAdvantage": 0.1402,
+            "maxStandardizedAdvantage": 0.2733,
+            "meanApexRemainingFraction": 0.5442,
+            "meanOpponentRemainingFraction": 0.3447,
+            "meanRawHpMargin": 1110.73,
+            "medianRawHpMargin": 1088.93,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          }
+        }
+      },
+      "firstFiveSeeds": {
+        "overall": {
+          "n": 20,
+          "w": 20,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.2565,
+          "medianStandardizedAdvantage": 0.2432,
+          "minStandardizedAdvantage": 0.1402,
+          "maxStandardizedAdvantage": 0.4116,
+          "meanApexRemainingFraction": 0.5691,
+          "meanOpponentRemainingFraction": 0.3125,
+          "meanRawHpMargin": 1428.13,
+          "medianRawHpMargin": 1353.75,
+          "endCategoryCounts": {
+            "cutoff-hp": 20
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 20
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        },
+        "bySide": {
+          "player": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.262,
+            "medianStandardizedAdvantage": 0.2432,
+            "minStandardizedAdvantage": 0.1598,
+            "maxStandardizedAdvantage": 0.3597,
+            "meanApexRemainingFraction": 0.589,
+            "meanOpponentRemainingFraction": 0.327,
+            "meanRawHpMargin": 1458.49,
+            "medianRawHpMargin": 1353.75,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          },
+          "enemy": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.2511,
+            "medianStandardizedAdvantage": 0.2507,
+            "minStandardizedAdvantage": 0.1402,
+            "maxStandardizedAdvantage": 0.4116,
+            "meanApexRemainingFraction": 0.5491,
+            "meanOpponentRemainingFraction": 0.2981,
+            "meanRawHpMargin": 1397.77,
+            "medianRawHpMargin": 1395.77,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          }
+        },
+        "byOpponent": {
+          "minimax-2.0.0": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.3115,
+            "medianStandardizedAdvantage": 0.3215,
+            "minStandardizedAdvantage": 0.2279,
+            "maxStandardizedAdvantage": 0.4116,
+            "meanApexRemainingFraction": 0.5811,
+            "meanOpponentRemainingFraction": 0.2697,
+            "meanRawHpMargin": 1733.87,
+            "medianRawHpMargin": 1789.86,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          },
+          "muse-0.7.1": {
+            "n": 10,
+            "w": 10,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.2016,
+            "medianStandardizedAdvantage": 0.2025,
+            "minStandardizedAdvantage": 0.1402,
+            "maxStandardizedAdvantage": 0.2733,
+            "meanApexRemainingFraction": 0.557,
+            "meanOpponentRemainingFraction": 0.3554,
+            "meanRawHpMargin": 1122.39,
+            "medianRawHpMargin": 1127.59,
+            "endCategoryCounts": {
+              "cutoff-hp": 10
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 10
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          }
+        },
+        "byOpponentSide": {
+          "minimax-2.0.0": {
+            "player": {
+              "n": 5,
+              "w": 5,
+              "d": 0,
+              "l": 0,
+              "score": 1,
+              "meanStandardizedAdvantage": 0.3066,
+              "medianStandardizedAdvantage": 0.3094,
+              "minStandardizedAdvantage": 0.2279,
+              "maxStandardizedAdvantage": 0.3597,
+              "meanApexRemainingFraction": 0.5972,
+              "meanOpponentRemainingFraction": 0.2907,
+              "meanRawHpMargin": 1706.61,
+              "medianRawHpMargin": 1722.63,
+              "endCategoryCounts": {
+                "cutoff-hp": 5
+              },
+              "endCategoryShares": {
+                "cutoff-hp": 1
+              },
+              "terminationSourceCounts": {
+                "cutoff": 5
+              },
+              "conflictCount": 0,
+              "meanDurationSeconds": 60,
+              "medianDurationSeconds": 60,
+              "minDurationSeconds": 60,
+              "maxDurationSeconds": 60
+            },
+            "enemy": {
+              "n": 5,
+              "w": 5,
+              "d": 0,
+              "l": 0,
+              "score": 1,
+              "meanStandardizedAdvantage": 0.3164,
+              "medianStandardizedAdvantage": 0.3336,
+              "minStandardizedAdvantage": 0.2317,
+              "maxStandardizedAdvantage": 0.4116,
+              "meanApexRemainingFraction": 0.5651,
+              "meanOpponentRemainingFraction": 0.2487,
+              "meanRawHpMargin": 1761.12,
+              "medianRawHpMargin": 1857.08,
+              "endCategoryCounts": {
+                "cutoff-hp": 5
+              },
+              "endCategoryShares": {
+                "cutoff-hp": 1
+              },
+              "terminationSourceCounts": {
+                "cutoff": 5
+              },
+              "conflictCount": 0,
+              "meanDurationSeconds": 60,
+              "medianDurationSeconds": 60,
+              "minDurationSeconds": 60,
+              "maxDurationSeconds": 60
+            }
+          },
+          "muse-0.7.1": {
+            "player": {
+              "n": 5,
+              "w": 5,
+              "d": 0,
+              "l": 0,
+              "score": 1,
+              "meanStandardizedAdvantage": 0.2174,
+              "medianStandardizedAdvantage": 0.2313,
+              "minStandardizedAdvantage": 0.1598,
+              "maxStandardizedAdvantage": 0.2463,
+              "meanApexRemainingFraction": 0.5808,
+              "meanOpponentRemainingFraction": 0.3634,
+              "meanRawHpMargin": 1210.37,
+              "medianRawHpMargin": 1287.81,
+              "endCategoryCounts": {
+                "cutoff-hp": 5
+              },
+              "endCategoryShares": {
+                "cutoff-hp": 1
+              },
+              "terminationSourceCounts": {
+                "cutoff": 5
+              },
+              "conflictCount": 0,
+              "meanDurationSeconds": 60,
+              "medianDurationSeconds": 60,
+              "minDurationSeconds": 60,
+              "maxDurationSeconds": 60
+            },
+            "enemy": {
+              "n": 5,
+              "w": 5,
+              "d": 0,
+              "l": 0,
+              "score": 1,
+              "meanStandardizedAdvantage": 0.1858,
+              "medianStandardizedAdvantage": 0.1766,
+              "minStandardizedAdvantage": 0.1402,
+              "maxStandardizedAdvantage": 0.2733,
+              "meanApexRemainingFraction": 0.5332,
+              "meanOpponentRemainingFraction": 0.3474,
+              "meanRawHpMargin": 1034.41,
+              "medianRawHpMargin": 983.22,
+              "endCategoryCounts": {
+                "cutoff-hp": 5
+              },
+              "endCategoryShares": {
+                "cutoff-hp": 1
+              },
+              "terminationSourceCounts": {
+                "cutoff": 5
+              },
+              "conflictCount": 0,
+              "meanDurationSeconds": 60,
+              "medianDurationSeconds": 60,
+              "minDurationSeconds": 60,
+              "maxDurationSeconds": 60
+            }
+          }
+        }
+      }
+    },
+    "C2": {
+      "overall": {
+        "n": 20,
+        "w": 20,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.3964,
+        "medianStandardizedAdvantage": 0.4119,
+        "minStandardizedAdvantage": 0.2056,
+        "maxStandardizedAdvantage": 0.5503,
+        "meanApexRemainingFraction": 0.4157,
+        "meanOpponentRemainingFraction": 0.0193,
+        "meanRawHpMargin": 2206.56,
+        "medianRawHpMargin": 2292.98,
+        "endCategoryCounts": {
+          "army-wipe": 14,
+          "engine-time-hp": 3,
+          "commander": 3
+        },
+        "endCategoryShares": {
+          "army-wipe": 0.7,
+          "engine-time-hp": 0.15,
+          "commander": 0.15
+        },
+        "terminationSourceCounts": {
+          "engine": 20
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 104.098,
+        "medianDurationSeconds": 81.15,
+        "minDurationSeconds": 70.9,
+        "maxDurationSeconds": 240.033
+      },
+      "bySide": {
+        "player": {
+          "n": 10,
+          "w": 10,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.4082,
+          "medianStandardizedAdvantage": 0.4119,
+          "minStandardizedAdvantage": 0.2992,
+          "maxStandardizedAdvantage": 0.5141,
+          "meanApexRemainingFraction": 0.421,
+          "meanOpponentRemainingFraction": 0.0128,
+          "meanRawHpMargin": 2272.54,
+          "medianRawHpMargin": 2292.98,
+          "endCategoryCounts": {
+            "army-wipe": 8,
+            "engine-time-hp": 2
+          },
+          "endCategoryShares": {
+            "army-wipe": 0.8,
+            "engine-time-hp": 0.2
+          },
+          "terminationSourceCounts": {
+            "engine": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 111.757,
+          "medianDurationSeconds": 79.567,
+          "minDurationSeconds": 75.2,
+          "maxDurationSeconds": 240.033
+        },
+        "enemy": {
+          "n": 10,
+          "w": 10,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.3845,
+          "medianStandardizedAdvantage": 0.4008,
+          "minStandardizedAdvantage": 0.2056,
+          "maxStandardizedAdvantage": 0.5503,
+          "meanApexRemainingFraction": 0.4104,
+          "meanOpponentRemainingFraction": 0.0258,
+          "meanRawHpMargin": 2140.57,
+          "medianRawHpMargin": 2231.16,
+          "endCategoryCounts": {
+            "army-wipe": 6,
+            "engine-time-hp": 1,
+            "commander": 3
+          },
+          "endCategoryShares": {
+            "army-wipe": 0.6,
+            "engine-time-hp": 0.1,
+            "commander": 0.3
+          },
+          "terminationSourceCounts": {
+            "engine": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 96.44,
+          "medianDurationSeconds": 82.7,
+          "minDurationSeconds": 70.9,
+          "maxDurationSeconds": 240.033
+        }
+      },
+      "byOpponent": {
+        "minimax-2.0.0": {
+          "n": 10,
+          "w": 10,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.4637,
+          "medianStandardizedAdvantage": 0.4737,
+          "minStandardizedAdvantage": 0.3635,
+          "maxStandardizedAdvantage": 0.5503,
+          "meanApexRemainingFraction": 0.4898,
+          "meanOpponentRemainingFraction": 0.0261,
+          "meanRawHpMargin": 2581.29,
+          "medianRawHpMargin": 2637.14,
+          "endCategoryCounts": {
+            "army-wipe": 8,
+            "engine-time-hp": 2
+          },
+          "endCategoryShares": {
+            "army-wipe": 0.8,
+            "engine-time-hp": 0.2
+          },
+          "terminationSourceCounts": {
+            "engine": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 109.093,
+          "medianDurationSeconds": 77.933,
+          "minDurationSeconds": 70.9,
+          "maxDurationSeconds": 240.033
+        },
+        "muse-0.7.1": {
+          "n": 10,
+          "w": 10,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.3291,
+          "medianStandardizedAdvantage": 0.339,
+          "minStandardizedAdvantage": 0.2056,
+          "maxStandardizedAdvantage": 0.4271,
+          "meanApexRemainingFraction": 0.3416,
+          "meanOpponentRemainingFraction": 0.0125,
+          "meanRawHpMargin": 1831.82,
+          "medianRawHpMargin": 1887.12,
+          "endCategoryCounts": {
+            "army-wipe": 6,
+            "commander": 3,
+            "engine-time-hp": 1
+          },
+          "endCategoryShares": {
+            "army-wipe": 0.6,
+            "commander": 0.3,
+            "engine-time-hp": 0.1
+          },
+          "terminationSourceCounts": {
+            "engine": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 99.103,
+          "medianDurationSeconds": 84.517,
+          "minDurationSeconds": 78.867,
+          "maxDurationSeconds": 240.033
+        }
+      },
+      "byOpponentSide": {
+        "minimax-2.0.0": {
+          "player": {
+            "n": 5,
+            "w": 5,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.4452,
+            "medianStandardizedAdvantage": 0.4433,
+            "minStandardizedAdvantage": 0.3635,
+            "maxStandardizedAdvantage": 0.5141,
+            "meanApexRemainingFraction": 0.4667,
+            "meanOpponentRemainingFraction": 0.0215,
+            "meanRawHpMargin": 2478.61,
+            "medianRawHpMargin": 2468.09,
+            "endCategoryCounts": {
+              "army-wipe": 4,
+              "engine-time-hp": 1
+            },
+            "endCategoryShares": {
+              "army-wipe": 0.8,
+              "engine-time-hp": 0.2
+            },
+            "terminationSourceCounts": {
+              "engine": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 109.7,
+            "medianDurationSeconds": 77.533,
+            "minDurationSeconds": 75.2,
+            "maxDurationSeconds": 240.033
+          },
+          "enemy": {
+            "n": 5,
+            "w": 5,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.4821,
+            "medianStandardizedAdvantage": 0.4897,
+            "minStandardizedAdvantage": 0.3745,
+            "maxStandardizedAdvantage": 0.5503,
+            "meanApexRemainingFraction": 0.5128,
+            "meanOpponentRemainingFraction": 0.0307,
+            "meanRawHpMargin": 2683.97,
+            "medianRawHpMargin": 2726.22,
+            "endCategoryCounts": {
+              "army-wipe": 4,
+              "engine-time-hp": 1
+            },
+            "endCategoryShares": {
+              "army-wipe": 0.8,
+              "engine-time-hp": 0.2
+            },
+            "terminationSourceCounts": {
+              "engine": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 108.487,
+            "medianDurationSeconds": 78.333,
+            "minDurationSeconds": 70.9,
+            "maxDurationSeconds": 240.033
+          }
+        },
+        "muse-0.7.1": {
+          "player": {
+            "n": 5,
+            "w": 5,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.3712,
+            "medianStandardizedAdvantage": 0.3863,
+            "minStandardizedAdvantage": 0.2992,
+            "maxStandardizedAdvantage": 0.417,
+            "meanApexRemainingFraction": 0.3753,
+            "meanOpponentRemainingFraction": 0.0041,
+            "meanRawHpMargin": 2066.48,
+            "medianRawHpMargin": 2150.4,
+            "endCategoryCounts": {
+              "army-wipe": 4,
+              "engine-time-hp": 1
+            },
+            "endCategoryShares": {
+              "army-wipe": 0.8,
+              "engine-time-hp": 0.2
+            },
+            "terminationSourceCounts": {
+              "engine": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 113.813,
+            "medianDurationSeconds": 84.433,
+            "minDurationSeconds": 78.867,
+            "maxDurationSeconds": 240.033
+          },
+          "enemy": {
+            "n": 5,
+            "w": 5,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.2869,
+            "medianStandardizedAdvantage": 0.2605,
+            "minStandardizedAdvantage": 0.2056,
+            "maxStandardizedAdvantage": 0.4271,
+            "meanApexRemainingFraction": 0.3079,
+            "meanOpponentRemainingFraction": 0.021,
+            "meanRawHpMargin": 1597.16,
+            "medianRawHpMargin": 1450.22,
+            "endCategoryCounts": {
+              "army-wipe": 2,
+              "commander": 3
+            },
+            "endCategoryShares": {
+              "army-wipe": 0.4,
+              "commander": 0.6
+            },
+            "terminationSourceCounts": {
+              "engine": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 84.393,
+            "medianDurationSeconds": 84.6,
+            "minDurationSeconds": 82.033,
+            "maxDurationSeconds": 86.433
+          }
+        }
+      }
+    },
+    "C3": {
+      "overall": {
+        "n": 20,
+        "w": 19,
+        "d": 1,
+        "l": 0,
+        "score": 0.975,
+        "meanStandardizedAdvantage": 0.2577,
+        "medianStandardizedAdvantage": 0.2853,
+        "minStandardizedAdvantage": -0.0322,
+        "maxStandardizedAdvantage": 0.4327,
+        "meanApexRemainingFraction": 0.598,
+        "meanOpponentRemainingFraction": 0.3403,
+        "meanRawHpMargin": 574.68,
+        "medianRawHpMargin": 636.32,
+        "endCategoryCounts": {
+          "cutoff-hp": 20
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 20
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      },
+      "bySide": {
+        "player": {
+          "n": 10,
+          "w": 9,
+          "d": 1,
+          "l": 0,
+          "score": 0.95,
+          "meanStandardizedAdvantage": 0.2558,
+          "medianStandardizedAdvantage": 0.2741,
+          "minStandardizedAdvantage": -0.0322,
+          "maxStandardizedAdvantage": 0.4327,
+          "meanApexRemainingFraction": 0.5971,
+          "meanOpponentRemainingFraction": 0.3413,
+          "meanRawHpMargin": 570.35,
+          "medianRawHpMargin": 611.25,
+          "endCategoryCounts": {
+            "cutoff-hp": 10
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        },
+        "enemy": {
+          "n": 10,
+          "w": 10,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.2596,
+          "medianStandardizedAdvantage": 0.288,
+          "minStandardizedAdvantage": 0.1229,
+          "maxStandardizedAdvantage": 0.3512,
+          "meanApexRemainingFraction": 0.5988,
+          "meanOpponentRemainingFraction": 0.3392,
+          "meanRawHpMargin": 579.01,
+          "medianRawHpMargin": 642.23,
+          "endCategoryCounts": {
+            "cutoff-hp": 10
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        }
+      },
+      "byOpponent": {
+        "minimax-2.0.0": {
+          "n": 10,
+          "w": 9,
+          "d": 1,
+          "l": 0,
+          "score": 0.95,
+          "meanStandardizedAdvantage": 0.2115,
+          "medianStandardizedAdvantage": 0.2487,
+          "minStandardizedAdvantage": -0.0322,
+          "maxStandardizedAdvantage": 0.4327,
+          "meanApexRemainingFraction": 0.4262,
+          "meanOpponentRemainingFraction": 0.2147,
+          "meanRawHpMargin": 471.59,
+          "medianRawHpMargin": 554.5,
+          "endCategoryCounts": {
+            "cutoff-hp": 10
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        },
+        "muse-0.7.1": {
+          "n": 10,
+          "w": 10,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.3039,
+          "medianStandardizedAdvantage": 0.2964,
+          "minStandardizedAdvantage": 0.2417,
+          "maxStandardizedAdvantage": 0.3686,
+          "meanApexRemainingFraction": 0.7697,
+          "meanOpponentRemainingFraction": 0.4658,
+          "meanRawHpMargin": 677.78,
+          "medianRawHpMargin": 661.05,
+          "endCategoryCounts": {
+            "cutoff-hp": 10
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 10
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        }
+      },
+      "byOpponentSide": {
+        "minimax-2.0.0": {
+          "player": {
+            "n": 5,
+            "w": 4,
+            "d": 1,
+            "l": 0,
+            "score": 0.9,
+            "meanStandardizedAdvantage": 0.2,
+            "medianStandardizedAdvantage": 0.2353,
+            "minStandardizedAdvantage": -0.0322,
+            "maxStandardizedAdvantage": 0.4327,
+            "meanApexRemainingFraction": 0.4061,
+            "meanOpponentRemainingFraction": 0.2061,
+            "meanRawHpMargin": 445.97,
+            "medianRawHpMargin": 524.67,
+            "endCategoryCounts": {
+              "cutoff-hp": 5
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          },
+          "enemy": {
+            "n": 5,
+            "w": 5,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.223,
+            "medianStandardizedAdvantage": 0.2692,
+            "minStandardizedAdvantage": 0.1229,
+            "maxStandardizedAdvantage": 0.3033,
+            "meanApexRemainingFraction": 0.4463,
+            "meanOpponentRemainingFraction": 0.2233,
+            "meanRawHpMargin": 497.21,
+            "medianRawHpMargin": 600.41,
+            "endCategoryCounts": {
+              "cutoff-hp": 5
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          }
+        },
+        "muse-0.7.1": {
+          "player": {
+            "n": 5,
+            "w": 5,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.3115,
+            "medianStandardizedAdvantage": 0.2958,
+            "minStandardizedAdvantage": 0.2417,
+            "maxStandardizedAdvantage": 0.3686,
+            "meanApexRemainingFraction": 0.7881,
+            "meanOpponentRemainingFraction": 0.4765,
+            "meanRawHpMargin": 694.74,
+            "medianRawHpMargin": 659.74,
+            "endCategoryCounts": {
+              "cutoff-hp": 5
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          },
+          "enemy": {
+            "n": 5,
+            "w": 5,
+            "d": 0,
+            "l": 0,
+            "score": 1,
+            "meanStandardizedAdvantage": 0.2963,
+            "medianStandardizedAdvantage": 0.297,
+            "minStandardizedAdvantage": 0.2424,
+            "maxStandardizedAdvantage": 0.3512,
+            "meanApexRemainingFraction": 0.7514,
+            "meanOpponentRemainingFraction": 0.4551,
+            "meanRawHpMargin": 660.81,
+            "medianRawHpMargin": 662.35,
+            "endCategoryCounts": {
+              "cutoff-hp": 5
+            },
+            "endCategoryShares": {
+              "cutoff-hp": 1
+            },
+            "terminationSourceCounts": {
+              "cutoff": 5
+            },
+            "conflictCount": 0,
+            "meanDurationSeconds": 60,
+            "medianDurationSeconds": 60,
+            "minDurationSeconds": 60,
+            "maxDurationSeconds": 60
+          }
+        }
+      }
+    }
+  },
+  "c2After60": {
+    "n": 20,
+    "meanAdvantageAt60": 0.2565,
+    "meanFinalAdvantage": 0.3964,
+    "meanDeltaAfter60": 0.1398,
+    "medianDeltaAfter60": 0.139,
+    "minDeltaAfter60": 0.0335,
+    "maxDeltaAfter60": 0.2512,
+    "increased": 20,
+    "decreased": 0,
+    "unchanged": 0,
+    "byOpponent": {
+      "minimax-2.0.0": {
+        "n": 10,
+        "meanAdvantageAt60": 0.3115,
+        "meanFinalAdvantage": 0.4637,
+        "meanDeltaAfter60": 0.1522,
+        "medianDeltaAfter60": 0.1465,
+        "increased": 10,
+        "decreased": 0,
+        "unchanged": 0
+      },
+      "muse-0.7.1": {
+        "n": 10,
+        "meanAdvantageAt60": 0.2016,
+        "meanFinalAdvantage": 0.3291,
+        "meanDeltaAfter60": 0.1274,
+        "medianDeltaAfter60": 0.1375,
+        "increased": 10,
+        "decreased": 0,
+        "unchanged": 0
+      }
+    }
+  },
+  "c2TimingCounts": {
+    "before60": 0,
+    "exactly60": 0,
+    "beyond60": 20
+  },
+  "c2Stall": [
+    "C2-minimax-2.0.0-992101-enemy",
+    "C2-minimax-2.0.0-992103-player",
+    "C2-muse-0.7.1-992103-player"
+  ],
+  "c3Paired": {
+    "n": 20,
+    "transitions": {
+      "W->D": 1,
+      "W->W": 19
+    },
+    "changedPairs": 1,
+    "changed": [
+      {
+        "caseId": "C3-minimax-2.0.0-992100-player",
+        "opponentKey": "minimax-2.0.0",
+        "seed": 992100,
+        "candidateSide": "player",
+        "transition": "W->D"
+      }
+    ],
+    "meanAdvantageDeltaFinal": 0.0012,
+    "medianAdvantageDeltaFinal": 0.0401
+  },
+  "typeContribution": {
+    "C1": {
+      "apex": {
+        "all": {
+          "spear": {
+            "initialCount": 300,
+            "initialHp": 28500,
+            "initialHpShare": 0.256,
+            "finalAliveCount": 250,
+            "finalHpRaw": 19147.6056,
+            "survivalRate": 0.8333,
+            "hpRetentionRate": 0.6718,
+            "hpLossRaw": 9352.3944,
+            "hpLossShare": 0.1949,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "sword": {
+            "initialCount": 200,
+            "initialHp": 34400,
+            "initialHpShare": 0.309,
+            "finalAliveCount": 188,
+            "finalHpRaw": 24673.2773,
+            "survivalRate": 0.94,
+            "hpRetentionRate": 0.7172,
+            "hpLossRaw": 9726.7227,
+            "hpLossShare": 0.2027,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "archer": {
+            "initialCount": 240,
+            "initialHp": 16320,
+            "initialHpShare": 0.1466,
+            "finalAliveCount": 191,
+            "finalHpRaw": 11949.3034,
+            "survivalRate": 0.7958,
+            "hpRetentionRate": 0.7322,
+            "hpLossRaw": 4370.6966,
+            "hpLossShare": 0.0911,
+            "initialAmmo": 9600,
+            "ammoRemainingAllUnits": 3960,
+            "ammoSpent": 5640
+          },
+          "lancer": {
+            "initialCount": 160,
+            "initialHp": 21120,
+            "initialHpShare": 0.1897,
+            "finalAliveCount": 74,
+            "finalHpRaw": 6066.8821,
+            "survivalRate": 0.4625,
+            "hpRetentionRate": 0.2873,
+            "hpLossRaw": 15053.1179,
+            "hpLossShare": 0.3137,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "horsearcher": {
+            "initialCount": 100,
+            "initialHp": 11000,
+            "initialHpShare": 0.0988,
+            "finalAliveCount": 21,
+            "finalHpRaw": 1523.8839,
+            "survivalRate": 0.21,
+            "hpRetentionRate": 0.1385,
+            "hpLossRaw": 9476.1161,
+            "hpLossShare": 0.1975,
+            "initialAmmo": 4000,
+            "ammoRemainingAllUnits": 2454,
+            "ammoSpent": 1546
+          }
+        },
+        "byOpponent": {
+          "minimax-2.0.0": {
+            "spear": {
+              "initialCount": 150,
+              "initialHp": 14250,
+              "initialHpShare": 0.256,
+              "finalAliveCount": 141,
+              "finalHpRaw": 10692.813,
+              "survivalRate": 0.94,
+              "hpRetentionRate": 0.7504,
+              "hpLossRaw": 3557.187,
+              "hpLossShare": 0.1525,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 100,
+              "initialHp": 17200,
+              "initialHpShare": 0.309,
+              "finalAliveCount": 95,
+              "finalHpRaw": 12316.7404,
+              "survivalRate": 0.95,
+              "hpRetentionRate": 0.7161,
+              "hpLossRaw": 4883.2596,
+              "hpLossShare": 0.2094,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 120,
+              "initialHp": 8160,
+              "initialHpShare": 0.1466,
+              "finalAliveCount": 80,
+              "finalHpRaw": 5050.5327,
+              "survivalRate": 0.6667,
+              "hpRetentionRate": 0.6189,
+              "hpLossRaw": 3109.4673,
+              "hpLossShare": 0.1333,
+              "initialAmmo": 4800,
+              "ammoRemainingAllUnits": 2207,
+              "ammoSpent": 2593
+            },
+            "lancer": {
+              "initialCount": 80,
+              "initialHp": 10560,
+              "initialHpShare": 0.1897,
+              "finalAliveCount": 40,
+              "finalHpRaw": 3528.4592,
+              "survivalRate": 0.5,
+              "hpRetentionRate": 0.3341,
+              "hpLossRaw": 7031.5408,
+              "hpLossShare": 0.3015,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 50,
+              "initialHp": 5500,
+              "initialHpShare": 0.0988,
+              "finalAliveCount": 11,
+              "finalHpRaw": 762.9718,
+              "survivalRate": 0.22,
+              "hpRetentionRate": 0.1387,
+              "hpLossRaw": 4737.0282,
+              "hpLossShare": 0.2031,
+              "initialAmmo": 2000,
+              "ammoRemainingAllUnits": 1112,
+              "ammoSpent": 888
+            }
+          },
+          "muse-0.7.1": {
+            "spear": {
+              "initialCount": 150,
+              "initialHp": 14250,
+              "initialHpShare": 0.256,
+              "finalAliveCount": 109,
+              "finalHpRaw": 8454.7925,
+              "survivalRate": 0.7267,
+              "hpRetentionRate": 0.5933,
+              "hpLossRaw": 5795.2075,
+              "hpLossShare": 0.235,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 100,
+              "initialHp": 17200,
+              "initialHpShare": 0.309,
+              "finalAliveCount": 93,
+              "finalHpRaw": 12356.5369,
+              "survivalRate": 0.93,
+              "hpRetentionRate": 0.7184,
+              "hpLossRaw": 4843.4631,
+              "hpLossShare": 0.1964,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 120,
+              "initialHp": 8160,
+              "initialHpShare": 0.1466,
+              "finalAliveCount": 111,
+              "finalHpRaw": 6898.7707,
+              "survivalRate": 0.925,
+              "hpRetentionRate": 0.8454,
+              "hpLossRaw": 1261.2293,
+              "hpLossShare": 0.0511,
+              "initialAmmo": 4800,
+              "ammoRemainingAllUnits": 1753,
+              "ammoSpent": 3047
+            },
+            "lancer": {
+              "initialCount": 80,
+              "initialHp": 10560,
+              "initialHpShare": 0.1897,
+              "finalAliveCount": 34,
+              "finalHpRaw": 2538.4228,
+              "survivalRate": 0.425,
+              "hpRetentionRate": 0.2404,
+              "hpLossRaw": 8021.5772,
+              "hpLossShare": 0.3253,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 50,
+              "initialHp": 5500,
+              "initialHpShare": 0.0988,
+              "finalAliveCount": 10,
+              "finalHpRaw": 760.9121,
+              "survivalRate": 0.2,
+              "hpRetentionRate": 0.1383,
+              "hpLossRaw": 4739.0879,
+              "hpLossShare": 0.1922,
+              "initialAmmo": 2000,
+              "ammoRemainingAllUnits": 1342,
+              "ammoSpent": 658
+            }
+          }
+        }
+      },
+      "opponent": {
+        "all": {
+          "spear": {
+            "initialCount": 300,
+            "initialHp": 28500,
+            "initialHpShare": 0.256,
+            "finalAliveCount": 241,
+            "finalHpRaw": 18360.5773,
+            "survivalRate": 0.8033,
+            "hpRetentionRate": 0.6442,
+            "hpLossRaw": 10139.4227,
+            "hpLossShare": 0.1325,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "sword": {
+            "initialCount": 200,
+            "initialHp": 34400,
+            "initialHpShare": 0.309,
+            "finalAliveCount": 132,
+            "finalHpRaw": 14457.7309,
+            "survivalRate": 0.66,
+            "hpRetentionRate": 0.4203,
+            "hpLossRaw": 19942.2691,
+            "hpLossShare": 0.2605,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "archer": {
+            "initialCount": 240,
+            "initialHp": 16320,
+            "initialHpShare": 0.1466,
+            "finalAliveCount": 2,
+            "finalHpRaw": 80.7791,
+            "survivalRate": 0.0083,
+            "hpRetentionRate": 0.0049,
+            "hpLossRaw": 16239.2209,
+            "hpLossShare": 0.2122,
+            "initialAmmo": 9600,
+            "ammoRemainingAllUnits": 7039,
+            "ammoSpent": 2561
+          },
+          "lancer": {
+            "initialCount": 160,
+            "initialHp": 21120,
+            "initialHpShare": 0.1897,
+            "finalAliveCount": 3,
+            "finalHpRaw": 69.3855,
+            "survivalRate": 0.0187,
+            "hpRetentionRate": 0.0033,
+            "hpLossRaw": 21050.6145,
+            "hpLossShare": 0.275,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "horsearcher": {
+            "initialCount": 100,
+            "initialHp": 11000,
+            "initialHpShare": 0.0988,
+            "finalAliveCount": 24,
+            "finalHpRaw": 1829.9426,
+            "survivalRate": 0.24,
+            "hpRetentionRate": 0.1664,
+            "hpLossRaw": 9170.0574,
+            "hpLossShare": 0.1198,
+            "initialAmmo": 4000,
+            "ammoRemainingAllUnits": 2940,
+            "ammoSpent": 1060
+          }
+        },
+        "byOpponent": {
+          "minimax-2.0.0": {
+            "spear": {
+              "initialCount": 150,
+              "initialHp": 14250,
+              "initialHpShare": 0.256,
+              "finalAliveCount": 120,
+              "finalHpRaw": 9040.2125,
+              "survivalRate": 0.8,
+              "hpRetentionRate": 0.6344,
+              "hpLossRaw": 5209.7875,
+              "hpLossShare": 0.1281,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 100,
+              "initialHp": 17200,
+              "initialHpShare": 0.309,
+              "finalAliveCount": 52,
+              "finalHpRaw": 5903.2645,
+              "survivalRate": 0.52,
+              "hpRetentionRate": 0.3432,
+              "hpLossRaw": 11296.7355,
+              "hpLossShare": 0.2779,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 120,
+              "initialHp": 8160,
+              "initialHpShare": 0.1466,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 8160,
+              "hpLossShare": 0.2007,
+              "initialAmmo": 4800,
+              "ammoRemainingAllUnits": 3770,
+              "ammoSpent": 1030
+            },
+            "lancer": {
+              "initialCount": 80,
+              "initialHp": 10560,
+              "initialHpShare": 0.1897,
+              "finalAliveCount": 3,
+              "finalHpRaw": 69.3855,
+              "survivalRate": 0.0375,
+              "hpRetentionRate": 0.0066,
+              "hpLossRaw": 10490.6145,
+              "hpLossShare": 0.258,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 50,
+              "initialHp": 5500,
+              "initialHpShare": 0.0988,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 5500,
+              "hpLossShare": 0.1353,
+              "initialAmmo": 2000,
+              "ammoRemainingAllUnits": 1809,
+              "ammoSpent": 191
+            }
+          },
+          "muse-0.7.1": {
+            "spear": {
+              "initialCount": 150,
+              "initialHp": 14250,
+              "initialHpShare": 0.256,
+              "finalAliveCount": 121,
+              "finalHpRaw": 9320.3647,
+              "survivalRate": 0.8067,
+              "hpRetentionRate": 0.6541,
+              "hpLossRaw": 4929.6353,
+              "hpLossShare": 0.1374,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 100,
+              "initialHp": 17200,
+              "initialHpShare": 0.309,
+              "finalAliveCount": 80,
+              "finalHpRaw": 8554.4664,
+              "survivalRate": 0.8,
+              "hpRetentionRate": 0.4974,
+              "hpLossRaw": 8645.5336,
+              "hpLossShare": 0.2409,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 120,
+              "initialHp": 8160,
+              "initialHpShare": 0.1466,
+              "finalAliveCount": 2,
+              "finalHpRaw": 80.7791,
+              "survivalRate": 0.0167,
+              "hpRetentionRate": 0.0099,
+              "hpLossRaw": 8079.2209,
+              "hpLossShare": 0.2251,
+              "initialAmmo": 4800,
+              "ammoRemainingAllUnits": 3269,
+              "ammoSpent": 1531
+            },
+            "lancer": {
+              "initialCount": 80,
+              "initialHp": 10560,
+              "initialHpShare": 0.1897,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 10560,
+              "hpLossShare": 0.2943,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 50,
+              "initialHp": 5500,
+              "initialHpShare": 0.0988,
+              "finalAliveCount": 24,
+              "finalHpRaw": 1829.9426,
+              "survivalRate": 0.48,
+              "hpRetentionRate": 0.3327,
+              "hpLossRaw": 3670.0574,
+              "hpLossShare": 0.1023,
+              "initialAmmo": 2000,
+              "ammoRemainingAllUnits": 1131,
+              "ammoSpent": 869
+            }
+          }
+        }
+      }
+    },
+    "C3": {
+      "apex": {
+        "all": {
+          "spear": {
+            "initialCount": 160,
+            "initialHp": 15200,
+            "initialHpShare": 0.3408,
+            "finalAliveCount": 139,
+            "finalHpRaw": 10163.6548,
+            "survivalRate": 0.8688,
+            "hpRetentionRate": 0.6687,
+            "hpLossRaw": 5036.3452,
+            "hpLossShare": 0.2809,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "sword": {
+            "initialCount": 80,
+            "initialHp": 13760,
+            "initialHpShare": 0.3085,
+            "finalAliveCount": 74,
+            "finalHpRaw": 9425.6496,
+            "survivalRate": 0.925,
+            "hpRetentionRate": 0.685,
+            "hpLossRaw": 4334.3504,
+            "hpLossShare": 0.2417,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "archer": {
+            "initialCount": 120,
+            "initialHp": 8160,
+            "initialHpShare": 0.183,
+            "finalAliveCount": 88,
+            "finalHpRaw": 5381.2764,
+            "survivalRate": 0.7333,
+            "hpRetentionRate": 0.6595,
+            "hpLossRaw": 2778.7236,
+            "hpLossShare": 0.155,
+            "initialAmmo": 4800,
+            "ammoRemainingAllUnits": 2143,
+            "ammoSpent": 2657
+          },
+          "lancer": {
+            "initialCount": 40,
+            "initialHp": 5280,
+            "initialHpShare": 0.1184,
+            "finalAliveCount": 13,
+            "finalHpRaw": 1047.6053,
+            "survivalRate": 0.325,
+            "hpRetentionRate": 0.1984,
+            "hpLossRaw": 4232.3947,
+            "hpLossShare": 0.236,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "horsearcher": {
+            "initialCount": 20,
+            "initialHp": 2200,
+            "initialHpShare": 0.0493,
+            "finalAliveCount": 9,
+            "finalHpRaw": 650.9907,
+            "survivalRate": 0.45,
+            "hpRetentionRate": 0.2959,
+            "hpLossRaw": 1549.0093,
+            "hpLossShare": 0.0864,
+            "initialAmmo": 800,
+            "ammoRemainingAllUnits": 421,
+            "ammoSpent": 379
+          }
+        },
+        "byOpponent": {
+          "minimax-2.0.0": {
+            "spear": {
+              "initialCount": 80,
+              "initialHp": 7600,
+              "initialHpShare": 0.3408,
+              "finalAliveCount": 61,
+              "finalHpRaw": 4359.6401,
+              "survivalRate": 0.7625,
+              "hpRetentionRate": 0.5736,
+              "hpLossRaw": 3240.3599,
+              "hpLossShare": 0.2532,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 40,
+              "initialHp": 6880,
+              "initialHpShare": 0.3085,
+              "finalAliveCount": 34,
+              "finalHpRaw": 3341.2087,
+              "survivalRate": 0.85,
+              "hpRetentionRate": 0.4856,
+              "hpLossRaw": 3538.7913,
+              "hpLossShare": 0.2766,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 60,
+              "initialHp": 4080,
+              "initialHpShare": 0.183,
+              "finalAliveCount": 29,
+              "finalHpRaw": 1720.0727,
+              "survivalRate": 0.4833,
+              "hpRetentionRate": 0.4216,
+              "hpLossRaw": 2359.9273,
+              "hpLossShare": 0.1844,
+              "initialAmmo": 2400,
+              "ammoRemainingAllUnits": 1293,
+              "ammoSpent": 1107
+            },
+            "lancer": {
+              "initialCount": 20,
+              "initialHp": 2640,
+              "initialHpShare": 0.1184,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 2640,
+              "hpLossShare": 0.2063,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 10,
+              "initialHp": 1100,
+              "initialHpShare": 0.0493,
+              "finalAliveCount": 2,
+              "finalHpRaw": 82.879,
+              "survivalRate": 0.2,
+              "hpRetentionRate": 0.0753,
+              "hpLossRaw": 1017.121,
+              "hpLossShare": 0.0795,
+              "initialAmmo": 400,
+              "ammoRemainingAllUnits": 201,
+              "ammoSpent": 199
+            }
+          },
+          "muse-0.7.1": {
+            "spear": {
+              "initialCount": 80,
+              "initialHp": 7600,
+              "initialHpShare": 0.3408,
+              "finalAliveCount": 78,
+              "finalHpRaw": 5804.0147,
+              "survivalRate": 0.975,
+              "hpRetentionRate": 0.7637,
+              "hpLossRaw": 1795.9853,
+              "hpLossShare": 0.3498,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 40,
+              "initialHp": 6880,
+              "initialHpShare": 0.3085,
+              "finalAliveCount": 40,
+              "finalHpRaw": 6084.4409,
+              "survivalRate": 1,
+              "hpRetentionRate": 0.8844,
+              "hpLossRaw": 795.5591,
+              "hpLossShare": 0.1549,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 60,
+              "initialHp": 4080,
+              "initialHpShare": 0.183,
+              "finalAliveCount": 59,
+              "finalHpRaw": 3661.2037,
+              "survivalRate": 0.9833,
+              "hpRetentionRate": 0.8974,
+              "hpLossRaw": 418.7963,
+              "hpLossShare": 0.0816,
+              "initialAmmo": 2400,
+              "ammoRemainingAllUnits": 850,
+              "ammoSpent": 1550
+            },
+            "lancer": {
+              "initialCount": 20,
+              "initialHp": 2640,
+              "initialHpShare": 0.1184,
+              "finalAliveCount": 13,
+              "finalHpRaw": 1047.6053,
+              "survivalRate": 0.65,
+              "hpRetentionRate": 0.3968,
+              "hpLossRaw": 1592.3947,
+              "hpLossShare": 0.3101,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 10,
+              "initialHp": 1100,
+              "initialHpShare": 0.0493,
+              "finalAliveCount": 7,
+              "finalHpRaw": 568.1117,
+              "survivalRate": 0.7,
+              "hpRetentionRate": 0.5165,
+              "hpLossRaw": 531.8883,
+              "hpLossShare": 0.1036,
+              "initialAmmo": 400,
+              "ammoRemainingAllUnits": 220,
+              "ammoSpent": 180
+            }
+          }
+        }
+      },
+      "opponent": {
+        "all": {
+          "spear": {
+            "initialCount": 160,
+            "initialHp": 15200,
+            "initialHpShare": 0.3408,
+            "finalAliveCount": 130,
+            "finalHpRaw": 10855.6787,
+            "survivalRate": 0.8125,
+            "hpRetentionRate": 0.7142,
+            "hpLossRaw": 4344.3213,
+            "hpLossShare": 0.1476,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "sword": {
+            "initialCount": 80,
+            "initialHp": 13760,
+            "initialHpShare": 0.3085,
+            "finalAliveCount": 48,
+            "finalHpRaw": 4319.8374,
+            "survivalRate": 0.6,
+            "hpRetentionRate": 0.3139,
+            "hpLossRaw": 9440.1626,
+            "hpLossShare": 0.3208,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "archer": {
+            "initialCount": 120,
+            "initialHp": 8160,
+            "initialHpShare": 0.183,
+            "finalAliveCount": 0,
+            "finalHpRaw": 0,
+            "survivalRate": 0,
+            "hpRetentionRate": 0,
+            "hpLossRaw": 8160,
+            "hpLossShare": 0.2773,
+            "initialAmmo": 4800,
+            "ammoRemainingAllUnits": 3716,
+            "ammoSpent": 1084
+          },
+          "lancer": {
+            "initialCount": 40,
+            "initialHp": 5280,
+            "initialHpShare": 0.1184,
+            "finalAliveCount": 0,
+            "finalHpRaw": 0,
+            "survivalRate": 0,
+            "hpRetentionRate": 0,
+            "hpLossRaw": 5280,
+            "hpLossShare": 0.1794,
+            "initialAmmo": 0,
+            "ammoRemainingAllUnits": 0,
+            "ammoSpent": 0
+          },
+          "horsearcher": {
+            "initialCount": 20,
+            "initialHp": 2200,
+            "initialHpShare": 0.0493,
+            "finalAliveCount": 0,
+            "finalHpRaw": 0,
+            "survivalRate": 0,
+            "hpRetentionRate": 0,
+            "hpLossRaw": 2200,
+            "hpLossShare": 0.0748,
+            "initialAmmo": 800,
+            "ammoRemainingAllUnits": 696,
+            "ammoSpent": 104
+          }
+        },
+        "byOpponent": {
+          "minimax-2.0.0": {
+            "spear": {
+              "initialCount": 80,
+              "initialHp": 7600,
+              "initialHpShare": 0.3408,
+              "finalAliveCount": 51,
+              "finalHpRaw": 3438.6382,
+              "survivalRate": 0.6375,
+              "hpRetentionRate": 0.4525,
+              "hpLossRaw": 4161.3618,
+              "hpLossShare": 0.2376,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 40,
+              "initialHp": 6880,
+              "initialHpShare": 0.3085,
+              "finalAliveCount": 14,
+              "finalHpRaw": 1349.2644,
+              "survivalRate": 0.35,
+              "hpRetentionRate": 0.1961,
+              "hpLossRaw": 5530.7356,
+              "hpLossShare": 0.3158,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 60,
+              "initialHp": 4080,
+              "initialHpShare": 0.183,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 4080,
+              "hpLossShare": 0.233,
+              "initialAmmo": 2400,
+              "ammoRemainingAllUnits": 1810,
+              "ammoSpent": 590
+            },
+            "lancer": {
+              "initialCount": 20,
+              "initialHp": 2640,
+              "initialHpShare": 0.1184,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 2640,
+              "hpLossShare": 0.1508,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 10,
+              "initialHp": 1100,
+              "initialHpShare": 0.0493,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 1100,
+              "hpLossShare": 0.0628,
+              "initialAmmo": 400,
+              "ammoRemainingAllUnits": 369,
+              "ammoSpent": 31
+            }
+          },
+          "muse-0.7.1": {
+            "spear": {
+              "initialCount": 80,
+              "initialHp": 7600,
+              "initialHpShare": 0.3408,
+              "finalAliveCount": 79,
+              "finalHpRaw": 7417.0405,
+              "survivalRate": 0.9875,
+              "hpRetentionRate": 0.9759,
+              "hpLossRaw": 182.9595,
+              "hpLossShare": 0.0154,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "sword": {
+              "initialCount": 40,
+              "initialHp": 6880,
+              "initialHpShare": 0.3085,
+              "finalAliveCount": 34,
+              "finalHpRaw": 2970.5731,
+              "survivalRate": 0.85,
+              "hpRetentionRate": 0.4318,
+              "hpLossRaw": 3909.4269,
+              "hpLossShare": 0.3282,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "archer": {
+              "initialCount": 60,
+              "initialHp": 4080,
+              "initialHpShare": 0.183,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 4080,
+              "hpLossShare": 0.3425,
+              "initialAmmo": 2400,
+              "ammoRemainingAllUnits": 1906,
+              "ammoSpent": 494
+            },
+            "lancer": {
+              "initialCount": 20,
+              "initialHp": 2640,
+              "initialHpShare": 0.1184,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 2640,
+              "hpLossShare": 0.2216,
+              "initialAmmo": 0,
+              "ammoRemainingAllUnits": 0,
+              "ammoSpent": 0
+            },
+            "horsearcher": {
+              "initialCount": 10,
+              "initialHp": 1100,
+              "initialHpShare": 0.0493,
+              "finalAliveCount": 0,
+              "finalHpRaw": 0,
+              "survivalRate": 0,
+              "hpRetentionRate": 0,
+              "hpLossRaw": 1100,
+              "hpLossShare": 0.0923,
+              "initialAmmo": 400,
+              "ammoRemainingAllUnits": 327,
+              "ammoSpent": 73
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "loadGameMs": {
+      "min": 2.173,
+      "median": 4.614,
+      "max": 37.482,
+      "mean": 7.1
+    },
+    "strategyLoadMs": {
+      "min": 0.502,
+      "median": 1.359,
+      "max": 2.099,
+      "mean": 1.336
+    },
+    "battleSetupMs": {
+      "min": 28.235,
+      "median": 43.093,
+      "max": 68.87,
+      "mean": 46.07
+    },
+    "simulationMs": {
+      "min": 1202.287,
+      "median": 1282.985,
+      "max": 1376.835,
+      "mean": 1286.211
+    },
+    "resultAssemblyMs": {
+      "min": 0.187,
+      "median": 0.272,
+      "max": 0.941,
+      "mean": 0.418
+    },
+    "wallDurationMs": {
+      "min": 1252.821,
+      "median": 1336.568,
+      "max": 1439.578,
+      "mean": 1341.165
+    }
+  },
+  "warmSummary": {
+    "loadGameMs": {
+      "min": 2.173,
+      "median": 4.583,
+      "max": 7.252,
+      "mean": 4.338
+    },
+    "strategyLoadMs": {
+      "min": 0.502,
+      "median": 1.093,
+      "max": 1.936,
+      "mean": 1.267
+    },
+    "battleSetupMs": {
+      "min": 28.235,
+      "median": 42.393,
+      "max": 68.87,
+      "mean": 44.413
+    },
+    "simulationMs": {
+      "min": 1202.287,
+      "median": 1278.537,
+      "max": 1376.835,
+      "mean": 1286.1
+    },
+    "resultAssemblyMs": {
+      "min": 0.187,
+      "median": 0.264,
+      "max": 0.941,
+      "mean": 0.389
+    },
+    "wallDurationMs": {
+      "min": 1252.821,
+      "median": 1332.974,
+      "max": 1439.578,
+      "mean": 1336.532
+    }
+  },
+  "first": {
+    "index": 0,
+    "seed": 8001,
+    "timings": {
+      "loadGameMs": 37.482,
+      "strategyLoadMs": 2.099,
+      "battleSetupMs": 64.293,
+      "simulationMs": 1287.432,
+      "resultAssemblyMs": 0.736
+    },
+    "wallDurationMs": 1392.123,
+    "wallSumComponents": 1392.0420000000001,
+    "termination": "cutoff",
+    "actualTick": 180
+  }
+}

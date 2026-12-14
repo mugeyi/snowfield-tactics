@@ -1,0 +1,11 @@
+{
+  "valid": true,
+  "failedChecks": [],
+  "resultCounts": {
+    "C1": 40,
+    "C2": 20,
+    "C3": 20
+  },
+  "artifacts": 57,
+  "anomalyRegister": "manifest/anomaly-register.json"
+}

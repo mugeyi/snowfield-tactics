@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "failures": [],
+  "outFile": "D:\\workspace\\_snowfield_review_20261214\\c-stage\\manifest\\preflight.json",
+  "git": {
+    "branch": "feature/b-trusted-evaluator",
+    "head": "a85c1d48f3379adf743638c7644902ec936369b3",
+    "main": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+    "status": ""
+  },
+  "hashes": {
+    "evaluator": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df",
+    "engine": "774d85d48c28da6d3db02a4ed593c800bc38f1409761b38af760205ed00daae4",
+    "loader": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112",
+    "harness": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09",
+    "apex": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+    "minimax": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+    "muse071": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab"
+  },
+  "rosters": {
+    "standard": {
+      "units": 50,
+      "cost": 3816,
+      "hp": 5567
+    },
+    "small": {
+      "units": 21,
+      "cost": 1422,
+      "hp": 2230
+    }
+  },
+  "seedHistory": {
+    "filesScanned": 359,
+    "literalHits": 6,
+    "rangeHits": 4,
+    "evidenceSeedValues": [
+      357108,
+      991200,
+      991230,
+      991231,
+      991232,
+      991233,
+      991234
+    ]
+  }
+}

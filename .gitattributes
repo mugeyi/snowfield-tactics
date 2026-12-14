@@ -1,5 +1,5 @@
-# Keep the archived evidence byte-stable across Windows/Linux checkouts so the
+# Keep archived evidence byte-exact (including CRLF/LF) across checkouts so the
 # SHA-256 inventory in stages/MANIFEST.sha256 can be verified from Git blobs.
-stages/** text eol=lf
+stages/** -text
 stages/**/*.zip binary
 STABLE_BASELINES.md text eol=lf

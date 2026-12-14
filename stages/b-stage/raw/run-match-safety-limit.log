@@ -1,0 +1,5 @@
+Evaluator Test No-op v1.0.0（蓝） vs Evaluator Test No-op v1.0.0（红）  seed=123
+评测器: snowfield-tick-exact v1.0.0  模式=native  安全上限=10 tick
+结束: safety_limit (safety-limit)  tick=10  elapsed=0.333333s
+结果摘要: sha256:c6e93531ce965a174ee46ac99b84f2a0ff5848bc0cd210cc963fe0dbb21bd67b
+未完成/不计入可信强度统计： safety-limit

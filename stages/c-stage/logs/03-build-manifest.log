@@ -1,0 +1,104 @@
+{
+  "manifest": "manifest/experiment-manifest.json",
+  "sha256": "4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5",
+  "totalCases": 80,
+  "counts": {
+    "C1": 40,
+    "C2": 20,
+    "C3": 20
+  },
+  "first": {
+    "order": 1,
+    "caseId": "C1-minimax-2.0.0-992100-player",
+    "block": "C1",
+    "opponentKey": "minimax-2.0.0",
+    "opponentLabel": "MiniMax 2.0.0",
+    "opponentFile": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+    "candidateFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+    "candidateSide": "player",
+    "seed": 992100,
+    "mode": "cutoff",
+    "maxTicks": 1800,
+    "safetyTicks": null,
+    "rosterName": "standard",
+    "roster": {
+      "spear": 15,
+      "sword": 10,
+      "archer": 12,
+      "lancer": 8,
+      "horsearcher": 5
+    },
+    "enemyRoster": {
+      "spear": 15,
+      "sword": 10,
+      "archer": 12,
+      "lancer": 8,
+      "horsearcher": 5
+    },
+    "formations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "enemyFormations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "playerFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+    "enemyFile": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+    "pairingKey": "minimax-2.0.0|992100|player",
+    "pairedC1CaseId": "C1-minimax-2.0.0-992100-player"
+  },
+  "last": {
+    "order": 80,
+    "caseId": "C3-muse-0.7.1-992104-enemy",
+    "block": "C3",
+    "opponentKey": "muse-0.7.1",
+    "opponentLabel": "Muse 0.7.1",
+    "opponentFile": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+    "candidateFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+    "candidateSide": "enemy",
+    "seed": 992104,
+    "mode": "cutoff",
+    "maxTicks": 1800,
+    "safetyTicks": null,
+    "rosterName": "small",
+    "roster": {
+      "spear": 8,
+      "sword": 4,
+      "archer": 6,
+      "lancer": 2,
+      "horsearcher": 1
+    },
+    "enemyRoster": {
+      "spear": 8,
+      "sword": 4,
+      "archer": 6,
+      "lancer": 2,
+      "horsearcher": 1
+    },
+    "formations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "enemyFormations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "playerFile": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+    "enemyFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+    "pairingKey": "muse-0.7.1|992104|enemy",
+    "pairedC1CaseId": "C1-muse-0.7.1-992104-enemy"
+  }
+}

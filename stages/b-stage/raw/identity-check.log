@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-14T15:30:38.591Z",
+  "legacyId": "legacy-frame-harness",
+  "legacyBaselineCommit": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+  "baselineFilesFromGit": {
+    "agent-kit/sim/harness.mjs": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09",
+    "agent-kit/sim/loader.mjs": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112",
+    "agent-kit/sim/game.js": "1becccfe2128bd43ced6a2a4301fdc59a2c9abe479e527c4017b264f26ab5f46"
+  },
+  "baselineEqualsLegacyConstant": true,
+  "currentCanonicalLf": {
+    "agent-kit/sim/harness.mjs": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09",
+    "agent-kit/sim/loader.mjs": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112",
+    "agent-kit/sim/game.js": "774d85d48c28da6d3db02a4ed593c800bc38f1409761b38af760205ed00daae4"
+  },
+  "harnessAndLoaderUnchanged": true,
+  "gameChangedByEvaluationHooks": true,
+  "currentEvaluatorSha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df",
+  "baselineToolsImportLegacyHarness": {
+    "agent-kit/tools/run-match.mjs": true,
+    "agent-kit/tools/evaluate.mjs": true
+  }
+}
