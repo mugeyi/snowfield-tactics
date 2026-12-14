@@ -427,6 +427,7 @@ function advanceChargeState(unit,opts,dt){
   if(!unit||unit.type!=="lancer"||unit.dead)return"unavailable";
   initializeChargeState(unit);
   unit.chargeCooldown=Math.max(0,unit.chargeCooldown-dt);
+  if(unit.chargeCooldown<1e-9)unit.chargeCooldown=0;/* 5.5s at 30Hz = 165 subsequent ticks; snap float residue */
   unit.chargePhaseTime=Math.max(0,unit.chargePhaseTime-dt);
   var chargeOrdered=opts.orderAction==="charge"||opts.orderAction==="flank";
   if(unit.chargePhase==="recovering"){
@@ -493,7 +494,7 @@ function evaluateChargeImpact(attacker,target,opts){
 function completeChargeImpact(unit){
   if(!unit)return;
   unit.chargeImpacts=(unit.chargeImpacts||0)+1;
-  unit.chargeCooldown=5.5;
+  unit.chargeCooldown=5.5;/* set after this tick's advance; the first decrement is on the next tick */
   unit.chargePhase="recovering";
   unit.chargePhaseTime=1.35;
 }
@@ -4065,7 +4066,7 @@ function turnTowardUnit(unit,point,maxStep){
 function updateUnitCombat(unit,target,distance,dt){
   if(unit.dead)return;
   unit.attackTimer=Math.max(0,unit.attackTimer-dt);
-  unit.chargeCooldown=Math.max(0,(unit.chargeCooldown||0)-dt);
+  /* chargeCooldown is a lancer-only timer, advanced once per tick in advanceChargeState. */
   if(unit.pendingAttack){
     var pendingTarget=game.units.find(function(c){return c.id===unit.pendingAttack.targetId;});
     if(!pendingTarget||pendingTarget.dead){

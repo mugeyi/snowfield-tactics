@@ -1,19 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runMatch } from '../sim/evaluator.mjs';
+import { runMatch, RULES_VERSION, ENGINE_VERSION } from '../sim/evaluator.mjs';
 import {
   captureState, deterministicPart, fixtureStrategy, readJson, sampleAt, strategyPath,
 } from './helpers.mjs';
 
+// D2.1 intentionally changed M-01 lancer chargeCooldown. The pre-D2.1 fix-
+// tures remain beside these files as *.pre-d2.1.json for provenance; the
+// active matcher below is the D2.1 rules golden fixture.
 const baseline = readJson(fixtureStrategy('baseline-traces.json'));
-const prototype = readJson(fixtureStrategy('prototype-reference.json'));
+const reference = readJson(fixtureStrategy('d2.1-rule-reference.json'));
 const apex = strategyPath('chatgpt-apex-4.0.0.mjs');
 const minimax = strategyPath('minimax-v2-agent-2.0.0.mjs');
 const muse070 = strategyPath('muse-v2-agent-0.7.0.mjs');
+const [refA60, refA120, refB60] = reference.cases;
 
 const traceA = baseline.traces.find((trace) => trace.id === 'seed991200-apex-player-minimax-enemy');
 const traceB = baseline.traces.find((trace) => trace.id === 'seed357108-muse070-player-apex-enemy');
 assert.ok(traceA && traceB);
+assert.equal(refA60.label, 'd2.1-reference-a60');
+assert.equal(refA120.label, 'seed991200-apex-player-minimax-enemy');
+assert.equal(refB60.label, 'seed357108-muse070-player-apex-enemy');
 
 function runCollecting(config, checkpoints) {
   const samples = [];
@@ -27,18 +34,13 @@ function runCollecting(config, checkpoints) {
   return { result, samples };
 }
 
-// Apex (player) vs MiniMax 2.0.0 (enemy), seed 991200. These are the same
-// inputs as the prior exact-tick prototype's Apex-protagonist trajectory.
+// Same inputs as B's representative matches, re-frozen under D2.1 rules.
 const a60 = runCollecting({
   playerFile: apex, enemyFile: minimax, seed: 991200, mode: 'cutoff', maxTicks: 1800,
 }, [1, 600, 1200, 1800]);
 const a120 = runCollecting({
   playerFile: apex, enemyFile: minimax, seed: 991200, mode: 'cutoff', maxTicks: 3600,
-}, [1, 600, 1200, 1800, 2316]);
-
-// The user-directed original nondeterminism case: Muse 0.7.0 player, Apex
-// enemy, seed 357108. One run observes process states; a second run verifies
-// that fresh modules/environments produce the same deterministic result.
+}, [1, 600, 1200, 1800, 2316, 3600]);
 const b60 = runCollecting({
   playerFile: muse070, enemyFile: apex, seed: 357108, mode: 'cutoff', maxTicks: 1800,
 }, [1, 600, 1200, 1800]);
@@ -46,43 +48,32 @@ const b60Repeat = runMatch({
   playerFile: muse070, enemyFile: apex, seed: 357108, mode: 'cutoff', maxTicks: 1800,
 });
 
-test('representative matches agree with the prior exact-tick prototype output', () => {
-  const case60 = prototype.cases.find((entry) => entry.cutoff_seconds === 60);
-  const case120 = prototype.cases.find((entry) => entry.cutoff_seconds === 120);
-  assert.ok(case60 && case120);
-
-  assert.equal(a60.result.termination.source, 'cutoff');
-  assert.equal(a60.result.termination.actualTick, 1800);
-  assert.equal(a60.result.termination.actualTick, case60.ticks_executed);
-  assert.equal(a60.result.outcome.winner, case60.winner_abs);
-  assert.deepEqual(a60.result.finalState.hpDisplay, case60.hp);
-  assert.deepEqual(a60.result.finalState.survivors, case60.alive);
-  assert.equal(a60.result.runtime.player.decisions, case60.runtime.player.decisions);
-  assert.equal(a60.result.runtime.enemy.decisions, case60.runtime.enemy.decisions);
-  assert.equal(a60.result.runtime.player.errors, 0);
-  assert.equal(a60.result.runtime.enemy.errors, 0);
-  assert.equal(a60.result.outcome.endReason, 'hp-threshold');
-
-  assert.equal(a120.result.termination.source, 'engine');
-  assert.equal(a120.result.termination.actualTick, 2316);
-  assert.equal(a120.result.termination.actualTick, case120.ticks_executed);
-  assert.equal(a120.result.outcome.winner, case120.winner_abs);
-  assert.deepEqual(a120.result.finalState.hpDisplay, case120.hp);
-  assert.deepEqual(a120.result.finalState.survivors, case120.alive);
-  assert.equal(a120.result.runtime.player.decisions, case120.runtime.player.decisions);
-  assert.equal(a120.result.runtime.enemy.decisions, case120.runtime.enemy.decisions);
-  assert.equal(a120.result.runtime.player.errors, 0);
-  assert.equal(a120.result.runtime.enemy.errors, 0);
-  assert.equal(a120.result.outcome.endReason, 'enemy-army-wiped');
-  assert.equal(a120.result.engineResult.outcome, 'victory');
-  assert.equal(a120.result.outcome.primarySource, 'engine');
+test('representative D2.1 matches agree with the frozen D2.1 rule reference', () => {
+  assert.equal(reference.provenance.rulesVersion, RULES_VERSION);
+  assert.equal(reference.provenance.engineVersion, ENGINE_VERSION);
+  for (const [run, ref] of [[a60.result, refA60], [a120.result, refA120], [b60.result, refB60]]) {
+    assert.equal(run.termination.source, ref.terminationSource);
+    assert.equal(run.termination.actualTick, ref.actualTick);
+    assert.equal(run.outcome.winner, ref.winner);
+    assert.equal(run.outcome.endReason, ref.endReason);
+    assert.deepEqual(run.finalState.hpDisplay, ref.hpDisplay);
+    assert.deepEqual(run.finalState.survivors, ref.survivors);
+    assert.deepEqual({ player: run.runtime.player.decisions, enemy: run.runtime.enemy.decisions }, ref.decisions);
+    assert.equal(run.runtime.player.errors, 0);
+    assert.equal(run.runtime.enemy.errors, 0);
+  }
+  // D2.1 deliberately extends play in the former early-engine-end case.
+  assert.equal(a120.result.termination.actualTick, 3600);
+  assert.equal(a120.result.termination.source, 'cutoff');
+  assert.equal(a120.result.engineResult, null);
+  assert.equal(a120.result.outcome.primarySource, 'cutoff');
 });
 
-test('fixed-tick health, positions, orders, and decision states match the baseline trace', () => {
+test('D2.1 fixed-tick health, positions, orders, and decision states match the new baseline trace', () => {
   for (const tick of [1, 600, 1200, 1800]) {
     assert.deepEqual(sampleAt(a60.samples, tick), sampleAt(traceA.samples, tick), `A60 tick ${tick}`);
   }
-  for (const tick of [1, 600, 1200, 1800, 2316]) {
+  for (const tick of [1, 600, 1200, 1800, 2316, 3600]) {
     assert.deepEqual(sampleAt(a120.samples, tick), sampleAt(traceA.samples, tick), `A120 tick ${tick}`);
   }
   for (const tick of [1, 600, 1200, 1800]) {

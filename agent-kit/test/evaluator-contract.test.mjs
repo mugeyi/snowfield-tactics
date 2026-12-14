@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import {
-  EVALUATOR_ID, EVALUATOR_VERSION, LEGACY_FRAME_EVALUATOR, RESULT_SCHEMA_VERSION,
+  EVALUATOR_ID, EVALUATOR_VERSION, ENGINE_VERSION, RULES_VERSION, RULES_BASELINE_TAG,
+  RULES_BASELINE_COMMIT, LEGACY_FRAME_EVALUATOR, RESULT_SCHEMA_VERSION,
   TICKS_PER_SECOND,
   runMatch, runMirrored, secondsToTicks,
 } from '../sim/evaluator.mjs';
@@ -20,9 +21,10 @@ test('60 s cutoff is exactly 1800 ticks and 50 synchronous decisions per side', 
   assert.equal(TICKS_PER_SECOND, 30);
   // template-agent.mjs is an existing synchronous entrant and has module-level
   // call state, so self-play also exercises the per-side module boundary.
+  // Seed 121 reaches the cutoff under D2.1; seed 123 now ends early (1424).
   const result = runMatch({
     playerFile: template, enemyFile: template,
-    seed: 123, mode: 'cutoff', maxTicks: 1800,
+    seed: 121, mode: 'cutoff', maxTicks: 1800,
   });
   assert.equal(result.termination.mode, 'cutoff');
   assert.equal(result.termination.source, 'cutoff');
@@ -44,13 +46,13 @@ test('60 s cutoff is exactly 1800 ticks and 50 synchronous decisions per side', 
 });
 
 test('engine termination before the cutoff keeps its actual tick and is not padded', () => {
-  // Expected result is copied from review evidence RERUN-03:
-  // seed 991200, Apex (player) vs MiniMax 2.0.0 (enemy), 120 s budget,
-  // engine ends by enemy-army-wiped at tick 2316.
+  // D2.1 golden scenario: template self-play seed 124 ends early, by
+  // enemy-army-wiped at tick 1766, under the repaired M-01 rules. (The old
+  // Apex seed-991200 120 s case no longer ends early: it reaches cutoff 3600.)
   const result = runMatch({
-    playerFile: strategyPath('chatgpt-apex-4.0.0.mjs'),
-    enemyFile: strategyPath('minimax-v2-agent-2.0.0.mjs'),
-    seed: 991200, mode: 'cutoff', maxTicks: 3600,
+    playerFile: template,
+    enemyFile: template,
+    seed: 124, mode: 'cutoff', maxTicks: 3600,
   });
   assert.equal(result.termination.mode, 'cutoff');
   assert.equal(result.termination.source, 'engine');
@@ -58,15 +60,15 @@ test('engine termination before the cutoff keeps its actual tick and is not padd
   assert.equal(result.termination.engineEnded, true);
   assert.equal(result.termination.completed, true);
   assert.equal(result.termination.eligibleForStrength, true);
-  assert.equal(result.termination.actualTick, 2316);
+  assert.equal(result.termination.actualTick, 1766);
   assert.ok(result.termination.actualTick < 3600);
   assert.equal(result.outcome.winner, 'player');
   assert.equal(result.outcome.endReason, 'enemy-army-wiped');
   assert.equal(result.outcome.primarySource, 'engine');
-  assert.equal(result.runtime.player.decisions, 65);
-  assert.equal(result.runtime.enemy.decisions, 65);
-  assert.deepEqual(result.finalState.survivors, { player: 39, enemy: 0 });
-  assert.deepEqual(result.finalState.hpDisplay, { player: 3147, enemy: 0 });
+  assert.equal(result.runtime.player.decisions, 50);
+  assert.equal(result.runtime.enemy.decisions, 50);
+  assert.deepEqual(result.finalState.survivors, { player: 26, enemy: 0 });
+  assert.deepEqual(result.finalState.hpDisplay, { player: 2157, enemy: 0 });
   assert.equal(result.engineResult.outcome, 'victory');
   assert.equal(result.engineResult.winner, 'player');
   assert.match(result.engineResult.reason, /赤烬军阵已空/);
@@ -157,12 +159,17 @@ test('result schema, hashes, deterministic digest, and run metadata are separate
   assert.equal(a.schemaVersion, RESULT_SCHEMA_VERSION);
   assert.equal(a.evaluator.id, EVALUATOR_ID);
   assert.equal(a.evaluator.version, EVALUATOR_VERSION);
+  assert.equal(a.rules.id, 'snowfield-tactics-headless');
+  assert.equal(a.rules.version, RULES_VERSION);
+  assert.equal(a.rules.engineVersion, ENGINE_VERSION);
+  assert.equal(a.rules.baselineTag, RULES_BASELINE_TAG);
+  assert.equal(a.rules.baselineCommit, RULES_BASELINE_COMMIT);
+  assert.notEqual(a.rules.version, a.evaluator.version);
   assert.equal(a.evaluator.sha256, sha256FileCanonical(path.join(KIT_ROOT, 'sim', 'evaluator.mjs')));
   assert.equal(a.rules.engineSha256, sha256FileCanonical(path.join(KIT_ROOT, 'sim', 'game.js')));
   assert.equal(a.rules.loaderSha256, sha256FileCanonical(path.join(KIT_ROOT, 'sim', 'loader.mjs')));
   assert.equal(a.protocol.player, 2);
   assert.equal(a.protocol.enemy, 2);
-  assert.equal(a.rules.baselineCommit, 'bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8');
   assert.equal(a.config.strategies.player.sha256, sha256FileCanonical(noop));
   assert.equal(a.config.strategies.enemy.sha256, sha256FileCanonical(noop));
   assert.equal(a.config.strategies.player.path, 'agent-kit/test/fixtures/noop-strategy.mjs');

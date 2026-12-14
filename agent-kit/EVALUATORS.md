@@ -1,7 +1,9 @@
 # 评测器：tick-exact 与 legacy frame harness
 
-本文件是 B 阶段「可信评测器最小修复」的使用说明。B 阶段只改评测和记录方式，
-不修改战斗规则、数值、Agent V1/V2 协议语义或历史成绩。
+本文件是 B 阶段「可信评测器最小修复」的使用说明，并记录 D2.1 的规则身份
+附加字段。B 阶段只改评测和记录方式，不修改战斗规则、数值、Agent V1/V2
+协议语义或历史成绩；D2.1 的 M-01 规则修复另见 [`RULES_IDENTITY.md`](RULES_IDENTITY.md)
+和 `stages/D2.1/REPORT.md`。
 
 当前默认 CLI：
 
@@ -9,10 +11,16 @@
 - `tools/evaluate.mjs`
 
 两者都使用 `sim/evaluator.mjs`，评测器标识为
-`snowfield-tick-exact`、版本 `1.0.0`，结果 schema 为
+`snowfield-tick-exact`、版本 `1.1.0`（D2.1 规则身份字段的附加版本；裁决/停止逻辑不变），结果 schema 为
 `snowfield-eval-result/1`。
 `sim/harness.mjs` 仍是旧帧驱动评测器（`legacy-frame-harness`），保留在仓库中，
 但不再是这两个工具的实现。
+
+D2.1 在结果中增加规则身份字段 `rules.version`（`d2.1-m01`）、
+`rules.engineVersion`（`d2.1`）、`rules.baselineTag`（`stable-2026-12-15-b-c-d1`），
+并把 `rules.baselineCommit` 指向这个已验收的稳定基线提交；旧的稳定基线标签
+（`snowfield-tick-exact` v1.0.0、原 `rules.engineSha256`）仍然保留。各身份轴的
+含义与旧/新规则不可混用说明见 [`RULES_IDENTITY.md`](RULES_IDENTITY.md)。
 
 ## 1. 快速使用
 
@@ -170,13 +178,16 @@ canonical JSON 的 SHA-256；实现位于 `sim/evaluator.mjs` 的
   "schemaVersion": "snowfield-eval-result/1",
   "evaluator": {
     "id": "snowfield-tick-exact",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "agent-kit/sim/evaluator.mjs",
     "sha256": "<evaluator.mjs canonical-LF sha256>"
   },
   "rules": {
     "id": "snowfield-tactics-headless",
-    "baselineCommit": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+    "version": "d2.1-m01",
+    "engineVersion": "d2.1",
+    "baselineTag": "stable-2026-12-15-b-c-d1",
+    "baselineCommit": "fa586d34b81b5ec260431e214c0e939afab5a257",
     "engineSource": "agent-kit/sim/game.js",
     "engineSha256": "<current headless game.js canonical-LF sha256>",
     "loaderSource": "agent-kit/sim/loader.mjs",
@@ -285,7 +296,7 @@ import {
 cd agent-kit
 npm test
 # 等价于
-node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs
+node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs
 ```
 
 测试覆盖：精确 cutoff tick/决策数、提前结束、native 与安全上限、异步不支持、

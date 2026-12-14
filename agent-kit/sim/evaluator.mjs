@@ -25,10 +25,14 @@ const LOADER_FILE = path.join(HERE, 'loader.mjs');
 export const TICKS_PER_SECOND = 30;
 export const FIXED_STEP_SECONDS = 1 / TICKS_PER_SECOND;
 export const EVALUATOR_ID = 'snowfield-tick-exact';
-export const EVALUATOR_VERSION = '1.0.0';
+export const EVALUATOR_VERSION = '1.1.0';
 export const RESULT_SCHEMA_VERSION = 'snowfield-eval-result/1';
 export const DRAW_HP_THRESHOLD = 80;
-export const RULES_BASELINE_COMMIT = 'bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8';
+export const ENGINE_VERSION = 'd2.1';
+export const RULES_VERSION = 'd2.1-m01';
+export const RULES_BASELINE_TAG = 'stable-2026-12-15-b-c-d1';
+export const RULES_BASELINE_COMMIT = 'fa586d34b81b5ec260431e214c0e939afab5a257';
+const LEGACY_RULES_BASELINE_COMMIT = 'bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8';
 export const PROTOCOL_NAME = 'snowfield-agent';
 export const SUPPORTED_PROTOCOL_VERSIONS = Object.freeze([1, 2]);
 export const TYPE_ORDER = Object.freeze(['spear', 'sword', 'archer', 'lancer', 'horsearcher']);
@@ -45,7 +49,7 @@ export const FORMATIONS = Object.freeze({
 export const LEGACY_FRAME_EVALUATOR = Object.freeze({
   id: 'legacy-frame-harness',
   version: 'baseline-bd1f259',
-  baselineCommit: RULES_BASELINE_COMMIT,
+  baselineCommit: LEGACY_RULES_BASELINE_COMMIT,
   files: Object.freeze({
     'agent-kit/sim/harness.mjs': '8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09',
     'agent-kit/sim/loader.mjs': 'f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112',
@@ -80,6 +84,9 @@ const EVALUATOR_AND_ENGINE_IDENTITY = Object.freeze({
   }),
   rules: Object.freeze({
     id: 'snowfield-tactics-headless',
+    version: RULES_VERSION,
+    engineVersion: ENGINE_VERSION,
+    baselineTag: RULES_BASELINE_TAG,
     baselineCommit: RULES_BASELINE_COMMIT,
     engineSource: 'agent-kit/sim/game.js',
     engineSha256: sha256Text(fileText(GAME_FILE)),
