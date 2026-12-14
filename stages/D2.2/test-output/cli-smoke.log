@@ -1,0 +1,8 @@
+Evaluator Test No-op v1.0.0（蓝） vs Evaluator Test No-op v1.0.0（红）  seed=12345
+评测器: snowfield-tick-exact v1.2.0  模式=cutoff  上限=3 tick（0.1s）
+结束: cutoff (tick-cutoff)  tick=3  elapsed=0.100000s
+结果摘要: sha256:bdab4e83587797a327545b8a70048307c6a190d92ba269d8536010e86a519cb3
+胜者: 平局  裁决来源=cutoff  原因=hp-threshold
+评测器裁决: draw (hp-threshold)
+存活: 蓝 50 / 红 50
+生命(非主帅存活): 蓝 raw=5567 display=5567 / 红 raw=5567 display=5567

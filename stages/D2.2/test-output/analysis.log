@@ -1,0 +1,95 @@
+{
+  "m02Before": {
+    "outcome": {
+      "winner": "draw",
+      "endReason": "hp-threshold",
+      "primarySource": "evaluator",
+      "conflict": true,
+      "specialCases": [
+        "simultaneous-noncommander-army-wipe"
+      ]
+    },
+    "engineResult": {
+      "outcome": "victory",
+      "winner": "player",
+      "reason": "赤烬军阵已空，战场只剩风雪与残旗。",
+      "tick": 26,
+      "elapsedSeconds": 0.8666666666666666
+    },
+    "evaluatorResult": {
+      "winner": "draw",
+      "reason": "hp-threshold"
+    }
+  },
+  "m02After": {
+    "outcome": {
+      "winner": "draw",
+      "endReason": "both-armies-wiped",
+      "primarySource": "engine",
+      "conflict": false,
+      "specialCases": [
+        "simultaneous-noncommander-army-wipe"
+      ]
+    },
+    "engineResult": {
+      "outcome": "draw",
+      "winner": "draw",
+      "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+      "tick": 26,
+      "elapsedSeconds": 0.8666666666666666
+    },
+    "evaluatorResult": {
+      "winner": "draw",
+      "reason": "both-armies-wiped"
+    }
+  },
+  "nonM02": [
+    {
+      "id": "template-self-121-cutoff1800",
+      "behaviorDigestBefore": "24b0aa4321b733675d9ee753d7f6d327a72247602c08c7227c8001a001b8eb3e",
+      "behaviorDigestAfter": "24b0aa4321b733675d9ee753d7f6d327a72247602c08c7227c8001a001b8eb3e",
+      "behaviorSame": true,
+      "repeatBehaviorSameBefore": true,
+      "repeatBehaviorSameAfter": true,
+      "resultDigestBefore": "8289386af00589fa784bdf94226412d037732f1599bda4ae1a14390a779cccf3",
+      "resultDigestAfter": "81a20c81d1fafd9034d520048a6b6c9a933f35a86fafe19de45f1ca39eb58e4e",
+      "resultDigestChanged": true,
+      "terminationSame": true,
+      "outcomeSame": true,
+      "survivorsSame": true
+    },
+    {
+      "id": "template-self-124-cutoff3600",
+      "behaviorDigestBefore": "ec02d91aa15dedfb5715ebab4875c20f42c293d1a8ae126e362d939c20269bd4",
+      "behaviorDigestAfter": "ec02d91aa15dedfb5715ebab4875c20f42c293d1a8ae126e362d939c20269bd4",
+      "behaviorSame": true,
+      "repeatBehaviorSameBefore": true,
+      "repeatBehaviorSameAfter": true,
+      "resultDigestBefore": "c7c451a84fc233c4bdfd4d92fbdf2c01be9ac8331304ae2004241eb0659084de",
+      "resultDigestAfter": "46caad77aa3f234e5a12c2b8c6a1801587ede632e34654dfdbc86cb6180dea14",
+      "resultDigestChanged": true,
+      "terminationSame": true,
+      "outcomeSame": true,
+      "survivorsSame": true
+    },
+    {
+      "id": "muse070-player-apex-357108-cutoff1800",
+      "behaviorDigestBefore": "c36a48859ece9e6616e8ba7fe14aaf755e6c2bd7841b1d234acf3f05af77fec0",
+      "behaviorDigestAfter": "c36a48859ece9e6616e8ba7fe14aaf755e6c2bd7841b1d234acf3f05af77fec0",
+      "behaviorSame": true,
+      "repeatBehaviorSameBefore": true,
+      "repeatBehaviorSameAfter": true,
+      "resultDigestBefore": "217675f7f6a3828c02c119adc39ce156b5c763f3ea8aa9b1d55d8bcebcd973bc",
+      "resultDigestAfter": "dd201554ebb028def8fc8aa8ce7defd431a70cbb42806f95579278292e5f6238",
+      "resultDigestChanged": true,
+      "terminationSame": true,
+      "outcomeSame": true,
+      "survivorsSame": true
+    }
+  ],
+  "checks": {
+    "allNonM02BehaviorSame": true,
+    "allNonM02RepeatsMatch": true,
+    "allNonM02ResultDigestsChangedByIdentity": true
+  }
+}

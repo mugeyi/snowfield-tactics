@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "snowfield-eval-result/1",
+  "evaluator": {
+    "id": "snowfield-tick-exact",
+    "version": "1.2.0",
+    "source": "agent-kit/sim/evaluator.mjs",
+    "sha256": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd"
+  },
+  "rules": {
+    "id": "snowfield-tactics-headless",
+    "version": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "baselineTag": "stable-2026-12-15-d2.1",
+    "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
+    "engineSource": "agent-kit/sim/game.js",
+    "engineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+    "loaderSource": "agent-kit/sim/loader.mjs",
+    "loaderSha256": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+  },
+  "protocol": {
+    "name": "snowfield-agent",
+    "engineSupported": [
+      1,
+      2
+    ],
+    "player": 2,
+    "enemy": 2
+  },
+  "config": {
+    "seed": 12345,
+    "mode": "cutoff",
+    "cutoffTicks": 100,
+    "safetyTicks": null,
+    "roster": {
+      "player": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 1,
+        "lancer": 0,
+        "horsearcher": 0
+      },
+      "enemy": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 1,
+        "lancer": 0,
+        "horsearcher": 0
+      }
+    },
+    "formations": {
+      "player": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "enemy": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      }
+    },
+    "strategies": {
+      "player": {
+        "path": "agent-kit/test/fixtures/noop-strategy.mjs",
+        "sha256": "2fb953cc8c0a2eac0921e2cc84a128c1a4b89929d263fc0419f3e4d6aec7558c",
+        "id": "evaluator-test-noop",
+        "name": "Evaluator Test No-op",
+        "version": "1.0.0",
+        "protocolVersion": 2
+      },
+      "enemy": {
+        "path": "agent-kit/test/fixtures/noop-strategy.mjs",
+        "sha256": "2fb953cc8c0a2eac0921e2cc84a128c1a4b89929d263fc0419f3e4d6aec7558c",
+        "id": "evaluator-test-noop",
+        "name": "Evaluator Test No-op",
+        "version": "1.0.0",
+        "protocolVersion": 2
+      }
+    }
+  },
+  "termination": {
+    "mode": "cutoff",
+    "source": "engine",
+    "reason": "engine-ended",
+    "actualTick": 26,
+    "elapsedSeconds": 0.8666666666666666,
+    "engineEnded": true,
+    "completed": true,
+    "eligibleForStrength": true
+  },
+  "engineResult": {
+    "outcome": "draw",
+    "winner": "draw",
+    "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+    "tick": 26,
+    "elapsedSeconds": 0.8666666666666666
+  },
+  "evaluatorResult": {
+    "winner": "draw",
+    "reason": "both-armies-wiped"
+  },
+  "outcome": {
+    "winner": "draw",
+    "endReason": "both-armies-wiped",
+    "primarySource": "engine",
+    "conflict": false,
+    "specialCases": [
+      "simultaneous-noncommander-army-wipe"
+    ]
+  },
+  "finalState": {
+    "phase": "result",
+    "hpRaw": {
+      "player": 0,
+      "enemy": 0
+    },
+    "hpDisplay": {
+      "player": 0,
+      "enemy": 0
+    },
+    "survivors": {
+      "player": 0,
+      "enemy": 0
+    },
+    "aliveByType": {
+      "player": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 0,
+        "lancer": 0,
+        "horsearcher": 0
+      },
+      "enemy": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 0,
+        "lancer": 0,
+        "horsearcher": 0
+      }
+    },
+    "commanders": {
+      "player": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      },
+      "enemy": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      }
+    },
+    "hpDecision": {
+      "playerRaw": 0,
+      "enemyRaw": 0,
+      "diffRaw": 0,
+      "threshold": 80,
+      "rule": "abs(playerRaw - enemyRaw) < 80",
+      "usedByEvaluator": false
+    }
+  },
+  "combatStats": {
+    "player": {
+      "blocks": 0,
+      "guardBreaks": 0,
+      "whiffs": 0,
+      "braces": 0,
+      "flankHits": 0,
+      "shots": 1,
+      "hits": 1,
+      "misses": 0,
+      "guardRedirects": 0,
+      "guardDamage": 0
+    },
+    "enemy": {
+      "blocks": 0,
+      "guardBreaks": 0,
+      "whiffs": 0,
+      "braces": 0,
+      "flankHits": 0,
+      "shots": 1,
+      "hits": 1,
+      "misses": 0,
+      "guardRedirects": 0,
+      "guardDamage": 0
+    }
+  },
+  "runtime": {
+    "player": {
+      "decisions": 1,
+      "acceptedCommands": 0,
+      "commanderOrders": 0,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    },
+    "enemy": {
+      "decisions": 1,
+      "acceptedCommands": 0,
+      "commanderOrders": 0,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    }
+  },
+  "resultDigest": {
+    "algorithm": "sha256",
+    "value": "57188cfe421254acda2af67d8ff92b7ec3d071f37dfd2d06366979b3e59acff7"
+  },
+  "meta": {
+    "startedAt": "2026-12-14T18:21:42.991Z",
+    "finishedAt": "2026-12-14T18:21:43.071Z",
+    "wallDurationMs": 79.381,
+    "timings": {
+      "loadGameMs": 37.528,
+      "strategyLoadMs": 2.009,
+      "battleSetupMs": 11.074,
+      "simulationMs": 28.061,
+      "resultAssemblyMs": 0.611
+    },
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64",
+      "pid": 21652
+    },
+    "run": {}
+  }
+}

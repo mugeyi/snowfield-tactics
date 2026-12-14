@@ -1,0 +1,934 @@
+{
+  "startedAt": "2026-12-14T18:31:22.137Z",
+  "browser": {
+    "product": "Chrome/159.0.8154.58",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "protocolVersion": "1.3",
+    "mode": "headless=new via CDP",
+    "localUrl": "http://127.0.0.1:65507/index.html"
+  },
+  "checks": [
+    {
+      "name": "normal page load: title, API and D2.2 rules-identity module present; no stale current-rule text",
+      "pass": true,
+      "detail": {
+        "title": "雪原兵符 · Snowfield Tactics 网页版",
+        "hasApi": true,
+        "rulesModule": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        },
+        "veilHidden": true,
+        "phase": "deploy",
+        "staleCurrentRuleWording": false
+      }
+    },
+    {
+      "name": "army editing via DOM steppers: eight lancers, battle start enabled",
+      "pass": true,
+      "detail": {
+        "roster": {
+          "spear": 0,
+          "sword": 0,
+          "archer": 0,
+          "lancer": 8,
+          "horsearcher": 0
+        },
+        "startDisabled": false
+      }
+    },
+    {
+      "name": "battle starts and creates a new-record D2.2 rules identity",
+      "pass": true,
+      "detail": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      }
+    },
+    {
+      "name": "pause stops simulation time",
+      "pass": true
+    },
+    {
+      "name": "4x speed button changes simulation speed",
+      "pass": true
+    },
+    {
+      "name": "command-dock order is accepted and assigns lancer flank role",
+      "pass": true
+    },
+    {
+      "name": "lancers actually accelerate and land a charge in the browser battle",
+      "pass": true,
+      "detail": {
+        "attempts": 12,
+        "impacts": 4
+      }
+    },
+    {
+      "name": "battle reaches normal result phase within 110s wall clock",
+      "pass": true
+    },
+    {
+      "name": "battle ended normally and new record contains D2.2 identity, ledger and replay data",
+      "pass": true,
+      "detail": {
+        "phase": "result",
+        "paused": true,
+        "elapsed": 31.60000000000073,
+        "tick": 948,
+        "outcome": "defeat",
+        "outcomeLabel": "红方胜",
+        "reason": "玄甲军士卒尽没，主帅已无力再战。",
+        "durationTicks": 948,
+        "finished": true,
+        "rules": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        },
+        "playersAlive": 1,
+        "enemiesAlive": 27,
+        "historyHasNew": true,
+        "storedHasNew": true,
+        "replayEventCount": 15,
+        "hpSeries": 17,
+        "ledgerRows": 4
+      }
+    },
+    {
+      "name": "new D2.2 record is compatible and replay button is enabled",
+      "pass": true,
+      "detail": {
+        "centerOpen": true,
+        "compat": {
+          "status": "current",
+          "compatible": true,
+          "shortLabel": "D2.2 规则 · d2.2-m02",
+          "message": "",
+          "blockedToast": ""
+        },
+        "replayDisabled": false,
+        "note": "重演按种子与录制军令确定性重跑，结束时校验伤亡与关键统计是否与原场一致。",
+        "subtitle": "红方胜 · 蓝方 手动指挥 vs 红方 电脑 CPU · 种子 20261215 · 用时 00:31 · D2.2 规则 · d2.2-m02。玄甲军士卒尽没，主帅已无力再战。"
+      }
+    },
+    {
+      "name": "new record export explicitly carries the D2.2 rules identity",
+      "pass": true
+    },
+    {
+      "name": "new record enters normal visual replay through the review button",
+      "pass": true
+    },
+    {
+      "name": "new record replay reaches the end and verifies against the original",
+      "pass": true,
+      "detail": {
+        "seeked": true,
+        "replayEnded": true,
+        "replayId": "battle-mxnlzoe9-20261215-1",
+        "verified": true,
+        "status": "重演校验通过：伤亡、格挡/破防/拒马/侧背击/箭命中与终局生命均与原场一致。 原场结果：红方胜。",
+        "phase": "battle"
+      }
+    },
+    {
+      "name": "new record was persisted in localStorage",
+      "pass": true
+    },
+    {
+      "name": "after reload the three records remain, including legacy stats and new current record",
+      "pass": true,
+      "detail": [
+        {
+          "id": "battle-mxnlzoe9-20261215-1",
+          "status": "current",
+          "compatible": true
+        },
+        {
+          "id": "smoke-legacy-unknown",
+          "status": "unknown",
+          "compatible": false
+        },
+        {
+          "id": "smoke-incompatible",
+          "status": "incompatible",
+          "compatible": false
+        }
+      ]
+    },
+    {
+      "name": "legacy and incompatible records are preserved byte-for-byte after load/navigation (no silent rewrite)",
+      "pass": true,
+      "detail": {
+        "legacyHash": "91725b635454c41beeeb3c3d4e6bb021f723022157cee987b5a8fa4939114d7b",
+        "originalLegacyHash": "91725b635454c41beeeb3c3d4e6bb021f723022157cee987b5a8fa4939114d7b"
+      }
+    },
+    {
+      "name": "localStorage is not overwritten just by loading or selecting legacy records",
+      "pass": true
+    },
+    {
+      "name": "unknown/legacy record shows an explicit rules-identity warning before replay",
+      "pass": true,
+      "detail": {
+        "status": "unknown",
+        "subtitle": "红方胜 · 蓝方 手动指挥 vs 红方 电脑 CPU · 种子 20261215 · 用时 00:31 · 旧战录 · 规则身份未知。玄甲军士卒尽没，主帅已无力再战。",
+        "note": "规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前规则。",
+        "replayDisabled": true,
+        "disabledSeekButtons": 7,
+        "totalSeekButtons": 7,
+        "startReplayReturn": false,
+        "replayActive": false,
+        "toast": "旧战录未记录规则身份，已限制确定性重演"
+      }
+    },
+    {
+      "name": "unknown/legacy record cannot enter deterministic replay; toast explains the block",
+      "pass": true,
+      "detail": {
+        "status": "unknown",
+        "subtitle": "红方胜 · 蓝方 手动指挥 vs 红方 电脑 CPU · 种子 20261215 · 用时 00:31 · 旧战录 · 规则身份未知。玄甲军士卒尽没，主帅已无力再战。",
+        "note": "规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前规则。",
+        "replayDisabled": true,
+        "disabledSeekButtons": 7,
+        "totalSeekButtons": 7,
+        "startReplayReturn": false,
+        "replayActive": false,
+        "toast": "旧战录未记录规则身份，已限制确定性重演"
+      }
+    },
+    {
+      "name": "legacy export has explicit null rules identity and preserves original stats",
+      "pass": true
+    },
+    {
+      "name": "D2.1 incompatible record warns clearly with both versions and is blocked",
+      "pass": true,
+      "detail": {
+        "status": "incompatible",
+        "note": "规则不兼容：该战录绑定的规则是 snowfield-tactics-headless / d2.1-m01（engine d2.1）；当前页面规则为 snowfield-tactics-headless / d2.2-m02（engine d2.2）。账本、生命曲线、伤害账本和导出仍可查看，但已限制确定性重演，避免按错误规则重放。",
+        "replayDisabled": true,
+        "startReplayReturn": false,
+        "replayActive": false,
+        "toast": "战录规则与当前页面不兼容，已限制确定性重演",
+        "exportedRules": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.1-m01",
+          "engineVersion": "d2.1",
+          "baselineTag": "stable-2026-12-15-b-c-d1"
+        },
+        "currentIdentity": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        }
+      }
+    },
+    {
+      "name": "D2.1 record export keeps its recorded identity, never relabelled D2.2",
+      "pass": true
+    },
+    {
+      "name": "browsing old/incompatible records never rewrites/deletes the stored history",
+      "pass": true
+    },
+    {
+      "name": "current D2.2 record stays replayable after reload; legacy stays unmarked",
+      "pass": true
+    },
+    {
+      "name": "current record replays successfully again after a full reload",
+      "pass": true,
+      "detail": {
+        "replayActive": true,
+        "replayEnded": true,
+        "replayId": "battle-mxnlzoe9-20261215-1",
+        "verified": true,
+        "status": "重演校验通过：伤亡、格挡/破防/拒马/侧背击/箭命中与终局生命均与原场一致。 原场结果：红方胜。"
+      }
+    },
+    {
+      "name": "M-02 browser fixture starts a real D2.2 battle with two archers at 1 HP and both commanders alive",
+      "pass": true
+    },
+    {
+      "name": "D2.2 browser mutual-arrow wipe ends normally as neutral draw with explicit wording",
+      "pass": true,
+      "detail": {
+        "phase": "result",
+        "tick": 25,
+        "elapsed": 0.8333333333333333,
+        "paused": true,
+        "outcome": "draw",
+        "outcomeLabel": "平局",
+        "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "durationTicks": 25,
+        "reviewId": "battle-mxnm051p-12345-1",
+        "rules": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        },
+        "survivors": {
+          "player": 0,
+          "enemy": 0
+        },
+        "hpRaw": {
+          "player": 0,
+          "enemy": 0
+        },
+        "commandersAlive": [
+          true,
+          true
+        ],
+        "archers": [
+          {
+            "side": "player",
+            "dead": true,
+            "hp": -14.620364976289869
+          },
+          {
+            "side": "enemy",
+            "dead": true,
+            "hp": -18.81295606882572
+          }
+        ],
+        "shots": [
+          1,
+          1
+        ],
+        "hits": [
+          1,
+          1
+        ],
+        "projectiles": 0,
+        "titleText": "和",
+        "subtitleText": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "eyebrowText": "STALEMATE / 两军俱疲",
+        "controllersText": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+        "resultVisible": true,
+        "ledgerRows": 4,
+        "hpSeries": 2,
+        "replayEvents": 0
+      }
+    },
+    {
+      "name": "D2.2 browser mutual wipe happened by real arrows inside one tick with both commanders alive and no waiting",
+      "pass": true,
+      "detail": {
+        "phase": "result",
+        "tick": 25,
+        "elapsed": 0.8333333333333333,
+        "paused": true,
+        "outcome": "draw",
+        "outcomeLabel": "平局",
+        "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "durationTicks": 25,
+        "reviewId": "battle-mxnm051p-12345-1",
+        "rules": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        },
+        "survivors": {
+          "player": 0,
+          "enemy": 0
+        },
+        "hpRaw": {
+          "player": 0,
+          "enemy": 0
+        },
+        "commandersAlive": [
+          true,
+          true
+        ],
+        "archers": [
+          {
+            "side": "player",
+            "dead": true,
+            "hp": -14.620364976289869
+          },
+          {
+            "side": "enemy",
+            "dead": true,
+            "hp": -18.81295606882572
+          }
+        ],
+        "shots": [
+          1,
+          1
+        ],
+        "hits": [
+          1,
+          1
+        ],
+        "projectiles": 0,
+        "titleText": "和",
+        "subtitleText": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "eyebrowText": "STALEMATE / 两军俱疲",
+        "controllersText": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+        "resultVisible": true,
+        "ledgerRows": 4,
+        "hpSeries": 2,
+        "replayEvents": 0
+      }
+    },
+    {
+      "name": "D2.2 browser draw record has D2.2 identity, ledger, HP samples and replay data",
+      "pass": true,
+      "detail": {
+        "phase": "result",
+        "tick": 25,
+        "elapsed": 0.8333333333333333,
+        "paused": true,
+        "outcome": "draw",
+        "outcomeLabel": "平局",
+        "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "durationTicks": 25,
+        "reviewId": "battle-mxnm051p-12345-1",
+        "rules": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        },
+        "survivors": {
+          "player": 0,
+          "enemy": 0
+        },
+        "hpRaw": {
+          "player": 0,
+          "enemy": 0
+        },
+        "commandersAlive": [
+          true,
+          true
+        ],
+        "archers": [
+          {
+            "side": "player",
+            "dead": true,
+            "hp": -14.620364976289869
+          },
+          {
+            "side": "enemy",
+            "dead": true,
+            "hp": -18.81295606882572
+          }
+        ],
+        "shots": [
+          1,
+          1
+        ],
+        "hits": [
+          1,
+          1
+        ],
+        "projectiles": 0,
+        "titleText": "和",
+        "subtitleText": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "eyebrowText": "STALEMATE / 两军俱疲",
+        "controllersText": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+        "resultVisible": true,
+        "ledgerRows": 4,
+        "hpSeries": 2,
+        "replayEvents": 0
+      }
+    },
+    {
+      "name": "D2.2 draw record is current-compatible and export carries D2.2 identity",
+      "pass": true,
+      "detail": {
+        "status": "current",
+        "exportedTop": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        },
+        "exportedBattle": {
+          "id": "snowfield-tactics-headless",
+          "version": "d2.2-m02",
+          "engineVersion": "d2.2",
+          "baselineTag": "stable-2026-12-15-d2.1"
+        },
+        "outcome": "draw",
+        "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "resultLabel": "平局",
+        "replayButtonVisible": true
+      }
+    },
+    {
+      "name": "D2.2 draw record review shows draw, D2.2 rules and an enabled replay entry",
+      "pass": true,
+      "detail": {
+        "centerOpen": true,
+        "subtitle": "平局 · 蓝方 手动指挥 vs 红方 手动指挥 · 种子 12345 · 用时 00:00 · D2.2 规则 · d2.2-m02。两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "replayDisabled": false,
+        "replayVisible": true,
+        "outcomeText": "结果平局两军士卒尽没，双方主帅各自收兵，此战不分胜负。用时 / 种子00:00种子 12345折损 蓝 / 红1 / 1含主帅终局生命 蓝 / 红210 / 210全军含主帅军费 蓝 / 红¤ 56 / ¤ 56等军费"
+      }
+    },
+    {
+      "name": "no blocking browser errors (no uncaught exceptions, console errors, error logs or failed resources)",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": [],
+        "networkFailures": []
+      }
+    }
+  ],
+  "steps": {
+    "load": {
+      "title": "雪原兵符 · Snowfield Tactics 网页版",
+      "hasApi": true,
+      "rulesModule": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "veilHidden": true,
+      "phase": "deploy",
+      "staleCurrentRuleWording": false
+    },
+    "rosterEdit": {
+      "before": {
+        "roster": {
+          "spear": 8,
+          "sword": 4,
+          "archer": 6,
+          "lancer": 2,
+          "horsearcher": 1
+        },
+        "enemyRoster": {
+          "spear": 9,
+          "sword": 2,
+          "archer": 7,
+          "lancer": 4,
+          "horsearcher": 4
+        },
+        "seed": 20261215
+      },
+      "after": {
+        "roster": {
+          "spear": 0,
+          "sword": 0,
+          "archer": 0,
+          "lancer": 8,
+          "horsearcher": 0
+        },
+        "startDisabled": false
+      },
+      "method": "DOM clicks on player roster stepper buttons"
+    },
+    "battleStart": {
+      "phase": "battle",
+      "paused": false,
+      "speed": 1,
+      "elapsed": 0.4666666666666666,
+      "tick": 14,
+      "seed": 20261215,
+      "roster": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 0,
+        "lancer": 8,
+        "horsearcher": 0
+      },
+      "enemyRoster": {
+        "spear": 9,
+        "sword": 2,
+        "archer": 7,
+        "lancer": 4,
+        "horsearcher": 4
+      },
+      "control": {
+        "player": "manual",
+        "enemy": "cpu"
+      },
+      "reviewId": "battle-mxnlzoe9-20261215-1",
+      "reviewFinished": false,
+      "rules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "playerLancers": 8,
+      "playerAttempts": 0,
+      "playerImpacts": 0,
+      "flankRoles": 0
+    },
+    "pause": {
+      "pausedAt": {
+        "paused": true,
+        "tick": 14,
+        "elapsed": 0.4666666666666666
+      },
+      "after600ms": {
+        "paused": true,
+        "tick": 14,
+        "elapsed": 0.4666666666666666
+      }
+    },
+    "speed": {
+      "requested": 4,
+      "observed": 4,
+      "activeButton": "4×"
+    },
+    "command": {
+      "clicked": "4骑兵包抄FLANK",
+      "phase": "battle",
+      "paused": false,
+      "speed": 4,
+      "elapsed": 3.133333333333332,
+      "tick": 94,
+      "seed": 20261215,
+      "roster": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 0,
+        "lancer": 8,
+        "horsearcher": 0
+      },
+      "enemyRoster": {
+        "spear": 9,
+        "sword": 2,
+        "archer": 7,
+        "lancer": 4,
+        "horsearcher": 4
+      },
+      "control": {
+        "player": "manual",
+        "enemy": "cpu"
+      },
+      "reviewId": "battle-mxnlzoe9-20261215-1",
+      "reviewFinished": false,
+      "rules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "playerLancers": 8,
+      "playerAttempts": 8,
+      "playerImpacts": 0,
+      "flankRoles": 8
+    },
+    "firstPlayerChargeAttempt": {
+      "tick": 132,
+      "elapsed": 4.399999999999994,
+      "attempts": 8,
+      "units": 8
+    },
+    "firstPlayerChargeImpact": {
+      "tick": 760,
+      "elapsed": 25.33333333333375,
+      "impacts": 1
+    },
+    "battleEnd": {
+      "phase": "result",
+      "paused": true,
+      "elapsed": 31.60000000000073,
+      "tick": 948,
+      "outcome": "defeat",
+      "outcomeLabel": "红方胜",
+      "reason": "玄甲军士卒尽没，主帅已无力再战。",
+      "durationTicks": 948,
+      "finished": true,
+      "rules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "playersAlive": 1,
+      "enemiesAlive": 27,
+      "historyHasNew": true,
+      "storedHasNew": true,
+      "replayEventCount": 15,
+      "hpSeries": 17,
+      "ledgerRows": 4
+    },
+    "newRecordReviewUi": {
+      "centerOpen": true,
+      "compat": {
+        "status": "current",
+        "compatible": true,
+        "shortLabel": "D2.2 规则 · d2.2-m02",
+        "message": "",
+        "blockedToast": ""
+      },
+      "replayDisabled": false,
+      "note": "重演按种子与录制军令确定性重跑，结束时校验伤亡与关键统计是否与原场一致。",
+      "subtitle": "红方胜 · 蓝方 手动指挥 vs 红方 电脑 CPU · 种子 20261215 · 用时 00:31 · D2.2 规则 · d2.2-m02。玄甲军士卒尽没，主帅已无力再战。"
+    },
+    "newRecordExport": {
+      "topRules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "battleRules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "noteText": "本战录的战斗规则身份（id/version/engineVersion/baselineTag）。缺失或 null 表示旧战录未记录规则身份，不得当作当前规则，也不能按当前规则确定性重演；旧账本与统计不因此改写。",
+      "noteReplay": "replay.events 是被接受军令与手动命令在原 tick 的重放指令，manualInputEvents 是主帅移动输入变化；仅当规则身份与当前页面一致时，确定性重演才可用于复现原场。"
+    },
+    "newRecordReplayStart": {
+      "active": true,
+      "id": "battle-mxnlzoe9-20261215-1",
+      "speed": 4,
+      "phase": "battle"
+    },
+    "newRecordReplayEnd": {
+      "seeked": true,
+      "replayEnded": true,
+      "replayId": "battle-mxnlzoe9-20261215-1",
+      "verified": true,
+      "status": "重演校验通过：伤亡、格挡/破防/拒马/侧背击/箭命中与终局生命均与原场一致。 原场结果：红方胜。",
+      "phase": "battle"
+    },
+    "compatFixtures": {
+      "ids": [
+        "battle-mxnlzoe9-20261215-1",
+        "smoke-legacy-unknown",
+        "smoke-incompatible"
+      ],
+      "legacyStats": {
+        "outcome": "defeat",
+        "durationTicks": 948,
+        "hpSeries": 17,
+        "damageRows": 4,
+        "timeline": 45
+      },
+      "storedLength": 137341
+    },
+    "afterReload": {
+      "history": [
+        {
+          "id": "battle-mxnlzoe9-20261215-1",
+          "status": "current",
+          "compatible": true
+        },
+        {
+          "id": "smoke-legacy-unknown",
+          "status": "unknown",
+          "compatible": false
+        },
+        {
+          "id": "smoke-incompatible",
+          "status": "incompatible",
+          "compatible": false
+        }
+      ],
+      "selected": "battle-mxnlzoe9-20261215-1",
+      "storedUnchanged": true
+    },
+    "legacyRecordUi": {
+      "status": "unknown",
+      "subtitle": "红方胜 · 蓝方 手动指挥 vs 红方 电脑 CPU · 种子 20261215 · 用时 00:31 · 旧战录 · 规则身份未知。玄甲军士卒尽没，主帅已无力再战。",
+      "note": "规则身份未知：这是一条未记录战斗规则版本的旧战录。账本、生命曲线、伤害账本和导出保持原样；已限制确定性重演，不会把它静默标成当前规则。",
+      "replayDisabled": true,
+      "disabledSeekButtons": 7,
+      "totalSeekButtons": 7,
+      "startReplayReturn": false,
+      "replayActive": false,
+      "toast": "旧战录未记录规则身份，已限制确定性重演"
+    },
+    "legacyRecordExport": {
+      "topRules": null,
+      "battleHasRules": false,
+      "ledgerIntact": true,
+      "hpSeries": true,
+      "outcome": true
+    },
+    "incompatibleRecordUi": {
+      "status": "incompatible",
+      "note": "规则不兼容：该战录绑定的规则是 snowfield-tactics-headless / d2.1-m01（engine d2.1）；当前页面规则为 snowfield-tactics-headless / d2.2-m02（engine d2.2）。账本、生命曲线、伤害账本和导出仍可查看，但已限制确定性重演，避免按错误规则重放。",
+      "replayDisabled": true,
+      "startReplayReturn": false,
+      "replayActive": false,
+      "toast": "战录规则与当前页面不兼容，已限制确定性重演",
+      "exportedRules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.1-m01",
+        "engineVersion": "d2.1",
+        "baselineTag": "stable-2026-12-15-b-c-d1"
+      },
+      "currentIdentity": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      }
+    },
+    "newRecordAfterReloadUi": {
+      "status": "current",
+      "replayDisabled": false,
+      "subtitle": "红方胜 · 蓝方 手动指挥 vs 红方 电脑 CPU · 种子 20261215 · 用时 00:31 · D2.2 规则 · d2.2-m02。玄甲军士卒尽没，主帅已无力再战。"
+    },
+    "newRecordReplayAfterReload": {
+      "replayActive": true,
+      "replayEnded": true,
+      "replayId": "battle-mxnlzoe9-20261215-1",
+      "verified": true,
+      "status": "重演校验通过：伤亡、格挡/破防/拒马/侧背击/箭命中与终局生命均与原场一致。 原场结果：红方胜。"
+    },
+    "m02BrowserSetup": {
+      "phase": "battle",
+      "tick": 0,
+      "seed": 12345,
+      "roster": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 1,
+        "lancer": 0,
+        "horsearcher": 0
+      },
+      "archers": [
+        {
+          "side": "player",
+          "hp": 1,
+          "tick": 0
+        },
+        {
+          "side": "enemy",
+          "hp": 1,
+          "tick": 0
+        }
+      ],
+      "reviewId": "battle-mxnm051p-12345-1",
+      "rules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "commandersAlive": [
+        true,
+        true
+      ]
+    },
+    "m02BrowserResult": {
+      "phase": "result",
+      "tick": 25,
+      "elapsed": 0.8333333333333333,
+      "paused": true,
+      "outcome": "draw",
+      "outcomeLabel": "平局",
+      "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+      "durationTicks": 25,
+      "reviewId": "battle-mxnm051p-12345-1",
+      "rules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "survivors": {
+        "player": 0,
+        "enemy": 0
+      },
+      "hpRaw": {
+        "player": 0,
+        "enemy": 0
+      },
+      "commandersAlive": [
+        true,
+        true
+      ],
+      "archers": [
+        {
+          "side": "player",
+          "dead": true,
+          "hp": -14.620364976289869
+        },
+        {
+          "side": "enemy",
+          "dead": true,
+          "hp": -18.81295606882572
+        }
+      ],
+      "shots": [
+        1,
+        1
+      ],
+      "hits": [
+        1,
+        1
+      ],
+      "projectiles": 0,
+      "titleText": "和",
+      "subtitleText": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+      "eyebrowText": "STALEMATE / 两军俱疲",
+      "controllersText": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+      "resultVisible": true,
+      "ledgerRows": 4,
+      "hpSeries": 2,
+      "replayEvents": 0
+    },
+    "m02BrowserRecordCompatibility": {
+      "status": "current",
+      "exportedTop": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "exportedBattle": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1"
+      },
+      "outcome": "draw",
+      "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+      "resultLabel": "平局",
+      "replayButtonVisible": true
+    },
+    "m02BrowserReviewUi": {
+      "centerOpen": true,
+      "subtitle": "平局 · 蓝方 手动指挥 vs 红方 手动指挥 · 种子 12345 · 用时 00:00 · D2.2 规则 · d2.2-m02。两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+      "replayDisabled": false,
+      "replayVisible": true,
+      "outcomeText": "结果平局两军士卒尽没，双方主帅各自收兵，此战不分胜负。用时 / 种子00:00种子 12345折损 蓝 / 红1 / 1含主帅终局生命 蓝 / 红210 / 210全军含主帅军费 蓝 / 红¤ 56 / ¤ 56等军费"
+    }
+  },
+  "screenshots": [
+    "01-deploy-edited.png",
+    "02-battle-charge.png",
+    "03-result.png",
+    "04-new-record-review.png",
+    "05-new-record-replay-end.png",
+    "06-legacy-record-warning.png",
+    "07-incompatible-record-warning.png",
+    "08-m02-draw-result.png",
+    "09-m02-draw-review.png"
+  ],
+  "browserErrors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": [],
+    "networkFailures": []
+  },
+  "finishedAt": "2026-12-14T18:31:50.520Z"
+}

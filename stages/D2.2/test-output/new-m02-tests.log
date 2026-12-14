@@ -1,0 +1,27 @@
+✔ D2.1 M-02 conflict evidence is frozen historical evidence, not current behavior (6.2071ms)
+✔ D2.1 golden rule reference and trace were preserved rather than overwritten (5.1856ms)
+✔ D2.2 rules, evaluator, schema and protocol identities are exact (318.027ms)
+✔ D2.2 real arrows from both last archers kill both inside one complete tick and end immediately (27.403ms)
+✔ D2.2 tick-exact evaluator records the actual mutual-arrow wipe as both-armies-wiped without conflict (76.1131ms)
+✔ D2.2 same-rule mirrored strategies are both draw, not blue-biased (69.0358ms)
+✔ D2.2 controlled terminal-state matrix keeps commander priority and single-army outcomes (140.3182ms)
+✔ D2.2 adjacent-tick possible wipe does not wait for a later arrow (27.3876ms)
+✔ D2.2 cutoff at the mutual-wipe tick preserves engine termination (31.7539ms)
+✔ D2.2 native mode normally ends on the same mutual-wipe tick (34.1091ms)
+✔ D2.2 HP cutoff threshold is unchanged at below, equal and above 80 raw HP (83.6472ms)
+✔ D2.2 ordinary HP cutoff result does not trigger both-armies-wiped (350.6576ms)
+✔ war-record rules identity matches the D2.2 evaluator rules identity (2.5934ms)
+✔ war-record identity classifier distinguishes current, unknown and incompatible (0.8327ms)
+✔ web review code stamps new records/exports and blocks replay for unknown/incompatible identity (1.0789ms)
+✔ D2.1 web and headless charge state machine functions are identical (5.6769ms)
+✔ D2.1 both rule copies have exactly one cooldown decrement and no legacy duplicate line (1.4679ms)
+✔ D2.2 web and headless checkBattleEnd functions are identical (0.8478ms)
+✔ D2.2 both terminal functions add the neutral mutual-wipe draw before single-army outcomes (1.5641ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1426.1156

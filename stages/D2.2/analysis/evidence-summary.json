@@ -1,0 +1,462 @@
+{
+  "generatedAt": "2026-12-14T18:32:04.279Z",
+  "m02": {
+    "before": {
+      "rules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.1-m01",
+        "engineVersion": "d2.1",
+        "baselineTag": "stable-2026-12-15-b-c-d1",
+        "baselineCommit": "fa586d34b81b5ec260431e214c0e939afab5a257",
+        "engineSha256": "17aeaa8fd07f6c720c8f3ad532428c0fba555198f1f69e8257aab873177cbb73"
+      },
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.1.0",
+        "sha256": "ff5f3301f095cebbea206cfe8ea63ddbf481b0070ec71505e264997026118863"
+      },
+      "termination": {
+        "mode": "cutoff",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 26,
+        "elapsedSeconds": 0.8666666666666666,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "engineResult": {
+        "outcome": "victory",
+        "winner": "player",
+        "reason": "赤烬军阵已空，战场只剩风雪与残旗。",
+        "tick": 26,
+        "elapsedSeconds": 0.8666666666666666
+      },
+      "evaluatorResult": {
+        "winner": "draw",
+        "reason": "hp-threshold"
+      },
+      "outcome": {
+        "winner": "draw",
+        "endReason": "hp-threshold",
+        "primarySource": "evaluator",
+        "conflict": true,
+        "specialCases": [
+          "simultaneous-noncommander-army-wipe"
+        ]
+      },
+      "survivors": {
+        "player": 0,
+        "enemy": 0
+      },
+      "commanders": {
+        "player": {
+          "dead": false,
+          "hpRaw": 210,
+          "hpDisplay": 210
+        },
+        "enemy": {
+          "dead": false,
+          "hpRaw": 210,
+          "hpDisplay": 210
+        }
+      },
+      "hpRaw": {
+        "player": 0,
+        "enemy": 0
+      },
+      "hpDecision": {
+        "playerRaw": 0,
+        "enemyRaw": 0,
+        "diffRaw": 0,
+        "threshold": 80,
+        "rule": "abs(playerRaw - enemyRaw) < 80",
+        "usedByEvaluator": true
+      },
+      "combatStats": {
+        "player": {
+          "blocks": 0,
+          "guardBreaks": 0,
+          "whiffs": 0,
+          "braces": 0,
+          "flankHits": 0,
+          "shots": 1,
+          "hits": 1,
+          "misses": 0,
+          "guardRedirects": 0,
+          "guardDamage": 0
+        },
+        "enemy": {
+          "blocks": 0,
+          "guardBreaks": 0,
+          "whiffs": 0,
+          "braces": 0,
+          "flankHits": 0,
+          "shots": 1,
+          "hits": 1,
+          "misses": 0,
+          "guardRedirects": 0,
+          "guardDamage": 0
+        }
+      },
+      "resultDigest": "bcc8c2bb0e34738bf72eee0e35727e76dd7d8174fe624bb6ea5f0acde7e6a700"
+    },
+    "after": {
+      "rules": {
+        "id": "snowfield-tactics-headless",
+        "version": "d2.2-m02",
+        "engineVersion": "d2.2",
+        "baselineTag": "stable-2026-12-15-d2.1",
+        "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
+        "engineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e"
+      },
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.2.0",
+        "sha256": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd"
+      },
+      "termination": {
+        "mode": "cutoff",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 26,
+        "elapsedSeconds": 0.8666666666666666,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "engineResult": {
+        "outcome": "draw",
+        "winner": "draw",
+        "reason": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "tick": 26,
+        "elapsedSeconds": 0.8666666666666666
+      },
+      "evaluatorResult": {
+        "winner": "draw",
+        "reason": "both-armies-wiped"
+      },
+      "outcome": {
+        "winner": "draw",
+        "endReason": "both-armies-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": [
+          "simultaneous-noncommander-army-wipe"
+        ]
+      },
+      "survivors": {
+        "player": 0,
+        "enemy": 0
+      },
+      "commanders": {
+        "player": {
+          "dead": false,
+          "hpRaw": 210,
+          "hpDisplay": 210
+        },
+        "enemy": {
+          "dead": false,
+          "hpRaw": 210,
+          "hpDisplay": 210
+        }
+      },
+      "hpRaw": {
+        "player": 0,
+        "enemy": 0
+      },
+      "hpDecision": {
+        "playerRaw": 0,
+        "enemyRaw": 0,
+        "diffRaw": 0,
+        "threshold": 80,
+        "rule": "abs(playerRaw - enemyRaw) < 80",
+        "usedByEvaluator": false
+      },
+      "combatStats": {
+        "player": {
+          "blocks": 0,
+          "guardBreaks": 0,
+          "whiffs": 0,
+          "braces": 0,
+          "flankHits": 0,
+          "shots": 1,
+          "hits": 1,
+          "misses": 0,
+          "guardRedirects": 0,
+          "guardDamage": 0
+        },
+        "enemy": {
+          "blocks": 0,
+          "guardBreaks": 0,
+          "whiffs": 0,
+          "braces": 0,
+          "flankHits": 0,
+          "shots": 1,
+          "hits": 1,
+          "misses": 0,
+          "guardRedirects": 0,
+          "guardDamage": 0
+        }
+      },
+      "resultDigest": "57188cfe421254acda2af67d8ff92b7ec3d071f37dfd2d06366979b3e59acff7"
+    },
+    "observationsBefore": [
+      {
+        "tick": 1,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 0,
+        "engineOutcome": null
+      },
+      {
+        "tick": 23,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 2,
+        "engineOutcome": null
+      },
+      {
+        "tick": 24,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 2,
+        "engineOutcome": null
+      },
+      {
+        "tick": 25,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 2,
+        "engineOutcome": null
+      },
+      {
+        "tick": 26,
+        "phase": "result",
+        "survivors": {
+          "player": 0,
+          "enemy": 0
+        },
+        "hits": {
+          "player": 1,
+          "enemy": 1
+        },
+        "projectiles": 0,
+        "engineOutcome": "victory"
+      }
+    ],
+    "observationsAfter": [
+      {
+        "tick": 1,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 0,
+        "engineOutcome": null
+      },
+      {
+        "tick": 23,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 2,
+        "engineOutcome": null
+      },
+      {
+        "tick": 24,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 2,
+        "engineOutcome": null
+      },
+      {
+        "tick": 25,
+        "phase": "battle",
+        "survivors": {
+          "player": 1,
+          "enemy": 1
+        },
+        "hits": {
+          "player": 0,
+          "enemy": 0
+        },
+        "projectiles": 2,
+        "engineOutcome": null
+      },
+      {
+        "tick": 26,
+        "phase": "result",
+        "survivors": {
+          "player": 0,
+          "enemy": 0
+        },
+        "hits": {
+          "player": 1,
+          "enemy": 1
+        },
+        "projectiles": 0,
+        "engineOutcome": "draw"
+      }
+    ],
+    "mirrorBefore": [
+      {
+        "candidateSide": "player",
+        "engineWinner": "player",
+        "evaluatorWinner": "draw",
+        "evaluatorReason": "hp-threshold",
+        "outcome": {
+          "winner": "draw",
+          "endReason": "hp-threshold",
+          "primarySource": "evaluator",
+          "conflict": true,
+          "specialCases": [
+            "simultaneous-noncommander-army-wipe"
+          ]
+        }
+      },
+      {
+        "candidateSide": "enemy",
+        "engineWinner": "player",
+        "evaluatorWinner": "draw",
+        "evaluatorReason": "hp-threshold",
+        "outcome": {
+          "winner": "draw",
+          "endReason": "hp-threshold",
+          "primarySource": "evaluator",
+          "conflict": true,
+          "specialCases": [
+            "simultaneous-noncommander-army-wipe"
+          ]
+        }
+      }
+    ],
+    "mirrorAfter": [
+      {
+        "candidateSide": "player",
+        "engineWinner": "draw",
+        "evaluatorWinner": "draw",
+        "evaluatorReason": "both-armies-wiped",
+        "outcome": {
+          "winner": "draw",
+          "endReason": "both-armies-wiped",
+          "primarySource": "engine",
+          "conflict": false,
+          "specialCases": [
+            "simultaneous-noncommander-army-wipe"
+          ]
+        }
+      },
+      {
+        "candidateSide": "enemy",
+        "engineWinner": "draw",
+        "evaluatorWinner": "draw",
+        "evaluatorReason": "both-armies-wiped",
+        "outcome": {
+          "winner": "draw",
+          "endReason": "both-armies-wiped",
+          "primarySource": "engine",
+          "conflict": false,
+          "specialCases": [
+            "simultaneous-noncommander-army-wipe"
+          ]
+        }
+      }
+    ]
+  },
+  "nonM02": [
+    {
+      "id": "template-self-121-cutoff1800",
+      "behaviorDigestBefore": "24b0aa4321b733675d9ee753d7f6d327a72247602c08c7227c8001a001b8eb3e",
+      "behaviorDigestAfter": "24b0aa4321b733675d9ee753d7f6d327a72247602c08c7227c8001a001b8eb3e",
+      "behaviorSame": true,
+      "repeatBehaviorSameBefore": true,
+      "repeatBehaviorSameAfter": true,
+      "resultDigestBefore": "8289386af00589fa784bdf94226412d037732f1599bda4ae1a14390a779cccf3",
+      "resultDigestAfter": "81a20c81d1fafd9034d520048a6b6c9a933f35a86fafe19de45f1ca39eb58e4e",
+      "resultDigestChanged": true,
+      "terminationSame": true,
+      "outcomeSame": true,
+      "survivorsSame": true
+    },
+    {
+      "id": "template-self-124-cutoff3600",
+      "behaviorDigestBefore": "ec02d91aa15dedfb5715ebab4875c20f42c293d1a8ae126e362d939c20269bd4",
+      "behaviorDigestAfter": "ec02d91aa15dedfb5715ebab4875c20f42c293d1a8ae126e362d939c20269bd4",
+      "behaviorSame": true,
+      "repeatBehaviorSameBefore": true,
+      "repeatBehaviorSameAfter": true,
+      "resultDigestBefore": "c7c451a84fc233c4bdfd4d92fbdf2c01be9ac8331304ae2004241eb0659084de",
+      "resultDigestAfter": "46caad77aa3f234e5a12c2b8c6a1801587ede632e34654dfdbc86cb6180dea14",
+      "resultDigestChanged": true,
+      "terminationSame": true,
+      "outcomeSame": true,
+      "survivorsSame": true
+    },
+    {
+      "id": "muse070-player-apex-357108-cutoff1800",
+      "behaviorDigestBefore": "c36a48859ece9e6616e8ba7fe14aaf755e6c2bd7841b1d234acf3f05af77fec0",
+      "behaviorDigestAfter": "c36a48859ece9e6616e8ba7fe14aaf755e6c2bd7841b1d234acf3f05af77fec0",
+      "behaviorSame": true,
+      "repeatBehaviorSameBefore": true,
+      "repeatBehaviorSameAfter": true,
+      "resultDigestBefore": "217675f7f6a3828c02c119adc39ce156b5c763f3ea8aa9b1d55d8bcebcd973bc",
+      "resultDigestAfter": "dd201554ebb028def8fc8aa8ce7defd431a70cbb42806f95579278292e5f6238",
+      "resultDigestChanged": true,
+      "terminationSame": true,
+      "outcomeSame": true,
+      "survivorsSame": true
+    }
+  ],
+  "checks": {
+    "allNonM02BehaviorSame": true,
+    "allNonM02RepeatsMatch": true,
+    "allNonM02ResultDigestsChangedByIdentity": true
+  }
+}

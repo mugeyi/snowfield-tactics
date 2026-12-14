@@ -1,0 +1,41 @@
+{
+  "hashConvention": "SHA-256 of UTF-8 text after replacing CRLF with LF",
+  "identity": {
+    "rules": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "baselineTag": "stable-2026-12-15-d2.1",
+    "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
+    "evaluatorVersion": "1.2.0",
+    "resultSchema": "snowfield-eval-result/1"
+  },
+  "changed": {
+    "agent-kit/sim/game.js": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+    "agent-kit/sim/evaluator.mjs": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd",
+    "docs/index.html": "8bcb2c91fdca9a0c5534a20096967c8f6b95ccee5b490e42e486d47291b27244",
+    "docs/assets/review-rules-compat.js": "9bb3474c18c8d5c580d96f6509f41eb7d5d571b0c34a49a44c20d075e1f52522",
+    "agent-kit/EVALUATORS.md": "a7a36d8c8ac5871e95280e8d3b6b4e9c511de5aaaa0197c4d421fd9477a13fc6",
+    "agent-kit/RULES_IDENTITY.md": "357147dfc8bd7c87b525eb721437cd192209a1717d2a457e7df182aead47ffb9",
+    "ISSUES.md": "45f87cf7f1399e938157d2f69b48140ec3f9acdc7b677253a11072038655fe32",
+    "agent-kit/package.json": "d6cd3cb72998abb2a09832db98c02f00486fd5cdc90f6fe50e2189fc9060cd1c",
+    "agent-kit/test/evaluator-contract.test.mjs": "1598d7494d187defcb1ff7889dd2877c08f33f6ff5b5f40c6235f038ed5a4742",
+    "agent-kit/test/evaluator-parity.test.mjs": "814b206e68da4fa9e504d7b48ba398d22446b033ba6eda1fc8283ab0924386d9",
+    "agent-kit/test/review-rules-compat.test.mjs": "e95c96f223bbf970b279e6c00abcc28f75297c41228d400bc2de74a6705b92b1",
+    "agent-kit/test/web-engine-rules-parity.test.mjs": "16b7d725f6336416fe1352d5e5ce85df0525bfa7a2e1a53de667d16bd8826a18",
+    "agent-kit/test/m02-mutual-elimination.test.mjs": "00256d1ce618f9db524a59e84032e98a419e9fb172dedcad280a9a0f2cb55a9c",
+    "agent-kit/test/d2.1-m02-history.test.mjs": "41ce4f739012d1f6fdf3642ac0ee71d96bf2afb1c0d9997fc0f4a3716e599838",
+    "agent-kit/test/fixtures/README.md": "8ef03e2450db92dd15f3895705f2f9f206af69dc9f3f56b49e0bb5377f786ce6",
+    "agent-kit/test/fixtures/generate-d2.2-fixtures.mjs": "2ce66d13b235fcea73936a4d341e14293108e4f5f82b410af02607955902fd61",
+    "agent-kit/test/fixtures/baseline-traces.pre-d2.2.json": "03f2bfad408a2f36b60ea900259a2f3f20b311e239a6859c2e10e0c042908855",
+    "agent-kit/test/fixtures/baseline-traces.json": "e3833224fce1c90e4e7279756deeb8dc032c48dbbc392ccc579af6067c268c04",
+    "agent-kit/test/fixtures/d2.1-m02-conflict.json": "390a5d05e2a9d757c23c153d5a77b632b009e700ace68488cda3a499656d64c1",
+    "agent-kit/test/fixtures/d2.2-rule-reference.json": "39042df7ee4c1f14e54b2e4ceea5d555cb64f787dfbffa0cfb419dbd13efef8e"
+  },
+  "preserved": {
+    "agent-kit/test/fixtures/baseline-traces.pre-d2.1.json": "520d825ae6e1c7eb55eeb749399698a61c7a0af371944b3217698b810296ce1b",
+    "agent-kit/test/fixtures/prototype-reference.pre-d2.1.json": "372789b688ca0a69517e34d664204418cc00b1f4cb1e9e69834fd1fd84474d53",
+    "agent-kit/test/fixtures/d2.1-rule-reference.json": "fdea27ea489439f9f2c62cceaf2fbf9739717daaf328081506c3bceec9feba42",
+    "agent-kit/test/fixtures/generate-d2.1-fixtures.mjs": "9bbbad658d3a6eea099cf41e1f5b6b77ec1f11af6cb6b09263693949bc445263",
+    "stages/D2.1/REPORT.md": "e423aef71cd9e2d54c117a49590763fc7aedbb4cc7c60cf834e7df0283ab24eb",
+    "stages/D2.1/MANIFEST.sha256": "5474ac31ce83a11e573f8b00d5a20624f6bcd32db8d375547f5afa8ddc733889"
+  }
+}
