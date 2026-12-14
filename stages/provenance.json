@@ -1,0 +1,306 @@
+{
+  "archive": "A/B/C/D1 stable baseline (GitHub archive edition)",
+  "baselineTagMeaning": "stable-2026-12-15-b-c-d1",
+  "generatedAt": "2026-12-14T16:53:20.651Z",
+  "sourceWorkspace": "review workspace (original files left untouched)",
+  "policy": "Reports are copied with only hyperlink destinations retargeted (repo/ -> frozen GitHub blob URLs, and C report ZIP links -> exclusion note). Stage evidence is otherwise copied verbatim except for declared exclusions. The authoritative hash inventory for this archive is stages/MANIFEST.sha256.",
+  "reports": [
+    {
+      "originalPath": "雪原兵符_接手审阅与长期路线图.md",
+      "originalSha256": "dd3d23c1535de69a0bda7153f9f6e5034d2e9a8b7799c03c160e46a320ce0dc9",
+      "archivedPath": "stages/雪原兵符_接手审阅与长期路线图.md",
+      "archivedSha256": "dbcafcd5b4b26d6308052d9072ebd0b27cc9560602f588449d16f34eadc22d9b",
+      "originalBytes": 63448,
+      "archivedBytes": 63533,
+      "edits": [
+        {
+          "from": "repo/strategies/chatgpt/REPORT-4.0.0.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8/strategies/chatgpt/REPORT-4.0.0.md"
+        }
+      ]
+    },
+    {
+      "originalPath": "审阅补充_20261214.md",
+      "originalSha256": "4fbde299207fa5a90d6d56dcd7d072bc9c3b2f6c4842d6a4a97e888080fab5a2",
+      "archivedPath": "stages/审阅补充_20261214.md",
+      "archivedSha256": "4fbde299207fa5a90d6d56dcd7d072bc9c3b2f6c4842d6a4a97e888080fab5a2",
+      "originalBytes": 21274,
+      "archivedBytes": 21274,
+      "edits": "none"
+    },
+    {
+      "originalPath": "问题登记与合并清单_20261214.md",
+      "originalSha256": "3f3a1a82f55b965af87807908546433105bc677aa4e3f73c1b7baaf05a4b2240",
+      "archivedPath": "stages/问题登记与合并清单_20261214.md",
+      "archivedSha256": "3f3a1a82f55b965af87807908546433105bc677aa4e3f73c1b7baaf05a4b2240",
+      "originalBytes": 20707,
+      "archivedBytes": 20707,
+      "edits": "none"
+    },
+    {
+      "originalPath": "最小评测器修复方案_20261214.md",
+      "originalSha256": "212c653a307672d7fa8a62ddd90564c953ae613c957b2bf2dd769600d02363f5",
+      "archivedPath": "stages/最小评测器修复方案_20261214.md",
+      "archivedSha256": "212c653a307672d7fa8a62ddd90564c953ae613c957b2bf2dd769600d02363f5",
+      "originalBytes": 17007,
+      "archivedBytes": 17007,
+      "edits": "none"
+    },
+    {
+      "originalPath": "定向验证与小型基线计划_20261214.md",
+      "originalSha256": "bcacf9c8cfdef6ffc769af84eb8b1beb80a303f77ddc3c2f5391f89bfadd95e6",
+      "archivedPath": "stages/定向验证与小型基线计划_20261214.md",
+      "archivedSha256": "bcacf9c8cfdef6ffc769af84eb8b1beb80a303f77ddc3c2f5391f89bfadd95e6",
+      "originalBytes": 11535,
+      "archivedBytes": 11535,
+      "edits": "none"
+    },
+    {
+      "originalPath": "B阶段_可信评测器交付报告_20261214.md",
+      "originalSha256": "6527f96b9d066ec7586fb6c056487f3eaecf7a2dc74f2168a423459e427f1554",
+      "archivedPath": "stages/B阶段_可信评测器交付报告_20261214.md",
+      "archivedSha256": "4a3ea8343fd25e13fe8ba59b9a4495ef2257e165d779c9a3524d2bee867220bb",
+      "originalBytes": 25460,
+      "archivedBytes": 27245,
+      "edits": [
+        {
+          "from": "repo/agent-kit/sim/evaluator.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/evaluator.mjs"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js"
+        },
+        {
+          "from": "repo/agent-kit/tools/run-match.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/tools/run-match.mjs"
+        },
+        {
+          "from": "repo/agent-kit/tools/evaluate.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/tools/evaluate.mjs"
+        },
+        {
+          "from": "repo/agent-kit/EVALUATORS.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/EVALUATORS.md"
+        },
+        {
+          "from": "repo/agent-kit/package.json",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/package.json"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js"
+        },
+        {
+          "from": "repo/agent-kit/EVALUATORS.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/EVALUATORS.md"
+        },
+        {
+          "from": "repo/agent-kit/EVALUATORS.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/EVALUATORS.md"
+        },
+        {
+          "from": "repo/agent-kit/test/fixtures/prototype-reference.json",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/test/fixtures/prototype-reference.json"
+        },
+        {
+          "from": "repo/agent-kit/test/fixtures/baseline-traces.json",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/test/fixtures/baseline-traces.json"
+        },
+        {
+          "from": "repo/agent-kit/test/evaluator-parity.test.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/test/evaluator-parity.test.mjs"
+        },
+        {
+          "from": "repo/agent-kit/test/fixtures/README.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/test/fixtures/README.md"
+        },
+        {
+          "from": "repo/agent-kit/EVALUATORS.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/EVALUATORS.md"
+        },
+        {
+          "from": "repo/agent-kit/EVALUATORS.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/EVALUATORS.md"
+        },
+        {
+          "from": "repo/agent-kit/EVALUATORS.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/EVALUATORS.md"
+        },
+        {
+          "from": "repo/agent-kit/sim/evaluator.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/evaluator.mjs"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js"
+        },
+        {
+          "from": "repo/agent-kit/tools/run-match.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/tools/run-match.mjs"
+        },
+        {
+          "from": "repo/agent-kit/tools/evaluate.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/tools/evaluate.mjs"
+        },
+        {
+          "from": "repo/agent-kit/test/fixtures/README.md",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/test/fixtures/README.md"
+        }
+      ]
+    },
+    {
+      "originalPath": "C阶段_小型可信基线实验报告_20261214.md",
+      "originalSha256": "d797bebabbba10efcd88a2714f3f10aa3bc04b11e87cdc9b43b3419656e674e2",
+      "archivedPath": "stages/C阶段_小型可信基线实验报告_20261214.md",
+      "archivedSha256": "99cb6d9271b1e7819d84371a92d5de54278221aea2f33fd5ff642f3e35085ebc",
+      "originalBytes": 32471,
+      "archivedBytes": 32449,
+      "edits": [
+        {
+          "archiveNote": "B-stage full-delivery ZIP deliberately omitted from GitHub; links point to exclusion note",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "originalPath": "D1_残局机制诊断与设计决策_20261215.md",
+      "originalSha256": "fb21b666d28de92c9c309f739fb75b0b5cc9123248033fe9a3c2fe67fbeb7613",
+      "archivedPath": "stages/D1_残局机制诊断与设计决策_20261215.md",
+      "archivedSha256": "5787266dcf47a23089d12012b007b7ece379022c6fd1c8d253fa65d088c5fa08",
+      "originalBytes": 35334,
+      "archivedBytes": 36099,
+      "edits": [
+        {
+          "from": "repo/agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/strategies/chatgpt-apex-4.0.0.mjs"
+        },
+        {
+          "from": "repo/agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/strategies/minimax-v2-agent-2.0.0.mjs"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js#L3790-L3795",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js#L3790-L3795"
+        },
+        {
+          "from": "repo/agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/strategies/muse-v2-agent-0.7.1.mjs"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js#L1702-L1705",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js#L1702-L1705"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js#L3790-L3795",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js#L3790-L3795"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js#L3810-L3815",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js#L3810-L3815"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js#L4087-L4109",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js#L4087-L4109"
+        },
+        {
+          "from": "repo/agent-kit/sim/game.js#L4133-L4138",
+          "to": "https://github.com/mugeyi/snowfield-tactics/blob/a85c1d48f3379adf743638c7644902ec936369b3/agent-kit/sim/game.js#L4133-L4138"
+        }
+      ]
+    }
+  ],
+  "copiedTrees": {
+    "evidence": {
+      "count": 41,
+      "bytes": 823695,
+      "skipped": []
+    },
+    "b-stage": {
+      "count": 36,
+      "bytes": 2719474,
+      "skipped": [
+        "b-stage/scratch/audit-report-links.cjs",
+        "b-stage/scratch/compare_trace.mjs",
+        "b-stage/scratch/legacy-smoke.log",
+        "b-stage/scratch/legacy_smoke.mjs",
+        "b-stage/scratch/npm-test-first-pass.log",
+        "b-stage/scratch/scan-secrets.cjs",
+        "b-stage/scratch/smoke1.mjs",
+        "b-stage/scratch/smoke2.mjs",
+        "b-stage/scratch/smoke3.mjs",
+        "b-stage/scratch/smoke4.mjs",
+        "b-stage/scratch/smoke5.mjs",
+        "b-stage/scratch/smoke6.mjs",
+        "b-stage/scratch/verify-c-delivery.cjs",
+        "b-stage/scratch/verify-d1-delivery.cjs"
+      ]
+    },
+    "c-stage": {
+      "count": 60,
+      "bytes": 3549020,
+      "skipped": [
+        "c-stage/packaging/B阶段完整交付材料_20261214.zip"
+      ]
+    },
+    "d1-stage": {
+      "count": 40,
+      "bytes": 357384,
+      "skipped": [
+        "d1-stage/traces/D1-diag-001.command-history.jsonl",
+        "d1-stage/traces/D1-diag-001.damage-events.jsonl",
+        "d1-stage/traces/D1-diag-001.snapshots.jsonl",
+        "d1-stage/traces/D1-diag-002.command-history.jsonl",
+        "d1-stage/traces/D1-diag-002.damage-events.jsonl",
+        "d1-stage/traces/D1-diag-002.snapshots.jsonl",
+        "d1-stage/traces/D1-diag-003.command-history.jsonl",
+        "d1-stage/traces/D1-diag-003.damage-events.jsonl",
+        "d1-stage/traces/D1-diag-003.snapshots.jsonl",
+        "d1-stage/traces/D1-diag-004.command-history.jsonl",
+        "d1-stage/traces/D1-diag-004.damage-events.jsonl",
+        "d1-stage/traces/D1-diag-004.snapshots.jsonl"
+      ]
+    }
+  },
+  "prearchiveManifests": [
+    "stages/b-stage/MANIFEST.prearchive.sha256",
+    "stages/c-stage/MANIFEST.prearchive.sha256",
+    "stages/d1-stage/MANIFEST.prearchive.sha256"
+  ],
+  "exclusions": [
+    {
+      "path": "c-stage/packaging/B阶段完整交付材料_20261214.zip",
+      "sha256": "43880c92e1c6fb27bf85147d781535530f25382b7dc3af07d7ca3ed6021412fc",
+      "bytes": 4336522,
+      "reason": "duplicate full-engineering B delivery ZIP; original kept outside GitHub",
+      "archivedReplacement": "stages/c-stage/packaging/B_STAGE_PACKAGE_EXCLUDED.md"
+    },
+    {
+      "path": "b-stage/scratch/**",
+      "reason": "temporary scripts, not part of reviewed B manifest"
+    },
+    {
+      "path": "d1-stage/traces/*.jsonl",
+      "reason": "large raw D1 traces; bundled into stages/d1-stage/d1-traces-raw.zip",
+      "archive": "stages/d1-stage/d1-traces-raw.zip",
+      "bytes": 1233489,
+      "sha256": "b720f6c75b40eefebc036b37ce1d215c9b2034e544d64f68f89b3ba8c14220ae",
+      "entries": 12,
+      "restore": "unzip d1-stage/d1-traces-raw.zip -d d1-stage (from stages/)"
+    }
+  ],
+  "archivedExtras": {
+    "packageExclusionNote": "stages/c-stage/packaging/B_STAGE_PACKAGE_EXCLUDED.md",
+    "d1TraceRestoreReadme": "stages/d1-stage/traces/README.md",
+    "stableBaselines": "STABLE_BASELINES.md"
+  },
+  "normalizedSupportingDocs": [
+    {
+      "originalPath": "evidence/README.md",
+      "originalSha256": "7a13233a5e61c225c5707f31c7b25f14aeff2b55d880a180bc35347a757f009d",
+      "archivedPath": "stages/evidence/README.md",
+      "archivedSha256": "03d734fba505871019dba466b6bfd601d0a9defa68de7b60d17a6b46ed741873",
+      "edit": "one repo/ link retargeted to frozen GitHub blob at bd1f259…"
+    }
+  ]
+}

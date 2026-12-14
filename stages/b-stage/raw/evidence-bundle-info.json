@@ -1,0 +1,6 @@
+{
+  "archive": "b-stage/上一轮审阅证据包_原样_20261214.zip",
+  "archiveSha256": "a14caec602e536825e23b85609578f0e73ea55bd4abd492ba074dc64d1ddb86f",
+  "archiveBytes": 291907,
+  "note": "Zip made from the original evidence directory and the review-root documents listed in evidence/MANIFEST.sha256. Original files were not modified; see evidence-manifest-check.log (45/45 hashes pass)."
+}

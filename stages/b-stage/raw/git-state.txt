@@ -1,0 +1,50 @@
+branch: feature/b-trusted-evaluator
+head: a85c1d48f3379adf743638c7644902ec936369b3
+head_short: a85c1d4
+base: bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8
+main: bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8
+status_porcelain:
+commits:
+a85c1d48f3379adf743638c7644902ec936369b3 Add evaluator regression tests and usage documentation
+c6f0a691398f6c771bbc945ea670a02bc9f5b8e9 Add tick-exact isolated evaluator and wire CLIs
+changed_files:
+A	agent-kit/EVALUATORS.md
+M	agent-kit/README_FOR_AI.en.md
+M	agent-kit/README_FOR_AI.md
+A	agent-kit/package.json
+A	agent-kit/sim/evaluator.mjs
+M	agent-kit/sim/game.js
+A	agent-kit/test/evaluator-contract.test.mjs
+A	agent-kit/test/evaluator-isolation.test.mjs
+A	agent-kit/test/evaluator-parity.test.mjs
+A	agent-kit/test/fixtures/README.md
+A	agent-kit/test/fixtures/async-strategy.mjs
+A	agent-kit/test/fixtures/baseline-traces.json
+A	agent-kit/test/fixtures/module-state-strategy.mjs
+A	agent-kit/test/fixtures/noop-strategy.mjs
+A	agent-kit/test/fixtures/promise-returning-strategy.mjs
+A	agent-kit/test/fixtures/prototype-reference.json
+A	agent-kit/test/helpers.mjs
+M	agent-kit/tools/evaluate.mjs
+M	agent-kit/tools/run-match.mjs
+diffstat:
+ agent-kit/EVALUATORS.md                            | 354 ++++++++++
+ agent-kit/README_FOR_AI.en.md                      |  25 +-
+ agent-kit/README_FOR_AI.md                         |  27 +-
+ agent-kit/package.json                             |   9 +
+ agent-kit/sim/evaluator.mjs                        | 711 +++++++++++++++++++++
+ agent-kit/sim/game.js                              |  14 +-
+ agent-kit/test/evaluator-contract.test.mjs         | 324 ++++++++++
+ agent-kit/test/evaluator-isolation.test.mjs        |  92 +++
+ agent-kit/test/evaluator-parity.test.mjs           | 108 ++++
+ agent-kit/test/fixtures/README.md                  |  33 +
+ agent-kit/test/fixtures/async-strategy.mjs         |  13 +
+ agent-kit/test/fixtures/baseline-traces.json       |   1 +
+ agent-kit/test/fixtures/module-state-strategy.mjs  |  29 +
+ agent-kit/test/fixtures/noop-strategy.mjs          |  13 +
+ .../test/fixtures/promise-returning-strategy.mjs   |  14 +
+ agent-kit/test/fixtures/prototype-reference.json   | 109 ++++
+ agent-kit/test/helpers.mjs                         | 109 ++++
+ agent-kit/tools/evaluate.mjs                       | 191 ++++--
+ agent-kit/tools/run-match.mjs                      | 149 ++++-
+ 19 files changed, 2248 insertions(+), 77 deletions(-)

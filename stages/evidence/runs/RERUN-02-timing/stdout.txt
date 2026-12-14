@@ -1,0 +1,10 @@
+iter 0: tick=1807 elapsed=60.233333 hp_player=2358 hp_enemy=3008 enemy-minus-player=650 winner=enemy
+iter 1: tick=1808 elapsed=60.266667 hp_player=2351 hp_enemy=3008 enemy-minus-player=657 winner=enemy
+iter 2: tick=1807 elapsed=60.233333 hp_player=2358 hp_enemy=3008 enemy-minus-player=650 winner=enemy
+iter 3: tick=1807 elapsed=60.233333 hp_player=2358 hp_enemy=3008 enemy-minus-player=650 winner=enemy
+iter 4: tick=1808 elapsed=60.266667 hp_player=2351 hp_enemy=3008 enemy-minus-player=657 winner=enemy
+iter 5: tick=1808 elapsed=60.266667 hp_player=2351 hp_enemy=3008 enemy-minus-player=657 winner=enemy
+iter 6: tick=1808 elapsed=60.266667 hp_player=2351 hp_enemy=3008 enemy-minus-player=657 winner=enemy
+iter 7: tick=1808 elapsed=60.266667 hp_player=2351 hp_enemy=3008 enemy-minus-player=657 winner=enemy
+tick_histogram {"1807":3,"1808":5}
+hp_diff_histogram {"650":3,"657":5}

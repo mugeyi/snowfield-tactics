@@ -1,0 +1,207 @@
+{
+  "diagnosticId": "D1-diag-004",
+  "originalCaseId": "C2-minimax-2.0.0-992100-player",
+  "role": "control-normal-army-wipe",
+  "seed": 992100,
+  "opponentKey": "minimax-2.0.0",
+  "candidateSide": "player",
+  "evaluator": {
+    "id": "snowfield-tick-exact",
+    "version": "1.0.0",
+    "source": "agent-kit/sim/evaluator.mjs",
+    "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+  },
+  "termination": {
+    "mode": "native",
+    "source": "engine",
+    "reason": "engine-ended",
+    "actualTick": 2363,
+    "elapsedSeconds": 78.76666666666476,
+    "engineEnded": true,
+    "completed": true,
+    "eligibleForStrength": true
+  },
+  "outcome": {
+    "winner": "player",
+    "endReason": "enemy-army-wiped",
+    "primarySource": "engine",
+    "conflict": false,
+    "specialCases": []
+  },
+  "engineResult": {
+    "outcome": "victory",
+    "winner": "player",
+    "reason": "赤烬军阵已空，战场只剩风雪与残旗。",
+    "tick": 2363,
+    "elapsedSeconds": 78.76666666666476
+  },
+  "evaluatorResult": {
+    "winner": "player",
+    "reason": "enemy-army-wiped"
+  },
+  "originalResultDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+  "diagnosticResultDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+  "digestMatchesOriginal": true,
+  "finalState": {
+    "phase": "result",
+    "hpRaw": {
+      "player": 2585.931523690006,
+      "enemy": 0
+    },
+    "hpDisplay": {
+      "player": 2586,
+      "enemy": 0
+    },
+    "survivors": {
+      "player": 34,
+      "enemy": 0
+    },
+    "aliveByType": {
+      "player": {
+        "spear": 15,
+        "sword": 9,
+        "archer": 8,
+        "lancer": 2,
+        "horsearcher": 0
+      },
+      "enemy": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 0,
+        "lancer": 0,
+        "horsearcher": 0
+      }
+    },
+    "commanders": {
+      "player": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      },
+      "enemy": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      }
+    },
+    "hpDecision": {
+      "playerRaw": 2585.931523690006,
+      "enemyRaw": 0,
+      "diffRaw": 2585.931523690006,
+      "threshold": 80,
+      "rule": "abs(playerRaw - enemyRaw) < 80",
+      "usedByEvaluator": false
+    }
+  },
+  "runtime": {
+    "player": {
+      "decisions": 66,
+      "acceptedCommands": 152,
+      "commanderOrders": 1,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    },
+    "enemy": {
+      "decisions": 66,
+      "acceptedCommands": 158,
+      "commanderOrders": 37,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    }
+  },
+  "lastDamageEvent": {
+    "tick": 2363,
+    "elapsed": 78.766667,
+    "phase": "result",
+    "totalsBefore": {
+      "player": 2795.931524,
+      "enemy": 213.130828
+    },
+    "totalsAfter": {
+      "player": 2795.931524,
+      "enemy": 210
+    },
+    "totalHpDrop": 3.130828,
+    "unitChanges": [
+      {
+        "id": 65,
+        "side": "enemy",
+        "type": "spear",
+        "hpBefore": 3.130828,
+        "hpAfter": -12.517357,
+        "deadBefore": false,
+        "deadAfter": true
+      }
+    ]
+  },
+  "damageEventsCount": 531,
+  "commandHistoryCount": 320,
+  "snapshotCount": 18,
+  "snapshotTicks": [
+    1500,
+    1560,
+    1620,
+    1680,
+    1740,
+    1800,
+    1860,
+    1920,
+    1980,
+    2040,
+    2100,
+    2160,
+    2220,
+    2280,
+    2340,
+    2358,
+    2360,
+    2363
+  ],
+  "lastDamageRollingSnapshotTicks": [
+    2358,
+    2360,
+    2363
+  ],
+  "recentGameLogs": [
+    {
+      "time": 55.833333,
+      "side": "enemy",
+      "message": "赤烬长枪拒马，枪骑冲锋被钉在枪尖前。"
+    },
+    {
+      "time": 55.866667,
+      "side": "player",
+      "message": "玄甲枪骑兵完成有效冲击。"
+    },
+    {
+      "time": 56.533333,
+      "side": "enemy",
+      "message": "赤烬长枪拒马，枪骑冲锋被钉在枪尖前。"
+    },
+    {
+      "time": 56.8,
+      "side": "player",
+      "message": "玄甲枪骑兵撞上枪阵受阻。"
+    },
+    {
+      "time": 56.833333,
+      "side": "player",
+      "message": "玄甲枪骑兵完成有效冲击。"
+    },
+    {
+      "time": 59.033333,
+      "side": "player",
+      "message": "赤烬刀盾兵格挡被击溃，门户大开。"
+    },
+    {
+      "time": 78.766667,
+      "side": "player",
+      "message": "赤烬军阵已空，战场只剩风雪与残旗。"
+    }
+  ],
+  "gameLogCount": 7
+}

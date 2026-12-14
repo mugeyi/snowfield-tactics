@@ -1,0 +1,65 @@
+# C-stage actual command sequence (working dir: D:\workspace\_snowfield_review_20261214)
+# Frozen baseline: branch feature/b-trusted-evaluator, HEAD a85c1d48f3379adf743638c7644902ec936369b3
+# No B-stage test was rerun for C.
+
+# 1) preflight: git state, frozen file hashes, roster math, historical-seed scan
+node c-stage\scripts\01_preflight.mjs
+# exit 0; stdout -> c-stage\logs\01-preflight.log; JSON -> c-stage\manifest\preflight.json
+
+# 2) package existing B-stage delivery (copy + manifest verification only; no test rerun)
+node c-stage\scripts\02_package_b.mjs
+# exit 0; stdout -> c-stage\logs\02-package-b-stage.log
+
+# zip staged B delivery
+Compress-Archive -LiteralPath c-stage\packaging\B阶段交付材料_20261214 -DestinationPath c-stage\packaging\B阶段完整交付材料_20261214.zip -CompressionLevel Optimal
+
+# verify extracted B zip: both manifests in the extracted archive
+Expand-Archive -LiteralPath c-stage\packaging\B阶段完整交付材料_20261214.zip -DestinationPath c-stage\packaging\verify-extract -Force
+node c-stage\scripts\tmp_verify_b_zip.cjs   # temporary verifier; removed after run; stdout -> c-stage\logs\02-b-package-extract-verify.log
+Remove-Item -LiteralPath c-stage\packaging\verify-extract -Recurse -Force
+Remove-Item -LiteralPath c-stage\packaging\B阶段交付材料_20261214 -Recurse -Force   # staging copy, after zip verification
+
+# 3) lock experiment manifest BEFORE first C match
+node c-stage\scripts\03_build_manifest.mjs
+# exit 0; stdout -> c-stage\logs\03-build-manifest.log
+# manifest SHA-256 lock: 4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5
+
+# 4) run the three blocks with the frozen evaluator (each Node process runs one block)
+node c-stage\scripts\04_run_block.mjs C1
+# exit 0; stdout -> c-stage\logs\04-run-C1.log; raw -> c-stage\results\C1.jsonl (40)
+
+node c-stage\scripts\04_run_block.mjs C2
+# exit 0; stdout -> c-stage\logs\04-run-C2.log; raw -> c-stage\results\C2.jsonl (20); timeline -> c-stage\diagnostics\C2-timeline.jsonl
+
+node c-stage\scripts\04_run_block.mjs C3
+# exit 0; stdout -> c-stage\logs\04-run-C3.log; raw -> c-stage\results\C3.jsonl (20)
+
+# 5) aggregate and paired analysis
+node c-stage\scripts\05_analyze.mjs
+# first invocation exit 2 from an analysis-only check referencing a non-existent derived flag
+# (20 false-positive "internal continued flag error" messages). The check was removed;
+# no raw result/manifest/preflight was changed. Second invocation exit 0.
+# stdout -> c-stage\logs\05-analyze.log (successful run overwrote it);
+# structured outputs -> c-stage\analysis\
+
+node c-stage\scripts\06_summary_tables.mjs
+# exit 0; stdout -> c-stage\logs\06-summary-tables.log; -> c-stage\analysis\summary-tables.md
+
+node c-stage\scripts\07_combine_results.cjs
+# exit 0; copies all 80 complete evaluator result objects in manifest order, no field extraction
+# -> c-stage\results\all-80.jsonl; stdout -> c-stage\logs\07-combine-results.log
+
+# 6) final integrity / anomaly register (run after C report is written)
+node c-stage\scripts\08_final_integrity.mjs
+
+# 7) final C delivery hash inventory (after report + final integrity are stable)
+node c-stage\scripts\09_make_delivery_manifest.mjs
+# exit 0; stdout -> c-stage\logs\09-delivery-manifest.log; manifest -> c-stage\MANIFEST.sha256
+
+# Notes:
+# - The stdout logs for block runs were captured with PowerShell Tee-Object; the
+#   Node runner itself also wrote per-case ledgers and summaries under c-stage\logs\.
+# - C2 attached only a read-only diagnostic onTick probe; it assigns a reference and
+#   reads game state for final per-type snapshots and a 1-second HP/combatStats timeline.
+#   It performs no writes to game, calls no engine setters, and does not affect results.
+# - Experiment manifest was never edited after 03_build_manifest.mjs.

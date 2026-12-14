@@ -1,0 +1,24 @@
+{
+  "archive": "c-stage/packaging/B阶段完整交付材料_20261214.zip",
+  "sha256": "43880c92e1c6fb27bf85147d781535530f25382b7dc3af07d7ca3ed6021412fc",
+  "bytes": 4336522,
+  "zipEntries": 347,
+  "topLevelDirectory": "B阶段交付材料_20261214",
+  "requiredChecked": [
+    "B阶段_可信评测器交付报告_20261214.md",
+    "b-stage/patches/0001-Add-tick-exact-isolated-evaluator-and-wire-CLIs.patch",
+    "b-stage/patches/0002-Add-evaluator-regression-tests-and-usage-documentati.patch",
+    "b-stage/raw/npm-test-final.log",
+    "b-stage/raw/targeted-verification.json",
+    "b-stage/baseline/baseline-traces.compact.json",
+    "b-stage/targeted_verification.mjs",
+    "b-stage/MANIFEST.sha256",
+    "b-stage/上一轮审阅证据包_原样_20261214.zip",
+    "evidence/MANIFEST.sha256",
+    "repo/agent-kit/sim/evaluator.mjs",
+    "repo/agent-kit/test/fixtures/baseline-traces.json"
+  ],
+  "requiredMissing": [],
+  "createdAt": "2026-12-14T15:50:37.4909896Z",
+  "testsRerunForPackaging": false
+}

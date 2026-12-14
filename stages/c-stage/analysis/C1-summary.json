@@ -1,0 +1,546 @@
+{
+  "overall": {
+    "n": 40,
+    "w": 40,
+    "d": 0,
+    "l": 0,
+    "score": 1,
+    "meanStandardizedAdvantage": 0.2654,
+    "medianStandardizedAdvantage": 0.2487,
+    "minStandardizedAdvantage": 0.1402,
+    "maxStandardizedAdvantage": 0.5306,
+    "meanApexRemainingFraction": 0.5612,
+    "meanOpponentRemainingFraction": 0.2958,
+    "meanRawHpMargin": 1477.46,
+    "medianRawHpMargin": 1384.74,
+    "endCategoryCounts": {
+      "cutoff-hp": 40
+    },
+    "endCategoryShares": {
+      "cutoff-hp": 1
+    },
+    "terminationSourceCounts": {
+      "cutoff": 40
+    },
+    "conflictCount": 0,
+    "meanDurationSeconds": 60,
+    "medianDurationSeconds": 60,
+    "minDurationSeconds": 60,
+    "maxDurationSeconds": 60
+  },
+  "bySide": {
+    "player": {
+      "n": 20,
+      "w": 20,
+      "d": 0,
+      "l": 0,
+      "score": 1,
+      "meanStandardizedAdvantage": 0.2697,
+      "medianStandardizedAdvantage": 0.2506,
+      "minStandardizedAdvantage": 0.1598,
+      "maxStandardizedAdvantage": 0.5306,
+      "meanApexRemainingFraction": 0.5738,
+      "meanOpponentRemainingFraction": 0.3041,
+      "meanRawHpMargin": 1501.32,
+      "medianRawHpMargin": 1395.15,
+      "endCategoryCounts": {
+        "cutoff-hp": 20
+      },
+      "endCategoryShares": {
+        "cutoff-hp": 1
+      },
+      "terminationSourceCounts": {
+        "cutoff": 20
+      },
+      "conflictCount": 0,
+      "meanDurationSeconds": 60,
+      "medianDurationSeconds": 60,
+      "minDurationSeconds": 60,
+      "maxDurationSeconds": 60
+    },
+    "enemy": {
+      "n": 20,
+      "w": 20,
+      "d": 0,
+      "l": 0,
+      "score": 1,
+      "meanStandardizedAdvantage": 0.2611,
+      "medianStandardizedAdvantage": 0.2448,
+      "minStandardizedAdvantage": 0.1402,
+      "maxStandardizedAdvantage": 0.4116,
+      "meanApexRemainingFraction": 0.5486,
+      "meanOpponentRemainingFraction": 0.2875,
+      "meanRawHpMargin": 1453.61,
+      "medianRawHpMargin": 1362.95,
+      "endCategoryCounts": {
+        "cutoff-hp": 20
+      },
+      "endCategoryShares": {
+        "cutoff-hp": 1
+      },
+      "terminationSourceCounts": {
+        "cutoff": 20
+      },
+      "conflictCount": 0,
+      "meanDurationSeconds": 60,
+      "medianDurationSeconds": 60,
+      "minDurationSeconds": 60,
+      "maxDurationSeconds": 60
+    }
+  },
+  "byOpponent": {
+    "minimax-2.0.0": {
+      "n": 20,
+      "w": 20,
+      "d": 0,
+      "l": 0,
+      "score": 1,
+      "meanStandardizedAdvantage": 0.3181,
+      "medianStandardizedAdvantage": 0.3228,
+      "minStandardizedAdvantage": 0.1718,
+      "maxStandardizedAdvantage": 0.5306,
+      "meanApexRemainingFraction": 0.5631,
+      "meanOpponentRemainingFraction": 0.2451,
+      "meanRawHpMargin": 1770.79,
+      "medianRawHpMargin": 1796.87,
+      "endCategoryCounts": {
+        "cutoff-hp": 20
+      },
+      "endCategoryShares": {
+        "cutoff-hp": 1
+      },
+      "terminationSourceCounts": {
+        "cutoff": 20
+      },
+      "conflictCount": 0,
+      "meanDurationSeconds": 60,
+      "medianDurationSeconds": 60,
+      "minDurationSeconds": 60,
+      "maxDurationSeconds": 60
+    },
+    "muse-0.7.1": {
+      "n": 20,
+      "w": 20,
+      "d": 0,
+      "l": 0,
+      "score": 1,
+      "meanStandardizedAdvantage": 0.2127,
+      "medianStandardizedAdvantage": 0.2118,
+      "minStandardizedAdvantage": 0.1402,
+      "maxStandardizedAdvantage": 0.2733,
+      "meanApexRemainingFraction": 0.5592,
+      "meanOpponentRemainingFraction": 0.3465,
+      "meanRawHpMargin": 1184.13,
+      "medianRawHpMargin": 1179.09,
+      "endCategoryCounts": {
+        "cutoff-hp": 20
+      },
+      "endCategoryShares": {
+        "cutoff-hp": 1
+      },
+      "terminationSourceCounts": {
+        "cutoff": 20
+      },
+      "conflictCount": 0,
+      "meanDurationSeconds": 60,
+      "medianDurationSeconds": 60,
+      "minDurationSeconds": 60,
+      "maxDurationSeconds": 60
+    }
+  },
+  "byOpponentSide": {
+    "minimax-2.0.0": {
+      "player": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.3135,
+        "medianStandardizedAdvantage": 0.3113,
+        "minStandardizedAdvantage": 0.1718,
+        "maxStandardizedAdvantage": 0.5306,
+        "meanApexRemainingFraction": 0.5733,
+        "meanOpponentRemainingFraction": 0.2599,
+        "meanRawHpMargin": 1745.1,
+        "medianRawHpMargin": 1733.28,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      },
+      "enemy": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.3227,
+        "medianStandardizedAdvantage": 0.331,
+        "minStandardizedAdvantage": 0.2317,
+        "maxStandardizedAdvantage": 0.4116,
+        "meanApexRemainingFraction": 0.5529,
+        "meanOpponentRemainingFraction": 0.2302,
+        "meanRawHpMargin": 1796.49,
+        "medianRawHpMargin": 1842.77,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      }
+    },
+    "muse-0.7.1": {
+      "player": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.2259,
+        "medianStandardizedAdvantage": 0.2357,
+        "minStandardizedAdvantage": 0.1598,
+        "maxStandardizedAdvantage": 0.2684,
+        "meanApexRemainingFraction": 0.5743,
+        "meanOpponentRemainingFraction": 0.3484,
+        "meanRawHpMargin": 1257.54,
+        "medianRawHpMargin": 1312.07,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      },
+      "enemy": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.1995,
+        "medianStandardizedAdvantage": 0.1956,
+        "minStandardizedAdvantage": 0.1402,
+        "maxStandardizedAdvantage": 0.2733,
+        "meanApexRemainingFraction": 0.5442,
+        "meanOpponentRemainingFraction": 0.3447,
+        "meanRawHpMargin": 1110.73,
+        "medianRawHpMargin": 1088.93,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      }
+    }
+  },
+  "firstFiveSeeds": {
+    "overall": {
+      "n": 20,
+      "w": 20,
+      "d": 0,
+      "l": 0,
+      "score": 1,
+      "meanStandardizedAdvantage": 0.2565,
+      "medianStandardizedAdvantage": 0.2432,
+      "minStandardizedAdvantage": 0.1402,
+      "maxStandardizedAdvantage": 0.4116,
+      "meanApexRemainingFraction": 0.5691,
+      "meanOpponentRemainingFraction": 0.3125,
+      "meanRawHpMargin": 1428.13,
+      "medianRawHpMargin": 1353.75,
+      "endCategoryCounts": {
+        "cutoff-hp": 20
+      },
+      "endCategoryShares": {
+        "cutoff-hp": 1
+      },
+      "terminationSourceCounts": {
+        "cutoff": 20
+      },
+      "conflictCount": 0,
+      "meanDurationSeconds": 60,
+      "medianDurationSeconds": 60,
+      "minDurationSeconds": 60,
+      "maxDurationSeconds": 60
+    },
+    "bySide": {
+      "player": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.262,
+        "medianStandardizedAdvantage": 0.2432,
+        "minStandardizedAdvantage": 0.1598,
+        "maxStandardizedAdvantage": 0.3597,
+        "meanApexRemainingFraction": 0.589,
+        "meanOpponentRemainingFraction": 0.327,
+        "meanRawHpMargin": 1458.49,
+        "medianRawHpMargin": 1353.75,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      },
+      "enemy": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.2511,
+        "medianStandardizedAdvantage": 0.2507,
+        "minStandardizedAdvantage": 0.1402,
+        "maxStandardizedAdvantage": 0.4116,
+        "meanApexRemainingFraction": 0.5491,
+        "meanOpponentRemainingFraction": 0.2981,
+        "meanRawHpMargin": 1397.77,
+        "medianRawHpMargin": 1395.77,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      }
+    },
+    "byOpponent": {
+      "minimax-2.0.0": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.3115,
+        "medianStandardizedAdvantage": 0.3215,
+        "minStandardizedAdvantage": 0.2279,
+        "maxStandardizedAdvantage": 0.4116,
+        "meanApexRemainingFraction": 0.5811,
+        "meanOpponentRemainingFraction": 0.2697,
+        "meanRawHpMargin": 1733.87,
+        "medianRawHpMargin": 1789.86,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      },
+      "muse-0.7.1": {
+        "n": 10,
+        "w": 10,
+        "d": 0,
+        "l": 0,
+        "score": 1,
+        "meanStandardizedAdvantage": 0.2016,
+        "medianStandardizedAdvantage": 0.2025,
+        "minStandardizedAdvantage": 0.1402,
+        "maxStandardizedAdvantage": 0.2733,
+        "meanApexRemainingFraction": 0.557,
+        "meanOpponentRemainingFraction": 0.3554,
+        "meanRawHpMargin": 1122.39,
+        "medianRawHpMargin": 1127.59,
+        "endCategoryCounts": {
+          "cutoff-hp": 10
+        },
+        "endCategoryShares": {
+          "cutoff-hp": 1
+        },
+        "terminationSourceCounts": {
+          "cutoff": 10
+        },
+        "conflictCount": 0,
+        "meanDurationSeconds": 60,
+        "medianDurationSeconds": 60,
+        "minDurationSeconds": 60,
+        "maxDurationSeconds": 60
+      }
+    },
+    "byOpponentSide": {
+      "minimax-2.0.0": {
+        "player": {
+          "n": 5,
+          "w": 5,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.3066,
+          "medianStandardizedAdvantage": 0.3094,
+          "minStandardizedAdvantage": 0.2279,
+          "maxStandardizedAdvantage": 0.3597,
+          "meanApexRemainingFraction": 0.5972,
+          "meanOpponentRemainingFraction": 0.2907,
+          "meanRawHpMargin": 1706.61,
+          "medianRawHpMargin": 1722.63,
+          "endCategoryCounts": {
+            "cutoff-hp": 5
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 5
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        },
+        "enemy": {
+          "n": 5,
+          "w": 5,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.3164,
+          "medianStandardizedAdvantage": 0.3336,
+          "minStandardizedAdvantage": 0.2317,
+          "maxStandardizedAdvantage": 0.4116,
+          "meanApexRemainingFraction": 0.5651,
+          "meanOpponentRemainingFraction": 0.2487,
+          "meanRawHpMargin": 1761.12,
+          "medianRawHpMargin": 1857.08,
+          "endCategoryCounts": {
+            "cutoff-hp": 5
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 5
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        }
+      },
+      "muse-0.7.1": {
+        "player": {
+          "n": 5,
+          "w": 5,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.2174,
+          "medianStandardizedAdvantage": 0.2313,
+          "minStandardizedAdvantage": 0.1598,
+          "maxStandardizedAdvantage": 0.2463,
+          "meanApexRemainingFraction": 0.5808,
+          "meanOpponentRemainingFraction": 0.3634,
+          "meanRawHpMargin": 1210.37,
+          "medianRawHpMargin": 1287.81,
+          "endCategoryCounts": {
+            "cutoff-hp": 5
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 5
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        },
+        "enemy": {
+          "n": 5,
+          "w": 5,
+          "d": 0,
+          "l": 0,
+          "score": 1,
+          "meanStandardizedAdvantage": 0.1858,
+          "medianStandardizedAdvantage": 0.1766,
+          "minStandardizedAdvantage": 0.1402,
+          "maxStandardizedAdvantage": 0.2733,
+          "meanApexRemainingFraction": 0.5332,
+          "meanOpponentRemainingFraction": 0.3474,
+          "meanRawHpMargin": 1034.41,
+          "medianRawHpMargin": 983.22,
+          "endCategoryCounts": {
+            "cutoff-hp": 5
+          },
+          "endCategoryShares": {
+            "cutoff-hp": 1
+          },
+          "terminationSourceCounts": {
+            "cutoff": 5
+          },
+          "conflictCount": 0,
+          "meanDurationSeconds": 60,
+          "medianDurationSeconds": 60,
+          "minDurationSeconds": 60,
+          "maxDurationSeconds": 60
+        }
+      }
+    }
+  }
+}

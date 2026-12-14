@@ -1,0 +1,108 @@
+{
+  "run_id": "RERUN-01-apex60",
+  "total_wins": 59,
+  "total_draws": 1,
+  "total_losses": 0,
+  "total_score_rate": 0.9916666666666667,
+  "opponents": [
+    {
+      "opponent_key": "minimax-2.0.0",
+      "n": 10,
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score_rate": 1,
+      "avg_hp_diff": 1385.6,
+      "ticks": [
+        1807,
+        1808
+      ],
+      "rejected_batches_candidate": 0,
+      "rejected_batches_opponent": 0,
+      "errors_candidate": 0,
+      "errors_opponent": 0
+    },
+    {
+      "opponent_key": "muse-0.7.1",
+      "n": 10,
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score_rate": 1,
+      "avg_hp_diff": 1436.3,
+      "ticks": [
+        1807,
+        1808
+      ],
+      "rejected_batches_candidate": 0,
+      "rejected_batches_opponent": 0,
+      "errors_candidate": 0,
+      "errors_opponent": 0
+    },
+    {
+      "opponent_key": "deepseek-warlord-1.1.0",
+      "n": 10,
+      "wins": 9,
+      "draws": 1,
+      "losses": 0,
+      "score_rate": 0.95,
+      "avg_hp_diff": 1152.9,
+      "ticks": [
+        1808
+      ],
+      "rejected_batches_candidate": 0,
+      "rejected_batches_opponent": 0,
+      "errors_candidate": 0,
+      "errors_opponent": 0
+    },
+    {
+      "opponent_key": "gemini-2.7.0",
+      "n": 10,
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score_rate": 1,
+      "avg_hp_diff": 1284.6,
+      "ticks": [
+        1807,
+        1808
+      ],
+      "rejected_batches_candidate": 0,
+      "rejected_batches_opponent": 0,
+      "errors_candidate": 0,
+      "errors_opponent": 0
+    },
+    {
+      "opponent_key": "muse-0.7.0",
+      "n": 10,
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score_rate": 1,
+      "avg_hp_diff": 1436.3,
+      "ticks": [
+        1807
+      ],
+      "rejected_batches_candidate": 0,
+      "rejected_batches_opponent": 0,
+      "errors_candidate": 0,
+      "errors_opponent": 0
+    },
+    {
+      "opponent_key": "adaptive-v2",
+      "n": 10,
+      "wins": 10,
+      "draws": 0,
+      "losses": 0,
+      "score_rate": 1,
+      "avg_hp_diff": 1146.2,
+      "ticks": [
+        1807
+      ],
+      "rejected_batches_candidate": 0,
+      "rejected_batches_opponent": 0,
+      "errors_candidate": 0,
+      "errors_opponent": 0
+    }
+  ]
+}

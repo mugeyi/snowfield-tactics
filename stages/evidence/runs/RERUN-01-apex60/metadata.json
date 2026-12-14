@@ -1,0 +1,150 @@
+{
+  "run_id": "RERUN-01-apex60",
+  "purpose": "Per-match raw evidence for the Apex 4.0.0 60-match retest; rerun because earlier stdout was not persisted.",
+  "status": "RERUN_LEGACY_FRAME_HARNESS",
+  "note": "Official harness behavior is unchanged. It still stops on elapsed-driven frame stepping; tick counts can be 1807/1808 and are recorded, not repaired.",
+  "command": "node evidence/scripts/run_apex60_raw.mjs",
+  "working_directory": "D:\\workspace\\_snowfield_review_20261214\\evidence",
+  "started_at_utc": "2026-12-14T14:38:15.354Z",
+  "node_version": "v26.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "os_release": "10.0.26300",
+  "os_version": "Windows 11 Home China",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i9-12900H",
+  "git_head": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+  "git_status_short": "",
+  "engine": {
+    "harness": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\harness.mjs",
+      "relative_path": "agent-kit/sim/harness.mjs",
+      "sha256_worktree_bytes": "96d783cde133765de2c8d5a02107aa6054539f59de83770d8b989ec198a5054e",
+      "sha256_canonical_lf": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09"
+    },
+    "loader": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\loader.mjs",
+      "relative_path": "agent-kit/sim/loader.mjs",
+      "sha256_worktree_bytes": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc",
+      "sha256_canonical_lf": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+    },
+    "game": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\game.js",
+      "relative_path": "agent-kit/sim/game.js",
+      "sha256_worktree_bytes": "ff82a95c57fd62978032ea811f2e53af133233b4d6ae73143968dc3c48e754aa",
+      "sha256_canonical_lf": "1becccfe2128bd43ced6a2a4301fdc59a2c9abe479e527c4017b264f26ab5f46"
+    },
+    "evaluate_cli": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\tools\\evaluate.mjs",
+      "relative_path": "agent-kit/tools/evaluate.mjs",
+      "sha256_worktree_bytes": "1b3ac8deba89dfbe129c98f4c56bf6653b741539099c0caaa0f39453d730b4bf",
+      "sha256_canonical_lf": "f2eabf63d81bb2c09f09626410faccfa635bf51d90c613868024c495d910717b"
+    }
+  },
+  "strategy_identity": {
+    "candidate": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\chatgpt-apex-4.0.0.mjs",
+      "relative_path": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "sha256_worktree_bytes": "11dc9ea2bd1a23a50f2e28696c0176ea6954ee719af72c62cf1c4fcd42d86f36",
+      "sha256_canonical_lf": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f"
+    },
+    "candidate_mirror_in_strategies_tree": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\strategies\\chatgpt\\chatgpt-apex-4.0.0.mjs",
+      "relative_path": "strategies/chatgpt/chatgpt-apex-4.0.0.mjs",
+      "sha256_worktree_bytes": "11dc9ea2bd1a23a50f2e28696c0176ea6954ee719af72c62cf1c4fcd42d86f36",
+      "sha256_canonical_lf": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f"
+    },
+    "opponents": [
+      {
+        "key": "minimax-2.0.0",
+        "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\minimax-v2-agent-2.0.0.mjs",
+        "relative_path": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+        "sha256_worktree_bytes": "c9dbfa384ad5d3de75ccf768b0ef615a84bcdd3321e987ae5bba6f391966b6b2",
+        "sha256_canonical_lf": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f"
+      },
+      {
+        "key": "muse-0.7.1",
+        "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\muse-v2-agent-0.7.1.mjs",
+        "relative_path": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+        "sha256_worktree_bytes": "d500d993de2085470519b70b4fbcdc5e917f0fc4eb188eb1200b0b7b092d1e20",
+        "sha256_canonical_lf": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab"
+      },
+      {
+        "key": "deepseek-warlord-1.1.0",
+        "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\deepseek-warlord-1.1.0.mjs",
+        "relative_path": "agent-kit/strategies/deepseek-warlord-1.1.0.mjs",
+        "sha256_worktree_bytes": "d8cae4f79fe90eaf0c417a3f749a1aa76a76b424cf24dccadcdf8b41a1f0aac8",
+        "sha256_canonical_lf": "e3b2382d51589ba12acc20653f3a93bba6f15d0d16baded664f66fd1cf161439"
+      },
+      {
+        "key": "gemini-2.7.0",
+        "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\gemini-v2-agent-2.7.0.mjs",
+        "relative_path": "agent-kit/strategies/gemini-v2-agent-2.7.0.mjs",
+        "sha256_worktree_bytes": "753bef1cb1a149869050d8ead74013190976b94791becce3472e94811846f37c",
+        "sha256_canonical_lf": "3e1b5b6d30d14465e53bbf00f6ba16b57350f6d1b6f07ca5cc42f5d919217739"
+      },
+      {
+        "key": "muse-0.7.0",
+        "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\muse-v2-agent-0.7.0.mjs",
+        "relative_path": "agent-kit/strategies/muse-v2-agent-0.7.0.mjs",
+        "sha256_worktree_bytes": "25a5afa23cab7eb163e5f8e9354e9ff692dcd24407a87570850e4bbcfb91f329",
+        "sha256_canonical_lf": "d88379ed1ce149d87d1b843e6a7505a66b3712172611d065de7fd9ea9628913c"
+      },
+      {
+        "key": "adaptive-v2",
+        "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\adaptive-v2.mjs",
+        "relative_path": "agent-kit/strategies/adaptive-v2.mjs",
+        "sha256_worktree_bytes": "b269d50333a475537f63f7165727187b88d7721df408b22e59d365b28ef7eb08",
+        "sha256_canonical_lf": "41d7a67ca8753f1c8ed5a4eb4afb80914f279ce55e87e65ddd24c07795d6da43"
+      }
+    ]
+  },
+  "match_config": {
+    "seeds": [
+      991230,
+      991231,
+      991232,
+      991233,
+      991234
+    ],
+    "profiles": [
+      "player",
+      "enemy"
+    ],
+    "seconds_limit": 60,
+    "roster": {
+      "spear": 15,
+      "sword": 10,
+      "archer": 12,
+      "lancer": 8,
+      "horsearcher": 5
+    },
+    "formations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "mirrored": true,
+    "legacy_original_command": "cd agent-kit && node tools/evaluate.mjs strategies/chatgpt-apex-4.0.0.mjs 5 991230 60",
+    "candidate_file_relative_to_kit_cwd": "strategies/chatgpt-apex-4.0.0.mjs",
+    "opponent_files_relative_to_kit_cwd": [
+      "strategies/minimax-v2-agent-2.0.0.mjs",
+      "strategies/muse-v2-agent-0.7.1.mjs",
+      "strategies/deepseek-warlord-1.1.0.mjs",
+      "strategies/gemini-v2-agent-2.7.0.mjs",
+      "strategies/muse-v2-agent-0.7.0.mjs",
+      "strategies/adaptive-v2.mjs"
+    ]
+  },
+  "finished_at_utc": "2026-12-14T14:43:10.702Z",
+  "total_matches": 60,
+  "total_wins": 59,
+  "total_draws": 1,
+  "total_losses": 0,
+  "total_score_rate": 0.9916666666666667,
+  "tick_histogram": {
+    "1807": 36,
+    "1808": 24
+  }
+}

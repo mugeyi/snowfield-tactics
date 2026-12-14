@@ -1,0 +1,9 @@
+iteration,actual_tick,actual_elapsed_s,simulation_accumulator_after_match,hp_player,hp_enemy,hp_enemy_minus_player,winner_abs,end_reason,Apex_decisions,Muse_decisions
+0,1807,60.233333,0.033333333333153074,2358,3008,650,enemy,time-cap-hp-judged,51,51
+1,1808,60.266667,9.658246424848471e-13,2351,3008,657,enemy,time-cap-hp-judged,51,51
+2,1807,60.233333,0.033333333331732155,2358,3008,650,enemy,time-cap-hp-judged,51,51
+3,1807,60.233333,0.0333333333311504,2358,3008,650,enemy,time-cap-hp-judged,51,51
+4,1808,60.266667,2.101138707466532e-12,2351,3008,657,enemy,time-cap-hp-judged,51,51
+5,1808,60.266667,4.4034637047829506e-12,2351,3008,657,enemy,time-cap-hp-judged,51,51
+6,1808,60.266667,4.4034637047829506e-12,2351,3008,657,enemy,time-cap-hp-judged,51,51
+7,1808,60.266667,4.4034637047829506e-12,2351,3008,657,enemy,time-cap-hp-judged,51,51

@@ -1,0 +1,14 @@
+branch: feature/b-trusted-evaluator
+head: a85c1d48f3379adf743638c7644902ec936369b3
+main: bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8
+status_porcelain:
+worktrees:
+D:/workspace/_snowfield_review_20261214/repo a85c1d4 [feature/b-trusted-evaluator]
+tags_pointing_at_head:
+log:
+a85c1d4 Add evaluator regression tests and usage documentation
+c6f0a69 Add tick-exact isolated evaluator and wire CLIs
+bd1f259 Round 3 update: Apex 4.0.0 new benchmark, round-2 strategies, Muse 0.7.x, agent-kit v3
+remotes:
+  origin/HEAD -> origin/main
+  origin/main

@@ -1,0 +1,126 @@
+{
+  "run_id": "RERUN-03-exact-tick",
+  "purpose": "Per-combination raw CSV/JSONL for the exact-tick 60/120/240 s cut-off sweep.",
+  "status": "RERUN_EXACT_TICK_PROTOTYPE",
+  "engine_lineage": "repo/agent-kit/sim/game.js + one window.__snowfield export key; repo loader.mjs unchanged",
+  "modification_summary": {
+    "game_copy_vs_repo": "one inserted export key: updateBattle:updateBattle; no game rule, RNG, scheduling, command, or end-check code changed",
+    "loader_copy_vs_repo": "byte-identical",
+    "runner_vs_legacy_harness": "bypasses stepFrame/animate and the 8x frame accumulator; calls api.updateBattle(1/30) exactly once per tick; sets game.speed=1 after startBattle (unused by updateBattle)",
+    "first_agent_decision_effect": "unchanged engine updateAgents code and updateBattle order; first decision remains on the first update tick",
+    "rng_calls": "direct updateBattle sequence only; presentation/animate is not called",
+    "end_checks": "same updateBattle call path, therefore the same engine checkBattleEnd order; runner then applies its own outcome resolver at the cut-off"
+  },
+  "command": "node evidence/scripts/exact-tick/run_exact_sweep.mjs",
+  "working_directory": "D:\\workspace\\_snowfield_review_20261214\\evidence",
+  "started_at_utc": "2026-12-14T14:43:16.654Z",
+  "node_version": "v26.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "os_release": "10.0.26300",
+  "os_version": "Windows 11 Home China",
+  "git_head": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+  "engine": {
+    "repo_game": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\game.js",
+      "relative_path": "agent-kit/sim/game.js",
+      "sha256_worktree_bytes": "ff82a95c57fd62978032ea811f2e53af133233b4d6ae73143968dc3c48e754aa",
+      "sha256_canonical_lf": "1becccfe2128bd43ced6a2a4301fdc59a2c9abe479e527c4017b264f26ab5f46"
+    },
+    "repo_loader": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\loader.mjs",
+      "relative_path": "agent-kit/sim/loader.mjs",
+      "sha256_worktree_bytes": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc",
+      "sha256_canonical_lf": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+    },
+    "copy_game": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\evidence\\scripts\\exact-tick\\game.js",
+      "sha256": "85101bb07bda6191f8e255aaa5180832c6f5bd8ac8af7a31bf69579e5703c57e"
+    },
+    "copy_loader": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\evidence\\scripts\\exact-tick\\loader.mjs",
+      "sha256": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc"
+    },
+    "patch_file": "D:\\workspace\\_snowfield_review_20261214\\evidence\\scripts\\exact-tick\\game.patch.txt"
+  },
+  "strategies": {
+    "apex": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\chatgpt-apex-4.0.0.mjs",
+      "relative_path": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "sha256_worktree_bytes": "11dc9ea2bd1a23a50f2e28696c0176ea6954ee719af72c62cf1c4fcd42d86f36",
+      "sha256_canonical_lf": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f"
+    },
+    "muse071": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\muse-v2-agent-0.7.1.mjs",
+      "relative_path": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+      "sha256_worktree_bytes": "d500d993de2085470519b70b4fbcdc5e917f0fc4eb188eb1200b0b7b092d1e20",
+      "sha256_canonical_lf": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab"
+    },
+    "minimax": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\minimax-v2-agent-2.0.0.mjs",
+      "relative_path": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+      "sha256_worktree_bytes": "c9dbfa384ad5d3de75ccf768b0ef615a84bcdd3321e987ae5bba6f391966b6b2",
+      "sha256_canonical_lf": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f"
+    }
+  },
+  "strategy_meta": {
+    "apex": {
+      "id": "chatgpt-apex-agent-v40",
+      "name": "ChatGPT Apex",
+      "version": "4.0.0",
+      "protocolVersion": 2,
+      "description": "纵深设防，横移避箭，近域反冲，射程内优先压制敌弓。"
+    },
+    "muse071": {
+      "id": "muse-v2-agent",
+      "name": "Muse V2 Agent",
+      "version": "0.7.1",
+      "protocolVersion": 2,
+      "description": "Delayed-hammer swords, adaptive spear-guard release vs advancing anchor, adaptive lancer hold, screened ranged line, mobile commander."
+    },
+    "minimax": {
+      "id": "minimax-v2-agent",
+      "name": "MiniMax V2 Agent",
+      "version": "2.0.0",
+      "protocolVersion": 2,
+      "description": "Rolling-anchor spear wall, value-targeted volleys, early waypoint lancer strike, threat-aware mobile commander."
+    }
+  },
+  "match_config": {
+    "seed": 991200,
+    "seconds_cutoffs": [
+      60,
+      120,
+      240
+    ],
+    "candidate_side_order": [
+      "player",
+      "enemy"
+    ],
+    "opponent_order": [
+      "minimax",
+      "muse071"
+    ],
+    "roster": {
+      "spear": 15,
+      "sword": 10,
+      "archer": 12,
+      "lancer": 8,
+      "horsearcher": 5
+    },
+    "formations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "formula": "cutoff ticks = seconds * 30; stop early if game.phase !== \"battle\"; otherwise stop exactly at cutoff ticks",
+    "outcome_resolver": "legacy harness-style commander/army/HP resolver at the cut-off",
+    "design_note": "At exactly 240.000 s the engine checkBattleEnd condition elapsed>240 has not fired (it fires after 240 s); this runner records its own cut-off outcome.",
+    "independence_note": "For each (opponent, candidate side), 60/120/240 rows belong to one deterministic trajectory; do not count them as independent samples."
+  },
+  "finished_at_utc": "2026-12-14T14:44:05.623Z",
+  "combination_count": 12,
+  "repeat_control_count": 2
+}

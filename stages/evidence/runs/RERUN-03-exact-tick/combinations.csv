@@ -1,0 +1,13 @@
+trajectory_id,opponent,candidate_side,cutoff_seconds,cutoff_ticks,winner_candidate_perspective,phase_after_stop,stopped_by,ticks_executed,early_engine_end_tick,elapsed_s_after_stop,hp_player,hp_enemy,hp_diff_player_minus_enemy,early_end_before_cutoff
+seed991200-minimax-player,minimax,player,60,1800,Apex win,battle,cutoff_boundary,1800,,60,3332,1245,2087,false
+seed991200-minimax-enemy,minimax,enemy,60,1800,Apex win,battle,cutoff_boundary,1800,,60,1775,2983,-1208,false
+seed991200-minimax-player,minimax,player,120,3600,Apex win,result,early_engine_end,2316,2316,77.2,3147,0,3147,true
+seed991200-minimax-enemy,minimax,enemy,120,3600,Apex win,battle,cutoff_boundary,3600,,120,231,2713,-2482,false
+seed991200-minimax-player,minimax,player,240,7200,Apex win,result,early_engine_end,2316,2316,77.2,3147,0,3147,true
+seed991200-minimax-enemy,minimax,enemy,240,7200,Apex win,battle,cutoff_boundary,7200,,240,231,2713,-2482,false
+seed991200-muse071-player,muse071,player,60,1800,Apex win,battle,cutoff_boundary,1800,,60,3369,1651,1717,false
+seed991200-muse071-enemy,muse071,enemy,60,1800,Apex win,battle,cutoff_boundary,1800,,60,1648,3167,-1519,false
+seed991200-muse071-player,muse071,player,120,3600,Apex win,result,early_engine_end,2426,2426,80.866667,2311,0,2311,true
+seed991200-muse071-enemy,muse071,enemy,120,3600,Apex win,result,early_engine_end,2396,2396,79.866667,0,2268,-2268,true
+seed991200-muse071-player,muse071,player,240,7200,Apex win,result,early_engine_end,2426,2426,80.866667,2311,0,2311,true
+seed991200-muse071-enemy,muse071,enemy,240,7200,Apex win,result,early_engine_end,2396,2396,79.866667,0,2268,-2268,true

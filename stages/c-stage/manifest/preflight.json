@@ -1,0 +1,285 @@
+{
+  "check": "C-stage preflight",
+  "checkedAt": "2026-12-14T15:49:40.605Z",
+  "environment": {
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "osRelease": "10.0.26300",
+    "cpuModel": "12th Gen Intel(R) Core(TM) i9-12900H"
+  },
+  "git": {
+    "branch": "feature/b-trusted-evaluator",
+    "head": "a85c1d48f3379adf743638c7644902ec936369b3",
+    "main": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+    "statusPorcelain": "",
+    "worktrees": "D:/workspace/_snowfield_review_20261214/repo a85c1d4 [feature/b-trusted-evaluator]",
+    "log": [
+      "a85c1d48f3379adf743638c7644902ec936369b3 Add evaluator regression tests and usage documentation",
+      "c6f0a691398f6c771bbc945ea670a02bc9f5b8e9 Add tick-exact isolated evaluator and wire CLIs",
+      "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8 Round 3 update: Apex 4.0.0 new benchmark, round-2 strategies, Muse 0.7.x, agent-kit v3"
+    ],
+    "tagsAtHead": "",
+    "remoteBranches": [
+      "origin/HEAD -> origin/main",
+      "  origin/main"
+    ]
+  },
+  "frozen": {
+    "evaluator": {
+      "id": "snowfield-tick-exact",
+      "version": "1.0.0",
+      "schema": "snowfield-eval-result/1",
+      "path": "agent-kit/sim/evaluator.mjs",
+      "sha256CanonicalLf": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df",
+      "sha256WorktreeBytes": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+    },
+    "rules": {
+      "baselineCommit": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+      "engine": {
+        "path": "agent-kit/sim/game.js",
+        "sha256CanonicalLf": "774d85d48c28da6d3db02a4ed593c800bc38f1409761b38af760205ed00daae4",
+        "sha256WorktreeBytes": "d97e9a47e4f82ebfee2358580bc8c247fe8bfcd3a771378e6a07cd7c6c46a620"
+      },
+      "loader": {
+        "path": "agent-kit/sim/loader.mjs",
+        "sha256CanonicalLf": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112",
+        "sha256WorktreeBytes": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc"
+      },
+      "harness": {
+        "path": "agent-kit/sim/harness.mjs",
+        "sha256CanonicalLf": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09",
+        "sha256WorktreeBytes": "96d783cde133765de2c8d5a02107aa6054539f59de83770d8b989ec198a5054e"
+      }
+    },
+    "strategies": {
+      "apex": {
+        "path": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+        "sha256": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+        "id": "chatgpt-apex-agent-v40",
+        "name": "ChatGPT Apex",
+        "version": "4.0.0",
+        "protocolVersion": 2,
+        "sha256CanonicalLf": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+        "sha256WorktreeBytes": "11dc9ea2bd1a23a50f2e28696c0176ea6954ee719af72c62cf1c4fcd42d86f36"
+      },
+      "minimax": {
+        "path": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+        "sha256": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+        "id": "minimax-v2-agent",
+        "name": "MiniMax V2 Agent",
+        "version": "2.0.0",
+        "protocolVersion": 2,
+        "sha256CanonicalLf": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+        "sha256WorktreeBytes": "c9dbfa384ad5d3de75ccf768b0ef615a84bcdd3321e987ae5bba6f391966b6b2"
+      },
+      "muse071": {
+        "path": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+        "sha256": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab",
+        "id": "muse-v2-agent",
+        "name": "Muse V2 Agent",
+        "version": "0.7.1",
+        "protocolVersion": 2,
+        "sha256CanonicalLf": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab",
+        "sha256WorktreeBytes": "d500d993de2085470519b70b4fbcdc5e917f0fc4eb188eb1200b0b7b092d1e20"
+      }
+    }
+  },
+  "unitStats": {
+    "spear": {
+      "label": "长枪",
+      "engineName": "长枪兵",
+      "price": 50,
+      "hp": 95,
+      "initialAmmo": 0
+    },
+    "sword": {
+      "label": "刀盾",
+      "engineName": "刀盾兵",
+      "price": 80,
+      "hp": 172,
+      "initialAmmo": 0
+    },
+    "archer": {
+      "label": "弓兵",
+      "engineName": "弓兵",
+      "price": 56,
+      "hp": 68,
+      "initialAmmo": 40
+    },
+    "lancer": {
+      "label": "枪骑",
+      "engineName": "枪骑兵",
+      "price": 118,
+      "hp": 132,
+      "initialAmmo": 0
+    },
+    "horsearcher": {
+      "label": "弓骑",
+      "engineName": "弓骑兵",
+      "price": 130,
+      "hp": 110,
+      "initialAmmo": 40
+    }
+  },
+  "typeOrder": [
+    "spear",
+    "sword",
+    "archer",
+    "lancer",
+    "horsearcher"
+  ],
+  "formations": {
+    "spear": "line",
+    "sword": "line",
+    "archer": "line",
+    "lancer": "wedge",
+    "horsearcher": "loose"
+  },
+  "rosterSpecs": {
+    "standard": {
+      "counts": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "totalUnits": 50,
+      "cost": 3816,
+      "initialHp": 5567,
+      "initialAmmo": 680,
+      "initialHpByType": {
+        "spear": 1425,
+        "sword": 1720,
+        "archer": 816,
+        "lancer": 1056,
+        "horsearcher": 550
+      },
+      "initialCountByType": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "initialAmmoByType": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 480,
+        "lancer": 0,
+        "horsearcher": 200
+      }
+    },
+    "small": {
+      "counts": {
+        "spear": 8,
+        "sword": 4,
+        "archer": 6,
+        "lancer": 2,
+        "horsearcher": 1
+      },
+      "totalUnits": 21,
+      "cost": 1422,
+      "initialHp": 2230,
+      "initialAmmo": 280,
+      "initialHpByType": {
+        "spear": 760,
+        "sword": 688,
+        "archer": 408,
+        "lancer": 264,
+        "horsearcher": 110
+      },
+      "initialCountByType": {
+        "spear": 8,
+        "sword": 4,
+        "archer": 6,
+        "lancer": 2,
+        "horsearcher": 1
+      },
+      "initialAmmoByType": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 240,
+        "lancer": 0,
+        "horsearcher": 40
+      }
+    }
+  },
+  "seedHistory": {
+    "candidateSeeds": [
+      992100,
+      992101,
+      992102,
+      992103,
+      992104,
+      992105,
+      992106,
+      992107,
+      992108,
+      992109
+    ],
+    "priorTextFilesScanned": 359,
+    "literalHits": [
+      {
+        "seed": 992100,
+        "file": "定向验证与小型基线计划_20261214.md"
+      },
+      {
+        "seed": 992104,
+        "file": "定向验证与小型基线计划_20261214.md"
+      },
+      {
+        "seed": 992109,
+        "file": "定向验证与小型基线计划_20261214.md"
+      },
+      {
+        "seed": 992100,
+        "file": "审阅补充_20261214.md"
+      },
+      {
+        "seed": 992104,
+        "file": "审阅补充_20261214.md"
+      },
+      {
+        "seed": 992109,
+        "file": "审阅补充_20261214.md"
+      }
+    ],
+    "literalHitClassification": "Both files are prior C planning/review documents, not prior result records. No candidate seed occurs in any evidence JSON/JSONL, repo report, B test/fixture, or other scanned record.",
+    "declaredRangesContainingCandidates": [
+      {
+        "range": "992100–992109",
+        "file": "定向验证与小型基线计划_20261214.md"
+      },
+      {
+        "range": "992100–992104",
+        "file": "定向验证与小型基线计划_20261214.md"
+      },
+      {
+        "range": "992100–992109",
+        "file": "审阅补充_20261214.md"
+      },
+      {
+        "range": "992100–992104",
+        "file": "审阅补充_20261214.md"
+      }
+    ],
+    "priorEvidenceExecutedSeedValuesFromJson": [
+      357108,
+      991200,
+      991230,
+      991231,
+      991232,
+      991233,
+      991234
+    ],
+    "conclusion": "C seeds absent from known executed evaluation records; they are mentioned only in pre-C planning documents."
+  },
+  "bMaterialsPresent": {
+    "manifest": true,
+    "manifestSha256": "fbafd2b80a1b06f79a424c618b6ac1e739c94ec8191ad3cb7984126d302ce33e"
+  },
+  "failures": [],
+  "passed": true
+}

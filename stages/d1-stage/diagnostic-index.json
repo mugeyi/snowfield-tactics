@@ -1,0 +1,1081 @@
+{
+  "checkedAt": "2026-12-14T16:25:30.588Z",
+  "manifestSha256": "6c43a5b679fdc2391567d4e70b70f63e48442eb6b6ddf327af0b037e398d09eb",
+  "allDigestsMatchOriginal": true,
+  "cases": [
+    {
+      "diagnosticId": "D1-diag-001",
+      "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+      "role": "tail",
+      "seed": 992101,
+      "opponentKey": "minimax-2.0.0",
+      "candidateSide": "enemy",
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "hp-threshold",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "engineResult": {
+        "outcome": "defeat",
+        "winner": "enemy",
+        "reason": "玄甲军伤亡过重，被迫后撤。",
+        "tick": 7201,
+        "elapsedSeconds": 240.03333333332228
+      },
+      "evaluatorResult": {
+        "winner": "enemy",
+        "reason": "hp-threshold"
+      },
+      "originalResultDigest": "1674dc24044cfef9998c375eecb189c7d3ba78b8f885fcd7db3cceb5842f89fc",
+      "diagnosticResultDigest": "1674dc24044cfef9998c375eecb189c7d3ba78b8f885fcd7db3cceb5842f89fc",
+      "digestMatchesOriginal": true,
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 855,
+          "enemy": 3543.3476072830144
+        },
+        "hpDisplay": {
+          "player": 855,
+          "enemy": 3543
+        },
+        "survivors": {
+          "player": 9,
+          "enemy": 37
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 9,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 0
+          },
+          "enemy": {
+            "spear": 15,
+            "sword": 10,
+            "archer": 9,
+            "lancer": 0,
+            "horsearcher": 3
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 855,
+          "enemyRaw": 3543.3476072830144,
+          "diffRaw": -2688.3476072830144,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": true
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 201,
+          "acceptedCommands": 265,
+          "commanderOrders": 146,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 201,
+          "acceptedCommands": 603,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "lastDamageEvent": {
+        "tick": 2791,
+        "elapsed": 93.033333,
+        "phase": "battle",
+        "totalsBefore": {
+          "player": 1078.817223,
+          "enemy": 3753.347607
+        },
+        "totalsAfter": {
+          "player": 1065,
+          "enemy": 3753.347607
+        },
+        "totalHpDrop": 13.817223,
+        "unitChanges": [
+          {
+            "id": 1,
+            "side": "player",
+            "type": "spear",
+            "hpBefore": 13.817223,
+            "hpAfter": -2.137135,
+            "deadBefore": false,
+            "deadAfter": true
+          }
+        ]
+      },
+      "damageEventsCount": 452,
+      "commandHistoryCount": 878,
+      "snapshotCount": 100,
+      "snapshotTicks": [
+        1500,
+        1560,
+        1620,
+        1680,
+        1740,
+        1800,
+        1860,
+        1920,
+        1980,
+        2040,
+        2100,
+        2160,
+        2220,
+        2280,
+        2340,
+        2400,
+        2460,
+        2520,
+        2580,
+        2640,
+        2700,
+        2741,
+        2760,
+        2764,
+        2791,
+        2820,
+        2880,
+        2940,
+        3000,
+        3060,
+        3120,
+        3180,
+        3240,
+        3300,
+        3360,
+        3420,
+        3480,
+        3540,
+        3600,
+        3660,
+        3720,
+        3780,
+        3840,
+        3900,
+        3960,
+        4020,
+        4080,
+        4140,
+        4200,
+        4260,
+        4320,
+        4380,
+        4440,
+        4500,
+        4560,
+        4620,
+        4680,
+        4740,
+        4800,
+        4860,
+        4920,
+        4980,
+        5040,
+        5100,
+        5160,
+        5220,
+        5280,
+        5340,
+        5400,
+        5460,
+        5520,
+        5580,
+        5640,
+        5700,
+        5760,
+        5820,
+        5880,
+        5940,
+        6000,
+        6060,
+        6120,
+        6180,
+        6240,
+        6300,
+        6360,
+        6420,
+        6480,
+        6540,
+        6600,
+        6660,
+        6720,
+        6780,
+        6840,
+        6900,
+        6960,
+        7020,
+        7080,
+        7140,
+        7200,
+        7201
+      ],
+      "lastDamageRollingSnapshotTicks": [
+        2741,
+        2764,
+        2791
+      ],
+      "recentGameLogs": [
+        {
+          "time": 40.433333,
+          "side": "enemy",
+          "message": "赤烬枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 49.466667,
+          "side": "enemy",
+          "message": "赤烬枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 49.7,
+          "side": "enemy",
+          "message": "赤烬枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 49.766667,
+          "side": "enemy",
+          "message": "赤烬枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 49.866667,
+          "side": "player",
+          "message": "玄甲长枪拒马，枪骑冲锋被钉在枪尖前。"
+        },
+        {
+          "time": 53.933333,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 240.033333,
+          "side": "enemy",
+          "message": "玄甲军伤亡过重，被迫后撤。"
+        }
+      ],
+      "gameLogCount": 7
+    },
+    {
+      "diagnosticId": "D1-diag-002",
+      "originalCaseId": "C2-minimax-2.0.0-992103-player",
+      "role": "tail",
+      "seed": 992103,
+      "opponentKey": "minimax-2.0.0",
+      "candidateSide": "player",
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "hp-threshold",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "engineResult": {
+        "outcome": "victory",
+        "winner": "player",
+        "reason": "赤烬军先退，玄甲军守住战场。",
+        "tick": 7201,
+        "elapsedSeconds": 240.03333333332228
+      },
+      "evaluatorResult": {
+        "winner": "player",
+        "reason": "hp-threshold"
+      },
+      "originalResultDigest": "c74707ba3cd118c8703626ac37a8e535a68d2ca73d1ad6bfa50932d5405718ce",
+      "diagnosticResultDigest": "c74707ba3cd118c8703626ac37a8e535a68d2ca73d1ad6bfa50932d5405718ce",
+      "digestMatchesOriginal": true,
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 3458.9572695571596,
+          "enemy": 597.0659085349347
+        },
+        "hpDisplay": {
+          "player": 3459,
+          "enemy": 597
+        },
+        "survivors": {
+          "player": 35,
+          "enemy": 7
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 14,
+            "sword": 10,
+            "archer": 9,
+            "lancer": 0,
+            "horsearcher": 2
+          },
+          "enemy": {
+            "spear": 7,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 0
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 3458.9572695571596,
+          "enemyRaw": 597.0659085349347,
+          "diffRaw": 2861.891361022225,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": true
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 201,
+          "acceptedCommands": 616,
+          "commanderOrders": 3,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 201,
+          "acceptedCommands": 154,
+          "commanderOrders": 47,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "lastDamageEvent": {
+        "tick": 2776,
+        "elapsed": 92.533333,
+        "phase": "battle",
+        "totalsBefore": {
+          "player": 3668.95727,
+          "enemy": 813.212063
+        },
+        "totalsAfter": {
+          "player": 3668.95727,
+          "enemy": 807.065909
+        },
+        "totalHpDrop": 6.146154,
+        "unitChanges": [
+          {
+            "id": 60,
+            "side": "enemy",
+            "type": "spear",
+            "hpBefore": 6.146154,
+            "hpAfter": -11.506326,
+            "deadBefore": false,
+            "deadAfter": true
+          }
+        ]
+      },
+      "damageEventsCount": 473,
+      "commandHistoryCount": 780,
+      "snapshotCount": 100,
+      "snapshotTicks": [
+        1500,
+        1560,
+        1620,
+        1680,
+        1740,
+        1800,
+        1860,
+        1920,
+        1980,
+        2040,
+        2100,
+        2160,
+        2220,
+        2280,
+        2340,
+        2400,
+        2460,
+        2520,
+        2580,
+        2640,
+        2700,
+        2719,
+        2750,
+        2760,
+        2776,
+        2820,
+        2880,
+        2940,
+        3000,
+        3060,
+        3120,
+        3180,
+        3240,
+        3300,
+        3360,
+        3420,
+        3480,
+        3540,
+        3600,
+        3660,
+        3720,
+        3780,
+        3840,
+        3900,
+        3960,
+        4020,
+        4080,
+        4140,
+        4200,
+        4260,
+        4320,
+        4380,
+        4440,
+        4500,
+        4560,
+        4620,
+        4680,
+        4740,
+        4800,
+        4860,
+        4920,
+        4980,
+        5040,
+        5100,
+        5160,
+        5220,
+        5280,
+        5340,
+        5400,
+        5460,
+        5520,
+        5580,
+        5640,
+        5700,
+        5760,
+        5820,
+        5880,
+        5940,
+        6000,
+        6060,
+        6120,
+        6180,
+        6240,
+        6300,
+        6360,
+        6420,
+        6480,
+        6540,
+        6600,
+        6660,
+        6720,
+        6780,
+        6840,
+        6900,
+        6960,
+        7020,
+        7080,
+        7140,
+        7200,
+        7201
+      ],
+      "lastDamageRollingSnapshotTicks": [
+        2719,
+        2750,
+        2776
+      ],
+      "recentGameLogs": [
+        {
+          "time": 60.5,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 60.566667,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 60.8,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 61.266667,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 61.6,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 62.4,
+          "side": "player",
+          "message": "玄甲枪骑兵撞上枪阵受阻。"
+        },
+        {
+          "time": 240.033333,
+          "side": "player",
+          "message": "赤烬军先退，玄甲军守住战场。"
+        }
+      ],
+      "gameLogCount": 7
+    },
+    {
+      "diagnosticId": "D1-diag-003",
+      "originalCaseId": "C2-muse-0.7.1-992103-player",
+      "role": "tail",
+      "seed": 992103,
+      "opponentKey": "muse-0.7.1",
+      "candidateSide": "player",
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "hp-threshold",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "engineResult": {
+        "outcome": "victory",
+        "winner": "player",
+        "reason": "赤烬军先退，玄甲军守住战场。",
+        "tick": 7201,
+        "elapsedSeconds": 240.03333333332228
+      },
+      "evaluatorResult": {
+        "winner": "player",
+        "reason": "hp-threshold"
+      },
+      "originalResultDigest": "11b600643c5822eaf90278904558e522b4728057e271e9ff68426d51458d0b99",
+      "diagnosticResultDigest": "11b600643c5822eaf90278904558e522b4728057e271e9ff68426d51458d0b99",
+      "digestMatchesOriginal": true,
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 1780.1689032287868,
+          "enemy": 114.76409099696855
+        },
+        "hpDisplay": {
+          "player": 1780,
+          "enemy": 115
+        },
+        "survivors": {
+          "player": 20,
+          "enemy": 3
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 0,
+            "sword": 9,
+            "archer": 11,
+            "lancer": 0,
+            "horsearcher": 0
+          },
+          "enemy": {
+            "spear": 0,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 3
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 2.324930130671941,
+            "hpDisplay": 2
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 1780.1689032287868,
+          "enemyRaw": 114.76409099696855,
+          "diffRaw": 1665.4048122318181,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": true
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 201,
+          "acceptedCommands": 315,
+          "commanderOrders": 13,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 201,
+          "acceptedCommands": 362,
+          "commanderOrders": 175,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "lastDamageEvent": {
+        "tick": 2727,
+        "elapsed": 90.9,
+        "phase": "battle",
+        "totalsBefore": {
+          "player": 1997.746824,
+          "enemy": 117.089021
+        },
+        "totalsAfter": {
+          "player": 1990.168903,
+          "enemy": 117.089021
+        },
+        "totalHpDrop": 7.577921,
+        "unitChanges": [
+          {
+            "id": 19,
+            "side": "player",
+            "type": "sword",
+            "hpBefore": 121.839939,
+            "hpAfter": 114.262018,
+            "deadBefore": false,
+            "deadAfter": false
+          }
+        ]
+      },
+      "damageEventsCount": 590,
+      "commandHistoryCount": 687,
+      "snapshotCount": 100,
+      "snapshotTicks": [
+        1500,
+        1560,
+        1620,
+        1680,
+        1740,
+        1800,
+        1860,
+        1920,
+        1980,
+        2040,
+        2100,
+        2160,
+        2220,
+        2280,
+        2340,
+        2400,
+        2460,
+        2520,
+        2580,
+        2640,
+        2700,
+        2706,
+        2710,
+        2727,
+        2760,
+        2820,
+        2880,
+        2940,
+        3000,
+        3060,
+        3120,
+        3180,
+        3240,
+        3300,
+        3360,
+        3420,
+        3480,
+        3540,
+        3600,
+        3660,
+        3720,
+        3780,
+        3840,
+        3900,
+        3960,
+        4020,
+        4080,
+        4140,
+        4200,
+        4260,
+        4320,
+        4380,
+        4440,
+        4500,
+        4560,
+        4620,
+        4680,
+        4740,
+        4800,
+        4860,
+        4920,
+        4980,
+        5040,
+        5100,
+        5160,
+        5220,
+        5280,
+        5340,
+        5400,
+        5460,
+        5520,
+        5580,
+        5640,
+        5700,
+        5760,
+        5820,
+        5880,
+        5940,
+        6000,
+        6060,
+        6120,
+        6180,
+        6240,
+        6300,
+        6360,
+        6420,
+        6480,
+        6540,
+        6600,
+        6660,
+        6720,
+        6780,
+        6840,
+        6900,
+        6960,
+        7020,
+        7080,
+        7140,
+        7200,
+        7201
+      ],
+      "lastDamageRollingSnapshotTicks": [
+        2706,
+        2710,
+        2727
+      ],
+      "recentGameLogs": [
+        {
+          "time": 54.266667,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 54.6,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 54.933333,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 55.2,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 60.7,
+          "side": "player",
+          "message": "赤烬长枪兵格挡被击溃，门户大开。"
+        },
+        {
+          "time": 84.7,
+          "side": "enemy",
+          "message": "亲卫护主，2 名友军为主帅分担伤害。"
+        },
+        {
+          "time": 240.033333,
+          "side": "player",
+          "message": "赤烬军先退，玄甲军守住战场。"
+        }
+      ],
+      "gameLogCount": 7
+    },
+    {
+      "diagnosticId": "D1-diag-004",
+      "originalCaseId": "C2-minimax-2.0.0-992100-player",
+      "role": "control-normal-army-wipe",
+      "seed": 992100,
+      "opponentKey": "minimax-2.0.0",
+      "candidateSide": "player",
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2363,
+        "elapsedSeconds": 78.76666666666476,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "engineResult": {
+        "outcome": "victory",
+        "winner": "player",
+        "reason": "赤烬军阵已空，战场只剩风雪与残旗。",
+        "tick": 2363,
+        "elapsedSeconds": 78.76666666666476
+      },
+      "evaluatorResult": {
+        "winner": "player",
+        "reason": "enemy-army-wiped"
+      },
+      "originalResultDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+      "diagnosticResultDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+      "digestMatchesOriginal": true,
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 2585.931523690006,
+          "enemy": 0
+        },
+        "hpDisplay": {
+          "player": 2586,
+          "enemy": 0
+        },
+        "survivors": {
+          "player": 34,
+          "enemy": 0
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 15,
+            "sword": 9,
+            "archer": 8,
+            "lancer": 2,
+            "horsearcher": 0
+          },
+          "enemy": {
+            "spear": 0,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 0
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 2585.931523690006,
+          "enemyRaw": 0,
+          "diffRaw": 2585.931523690006,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": false
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 66,
+          "acceptedCommands": 152,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 66,
+          "acceptedCommands": 158,
+          "commanderOrders": 37,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "lastDamageEvent": {
+        "tick": 2363,
+        "elapsed": 78.766667,
+        "phase": "result",
+        "totalsBefore": {
+          "player": 2795.931524,
+          "enemy": 213.130828
+        },
+        "totalsAfter": {
+          "player": 2795.931524,
+          "enemy": 210
+        },
+        "totalHpDrop": 3.130828,
+        "unitChanges": [
+          {
+            "id": 65,
+            "side": "enemy",
+            "type": "spear",
+            "hpBefore": 3.130828,
+            "hpAfter": -12.517357,
+            "deadBefore": false,
+            "deadAfter": true
+          }
+        ]
+      },
+      "damageEventsCount": 531,
+      "commandHistoryCount": 320,
+      "snapshotCount": 18,
+      "snapshotTicks": [
+        1500,
+        1560,
+        1620,
+        1680,
+        1740,
+        1800,
+        1860,
+        1920,
+        1980,
+        2040,
+        2100,
+        2160,
+        2220,
+        2280,
+        2340,
+        2358,
+        2360,
+        2363
+      ],
+      "lastDamageRollingSnapshotTicks": [
+        2358,
+        2360,
+        2363
+      ],
+      "recentGameLogs": [
+        {
+          "time": 55.833333,
+          "side": "enemy",
+          "message": "赤烬长枪拒马，枪骑冲锋被钉在枪尖前。"
+        },
+        {
+          "time": 55.866667,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 56.533333,
+          "side": "enemy",
+          "message": "赤烬长枪拒马，枪骑冲锋被钉在枪尖前。"
+        },
+        {
+          "time": 56.8,
+          "side": "player",
+          "message": "玄甲枪骑兵撞上枪阵受阻。"
+        },
+        {
+          "time": 56.833333,
+          "side": "player",
+          "message": "玄甲枪骑兵完成有效冲击。"
+        },
+        {
+          "time": 59.033333,
+          "side": "player",
+          "message": "赤烬刀盾兵格挡被击溃，门户大开。"
+        },
+        {
+          "time": 78.766667,
+          "side": "player",
+          "message": "赤烬军阵已空，战场只剩风雪与残旗。"
+        }
+      ],
+      "gameLogCount": 7
+    }
+  ]
+}

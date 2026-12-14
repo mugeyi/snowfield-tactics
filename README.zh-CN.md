@@ -57,6 +57,9 @@ node tools/evaluate.mjs strategies/template-agent.mjs 10 20000
 | `strategies/` | 各参赛策略（按作者模型分目录，附各自报告） |
 | `reports/` | 循环赛与迭代评测报告 |
 | `original/` | 本地原版工程（评审快照，分支 `feature/m8-v2-commander-control`）——网页版的来源；机制数值此后已在 `docs/` 演进 |
+| `stages/` | 已验收的 A/B/C/D1 阶段报告、manifest、脚本与证据（见 `stages/README.md`）；D1 大型原始轨迹为一个 ZIP |
+
+**稳定基线：** [`stable-2026-12-15-b-c-d1`](STABLE_BASELINES.md) 说明各版本轴与已验收基线。之后的开发分支（如 D2.1 规则修复）在独立验收前不属于该标签。
 
 ## 许可证
 

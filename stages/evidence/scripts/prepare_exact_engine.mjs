@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+const src='D:/workspace/_snowfield_review_20261214/repo/agent-kit/sim/';
+const dst='D:/workspace/_snowfield_review_20261214/evidence/scripts/exact-tick/';
+fs.mkdirSync(dst,{recursive:true});
+const loader=fs.readFileSync(src+'loader.mjs','utf8');
+fs.writeFileSync(dst+'loader.mjs',loader);
+let game=fs.readFileSync(src+'game.js','utf8');
+const needle='  game:game,types:TYPES,';
+if(game.split(needle).length!==2) throw new Error('needle count '+ (game.split(needle).length-1));
+game=game.replace(needle,'  updateBattle:updateBattle,game:game,types:TYPES,');
+fs.writeFileSync(dst+'game.js',game);
+console.log('written', dst);

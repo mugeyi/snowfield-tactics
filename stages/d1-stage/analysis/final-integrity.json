@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-14T16:38:24.372Z",
+  "valid": true,
+  "failedChecks": [],
+  "branch": "feature/d1-endgame-resolution",
+  "head": "a85c1d48f3379adf743638c7644902ec936369b3",
+  "main": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+  "worktreeClean": true,
+  "cManifestSha256": "a25cf2a73561ac990d3b238d3641bc6759064990fee8d42babe238ac1dad5721",
+  "cManifestEntriesVerified": 60,
+  "c2ResultsSha256": "6d07acb6d6992a83b3b4846794f5d183af0422f51a6bfa54373583817c350906",
+  "d1DiagnosticManifestSha256": "6c43a5b679fdc2391567d4e70b70f63e48442eb6b6ddf327af0b037e398d09eb",
+  "diagnosticDigestsMatched": 4,
+  "diagnosticSummary": [
+    {
+      "diagnosticId": "D1-diag-001",
+      "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+      "digest": "1674dc24044cfef9998c375eecb189c7d3ba78b8f885fcd7db3cceb5842f89fc",
+      "originalDigest": "1674dc24044cfef9998c375eecb189c7d3ba78b8f885fcd7db3cceb5842f89fc",
+      "match": true,
+      "actualTick": 7201
+    },
+    {
+      "diagnosticId": "D1-diag-002",
+      "originalCaseId": "C2-minimax-2.0.0-992103-player",
+      "digest": "c74707ba3cd118c8703626ac37a8e535a68d2ca73d1ad6bfa50932d5405718ce",
+      "originalDigest": "c74707ba3cd118c8703626ac37a8e535a68d2ca73d1ad6bfa50932d5405718ce",
+      "match": true,
+      "actualTick": 7201
+    },
+    {
+      "diagnosticId": "D1-diag-003",
+      "originalCaseId": "C2-muse-0.7.1-992103-player",
+      "digest": "11b600643c5822eaf90278904558e522b4728057e271e9ff68426d51458d0b99",
+      "originalDigest": "11b600643c5822eaf90278904558e522b4728057e271e9ff68426d51458d0b99",
+      "match": true,
+      "actualTick": 7201
+    },
+    {
+      "diagnosticId": "D1-diag-004",
+      "originalCaseId": "C2-minimax-2.0.0-992100-player",
+      "digest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+      "originalDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+      "match": true,
+      "actualTick": 2363
+    }
+  ],
+  "counterfactualSummary": [
+    {
+      "counterfactualId": "D1-cf-001",
+      "role": "tail",
+      "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+      "tick": 3245,
+      "outcome": "enemy",
+      "endReason": "player-army-wiped",
+      "firstAllApexChargeTick": 2809
+    },
+    {
+      "counterfactualId": "D1-cf-002",
+      "role": "tail",
+      "originalCaseId": "C2-minimax-2.0.0-992103-player",
+      "tick": 3103,
+      "outcome": "player",
+      "endReason": "enemy-army-wiped",
+      "firstAllApexChargeTick": 2773
+    },
+    {
+      "counterfactualId": "D1-cf-003",
+      "role": "tail",
+      "originalCaseId": "C2-muse-0.7.1-992103-player",
+      "tick": 6483,
+      "outcome": "player",
+      "endReason": "enemy-commander-dead",
+      "firstAllApexChargeTick": 2737
+    },
+    {
+      "counterfactualId": "D1-cf-004",
+      "role": "control-normal-army-wipe",
+      "originalCaseId": "C2-minimax-2.0.0-992100-player",
+      "tick": 2363,
+      "outcome": "player",
+      "triggered": false,
+      "nonIdentityFieldsEqual": true
+    }
+  ],
+  "report": {
+    "file": "D1_残局机制诊断与设计决策_20261215.md",
+    "sha256": "fb21b666d28de92c9c309f739fb75b0b5cc9123248033fe9a3c2fe67fbeb7613"
+  }
+}

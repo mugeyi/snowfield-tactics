@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const root='D:/workspace/_snowfield_review_20261214/evidence/runs/';
+const m=fs.readFileSync(root+'RERUN-01-apex60/matches.jsonl','utf8').trim().split('\n').map(JSON.parse);
+console.log('RERUN-01 n',m.length,'end reasons',m.reduce((a,x)=>{a[x.end_reason]=(a[x.end_reason]||0)+1;return a;},{}));
+console.log('RERUN-01 draws',m.filter(x=>x.candidate_result==='draw').map(x=>({seq:x.match_seq,opp:x.opponent_key,seed:x.seed,side:x.candidate_side,tick:x.actual_tick,hp:x.non_commander_hp,winner:x.winner_abs})));
+console.log('RERUN-01 side counts',m.reduce((a,x)=>{a[x.candidate_side]=(a[x.candidate_side]||0)+1;return a;},{}));
+console.log('RERUN-01 rejected total',m.reduce((s,x)=>s+x.candidate_runtime.rejectedBatches+x.opponent_runtime.rejectedBatches,0),'errors',m.reduce((s,x)=>s+x.candidate_runtime.errors+x.opponent_runtime.errors,0));
+console.log('RERUN-01 ticks',m.reduce((a,x)=>{a[x.actual_tick]=(a[x.actual_tick]||0)+1;return a;},{}));
+const ex=fs.readFileSync(root+'RERUN-03-exact-tick/combinations.jsonl','utf8').trim().split('\n').map(JSON.parse);
+console.log('RERUN-03 n',ex.length,'early',ex.filter(x=>x.stopped_by==='early_engine_end').length,'unique trajectories',new Set(ex.map(x=>x.trajectory_id)).size);

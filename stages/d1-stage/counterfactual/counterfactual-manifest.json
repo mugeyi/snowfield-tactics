@@ -1,0 +1,49 @@
+{
+  "manifestVersion": "snowfield-d1-counterfactual/1",
+  "experimentId": "D1-counterfactual-mindry-push-20261215",
+  "createdAt": "2026-12-14T16:32:37.623Z",
+  "status": "TEMPORARY, NON-SUBMISSION COUNTERFACTUAL — never a new competitor strategy; not included in official results or strength rankings",
+  "purpose": "Test whether a generic active-push instruction after all own ranged ammunition is gone, with a numeric advantage, can resolve the three frozen tails; and verify the control normal wipe.",
+  "originalApex": "repo/agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+  "originalApexSha256": "11dc9ea2bd1a23a50f2e28696c0176ea6954ee719af72c62cf1c4fcd42d86f36",
+  "copy": "d1-stage/counterfactual/apex-4.0.0-d1-mindry-push.mjs",
+  "copySha256": "90195a8044310516a2c83b0e82b3afe8e9c9a7d0bb123289c70937f69c10f3d6",
+  "rule": "After Apex builds its normal defensive commands, if all surviving own archer+horsearcher units have ammo<=0, own non-commander HP > 1.5 * enemy non-commander HP, and enemyHp>0, directly emit unit_order charge for every surviving own non-commander unit. The appended order overrides Apex defensive orders for this decision (last accepted order wins) and is re-emitted every decision while the trigger holds. No other strategy or engine code changed.",
+  "changes": [
+    "meta id/name/version/description",
+    "one appended direct charge unit_order condition as above (attempt 2; attempt 1 used the cached order helper and was discarded)"
+  ],
+  "notChanged": [
+    "engine",
+    "evaluator",
+    "MiniMax 2.0.0",
+    "Muse 0.7.1",
+    "original Apex file in repo"
+  ],
+  "cases": [
+    {
+      "counterfactualId": "D1-cf-001",
+      "fromDiagnostic": "D1-diag-001",
+      "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+      "role": "tail"
+    },
+    {
+      "counterfactualId": "D1-cf-002",
+      "fromDiagnostic": "D1-diag-002",
+      "originalCaseId": "C2-minimax-2.0.0-992103-player",
+      "role": "tail"
+    },
+    {
+      "counterfactualId": "D1-cf-003",
+      "fromDiagnostic": "D1-diag-003",
+      "originalCaseId": "C2-muse-0.7.1-992103-player",
+      "role": "tail"
+    },
+    {
+      "counterfactualId": "D1-cf-004",
+      "fromDiagnostic": "D1-diag-004",
+      "originalCaseId": "C2-minimax-2.0.0-992100-player",
+      "role": "control-normal-army-wipe"
+    }
+  ]
+}

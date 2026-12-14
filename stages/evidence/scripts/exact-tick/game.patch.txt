@@ -1,0 +1,7 @@
+diff --git "a/D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\game.js" "b/D:\\workspace\\_snowfield_review_20261214\\evidence\\scripts\\exact-tick\\game.js"
+index a706c7d..7f4091c 100644
+--- "a/D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\game.js"
++++ "b/D:\\workspace\\_snowfield_review_20261214\\evidence\\scripts\\exact-tick\\game.js"
+@@ -5222 +5222 @@ window.__snowfield={
+-  game:game,types:TYPES,commanderStats:COMMANDER_STATS,commanderGuard:COMMANDER_GUARD,
++  updateBattle:updateBattle,game:game,types:TYPES,commanderStats:COMMANDER_STATS,commanderGuard:COMMANDER_GUARD,

@@ -1,0 +1,15 @@
+{
+  "target": "d06d0711e04660516a95bcfe47511987ac68574b8d0936d3bdbfe27f6b46e27a",
+  "scope": {
+    "repo": "D:\\workspace\\_snowfield_review_20261214\\repo",
+    "review_root": "D:\\workspace\\_snowfield_review_20261214",
+    "skipped_dirs": [
+      ".git",
+      "mirror.git"
+    ]
+  },
+  "files_scanned": 333,
+  "files_with_crlf_also_checked_lf_normalized": 306,
+  "reachable_git_blobs_scanned": 231,
+  "hits": []
+}

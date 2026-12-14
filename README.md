@@ -57,6 +57,9 @@ A strategy is a single zero-import `.mjs` file exporting `meta` and a synchronou
 | `strategies/` | All entrant strategies by author model, with their reports |
 | `reports/` | Tournament and iteration evaluation reports |
 | `original/` | Original local project (review snapshot, branch `feature/m8-v2-commander-control`) — the Windows/server version the web port derives from; mechanics/numbers have since evolved in `docs/` |
+| `stages/` | Accepted A/B/C/D1 stage reports, manifests, scripts and evidence (`stages/README.md`); large D1 raw traces are in one ZIP |
+
+**Stable baseline:** [`stable-2026-12-15-b-c-d1`](STABLE_BASELINES.md) records the reviewed repository baseline and version-axis meanings. Later development branches (e.g. D2.1 rules repair) are not part of that tag until independently accepted.
 
 ## License
 

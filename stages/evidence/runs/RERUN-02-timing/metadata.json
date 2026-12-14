@@ -1,0 +1,95 @@
+{
+  "run_id": "RERUN-02-timing",
+  "purpose": "Persist per-iteration tick, elapsed time, and HP results for the same-seed frame-harness timing diagnostic.",
+  "status": "RERUN_LEGACY_FRAME_HARNESS",
+  "command": "node evidence/scripts/timing_diagnostic.mjs",
+  "working_directory": "D:\\workspace\\_snowfield_review_20261214\\evidence",
+  "started_at_utc": "2026-12-14T14:38:25.387Z",
+  "node_version": "v26.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "os_release": "10.0.26300",
+  "os_version": "Windows 11 Home China",
+  "git_head": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+  "match_config": {
+    "player_key": "muse070",
+    "enemy_key": "apex",
+    "candidate": "Apex 4.0.0",
+    "candidate_side": "enemy",
+    "opponent": "Muse V2 Agent 0.7.0",
+    "seed": 357108,
+    "seconds_limit": 60,
+    "roster": {
+      "spear": 15,
+      "sword": 10,
+      "archer": 12,
+      "lancer": 8,
+      "horsearcher": 5
+    },
+    "formations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "injections_in_order": [
+      "apex",
+      "muse070"
+    ],
+    "note": "Eight sequential runMatch calls in one process; no fresh game/sandbox between iterations."
+  },
+  "engine": {
+    "harness": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\harness.mjs",
+      "relative_path": "agent-kit/sim/harness.mjs",
+      "sha256_worktree_bytes": "96d783cde133765de2c8d5a02107aa6054539f59de83770d8b989ec198a5054e",
+      "sha256_canonical_lf": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09"
+    },
+    "loader": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\loader.mjs",
+      "relative_path": "agent-kit/sim/loader.mjs",
+      "sha256_worktree_bytes": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc",
+      "sha256_canonical_lf": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+    },
+    "game": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\sim\\game.js",
+      "relative_path": "agent-kit/sim/game.js",
+      "sha256_worktree_bytes": "ff82a95c57fd62978032ea811f2e53af133233b4d6ae73143968dc3c48e754aa",
+      "sha256_canonical_lf": "1becccfe2128bd43ced6a2a4301fdc59a2c9abe479e527c4017b264f26ab5f46"
+    }
+  },
+  "strategy_identity": {
+    "apex": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\chatgpt-apex-4.0.0.mjs",
+      "relative_path": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "sha256_worktree_bytes": "11dc9ea2bd1a23a50f2e28696c0176ea6954ee719af72c62cf1c4fcd42d86f36",
+      "sha256_canonical_lf": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f"
+    },
+    "muse": {
+      "path": "D:\\workspace\\_snowfield_review_20261214\\repo\\agent-kit\\strategies\\muse-v2-agent-0.7.0.mjs",
+      "relative_path": "agent-kit/strategies/muse-v2-agent-0.7.0.mjs",
+      "sha256_worktree_bytes": "25a5afa23cab7eb163e5f8e9354e9ff692dcd24407a87570850e4bbcfb91f329",
+      "sha256_canonical_lf": "d88379ed1ce149d87d1b843e6a7505a66b3712172611d065de7fd9ea9628913c"
+    }
+  },
+  "historical_case_not_this_run": {
+    "source": "strategies/chatgpt/REPORT-4.0.0.md §复现细节",
+    "candidate": "Apex 3.2.0 baseline (report context)",
+    "seed": 357108,
+    "opponent": "Muse 0.7.0",
+    "side": "candidate enemy edge",
+    "observed": "+81 versus +59 depending on distribution/order",
+    "raw_availability": "No raw per-match data found in the repository"
+  },
+  "finished_at_utc": "2026-12-14T14:39:33.658Z",
+  "iteration_count": 8,
+  "tick_histogram": {
+    "1807": 3,
+    "1808": 5
+  },
+  "hp_diff_histogram": {
+    "650": 3,
+    "657": 5
+  }
+}

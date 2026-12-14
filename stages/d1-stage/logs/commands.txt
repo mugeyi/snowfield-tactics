@@ -1,0 +1,40 @@
+D1 commands — run from D:\workspace\_snowfield_review_20261214
+Branch baseline: feature/d1-endgame-resolution at a85c1d48f3379adf743638c7644902ec936369b3; main bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8
+No B or C test reruns, no test infrastructure, no push, no merge, no tag, no D2.
+
+# branch creation / baseline check
+git -C repo status --porcelain
+git -C repo switch -c feature/d1-endgame-resolution
+
+# D1 read-only diagnostics (four selected C2 cases only)
+node d1-stage\scripts\00_diag_manifest.mjs
+# exit 0 -> d1-stage\diagnostic-manifest.json + .sha256 (6c43a5b679fdc2391567d4e70b70f63e48442eb6b6ddf327af0b037e398d09eb)
+node d1-stage\scripts\01_diagnose.mjs
+# exit 0; 4/4 resultDigest exactly match the original C2 results -> d1-stage\reruns, d1-stage\traces, diagnostic-index.json
+node d1-stage\scripts\02_state_summary.cjs
+# exit 0 -> d1-stage\analysis\state-summary.json (stdout also saved as logs\02-state-summary.log)
+
+# separately-labelled TEMPORARY counterfactual (not an official strategy or rule change)
+node d1-stage\scripts\03_make_counterfactual.mjs
+# generated the temporary Apex copy. First probe attempt used Apex's cached order() helper;
+# its result was discarded and archived as counterfactual-index-attempt1.json. The copy was
+# regenerated using a direct legal unit_order emission; final copy SHA-256:
+# 90195a8044310516a2c83b0e82b3afe8e9c9a7d0bb123289c70937f69c10f3d6
+node d1-stage\scripts\04_run_counterfactual.mjs
+# exit 0 -> d1-stage\counterfactual\counterfactual-index.json + results\
+# three tails + one control; final run used the direct-charge copy only.
+node d1-stage\scripts\05_findings.cjs
+# exit 0 -> d1-stage\analysis\d1-findings.json (stdout also saved as logs\05-findings.log)
+
+# final read-only checks and D1-only hash inventory
+node d1-stage\scripts\06_final_integrity.cjs
+# exit 0 -> d1-stage\analysis\final-integrity.json
+node d1-stage\scripts\07_make_manifest.mjs
+# exit 0 -> d1-stage\MANIFEST.sha256 (D1 files + root D1 report; self excluded)
+
+Notes:
+- The four D1 diagnostic runs are read-only onTick observations, not new official samples.
+- One-off exploratory node commands used to inspect the traces are not all retained; the
+  reproducible derivations are the numbered scripts above and their JSON outputs.
+- No file under c-stage or evidence was modified. C is referenced by path and hash only.
+- No repo file was modified by D1; branch pointer is the only git change.

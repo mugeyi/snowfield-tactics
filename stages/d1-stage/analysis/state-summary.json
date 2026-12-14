@@ -1,0 +1,2235 @@
+[
+  {
+    "diagnosticId": "D1-diag-001",
+    "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+    "role": "tail",
+    "lastDamageTick": 2791,
+    "finalTick": 7201,
+    "keySnapshots": [
+      {
+        "tick": 2791,
+        "elapsed": 93.033333,
+        "captureReason": "damage",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 9,
+              "hp": 855,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "holdPosition": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 21.63,
+              "centroid": {
+                "x": -2.5442751111111113,
+                "z": -28.66803411111111
+              }
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 15,
+              "hp": 1196.1,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 15
+              },
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": {
+                "x": -3.3749878,
+                "z": -54.52003773333332
+              }
+            },
+            "sword": {
+              "n": 10,
+              "hp": 1573.38,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 10
+              },
+              "targets": 5,
+              "minTargetDistance": 23.67,
+              "centroid": {
+                "x": 1.9964518999999998,
+                "z": -53.94999959999999
+              }
+            },
+            "archer": {
+              "n": 9,
+              "hp": 563.72,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 8,
+                "defendArea": 1
+              },
+              "targets": 3,
+              "minTargetDistance": 30.89,
+              "centroid": {
+                "x": 5.487160333333334,
+                "z": -61.43862733333333
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 3,
+              "hp": 210.15,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "defendArea": 3
+              },
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": {
+                "x": -7.030098666666667,
+                "z": -50.94666433333334
+              }
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": -59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 29.57,
+            "type": "spear",
+            "group": "infantry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 3,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": 3,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "minimaxLogic": {
+          "spearCentroid": {
+            "x": -2.5442751111111113,
+            "z": -28.66803411111111
+          },
+          "cavThreat": 3,
+          "cavDetails": [
+            {
+              "type": "horsearcher",
+              "d": 23.6,
+              "speedCurrent": 4.41
+            },
+            {
+              "type": "horsearcher",
+              "d": 22.68,
+              "speedCurrent": 4.41
+            },
+            {
+              "type": "horsearcher",
+              "d": 22.33,
+              "speedCurrent": 4.41
+            }
+          ],
+          "meleeOnSpear": 0
+        },
+        "commander": {
+          "id": 102,
+          "dead": false,
+          "hp": 210,
+          "x": 69.901254,
+          "z": -79.723188
+        },
+        "opponentCommander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": -5.845524,
+          "z": -21.046669
+        },
+        "runtime": {
+          "player": {
+            "decisions": 78,
+            "acceptedCommands": 142,
+            "commanderOrders": 23,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.6,
+            "pending": false,
+            "lastDecisionAt": 92.433333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 78,
+            "acceptedCommands": 233,
+            "commanderOrders": 1,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.6,
+            "pending": false,
+            "lastDecisionAt": 92.433333,
+            "squadCount": 0
+          }
+        }
+      },
+      {
+        "tick": 7200,
+        "elapsed": 240,
+        "captureReason": "periodic",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 9,
+              "hp": 855,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "holdPosition": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 21.73,
+              "centroid": {
+                "x": -2.5442751111111113,
+                "z": -28.66803411111111
+              }
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 15,
+              "hp": 1196.1,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 15
+              },
+              "targets": 15,
+              "minTargetDistance": 23.57,
+              "centroid": {
+                "x": -5.155359733333333,
+                "z": -54.51999999999998
+              }
+            },
+            "sword": {
+              "n": 10,
+              "hp": 1573.38,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 10
+              },
+              "targets": 10,
+              "minTargetDistance": 23.57,
+              "centroid": {
+                "x": 0.24373930000000002,
+                "z": -53.94999999999999
+              }
+            },
+            "archer": {
+              "n": 9,
+              "hp": 563.72,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 39.28,
+              "centroid": {
+                "x": 18.917332555555557,
+                "z": -66.60945944444444
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 3,
+              "hp": 210.15,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "defendArea": 3
+              },
+              "targets": 3,
+              "minTargetDistance": 21.99,
+              "centroid": {
+                "x": -9.389226666666667,
+                "z": -50.961047666666666
+              }
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": -59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 29.57,
+            "type": "spear",
+            "group": "infantry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 3,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": 2,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "minimaxLogic": {
+          "spearCentroid": {
+            "x": -2.5442751111111113,
+            "z": -28.66803411111111
+          },
+          "cavThreat": 2,
+          "cavDetails": [
+            {
+              "type": "horsearcher",
+              "d": 23.33,
+              "speedCurrent": 4.46
+            },
+            {
+              "type": "horsearcher",
+              "d": 22.56,
+              "speedCurrent": 4.45
+            }
+          ],
+          "meleeOnSpear": 0
+        },
+        "commander": {
+          "id": 102,
+          "dead": false,
+          "hp": 210,
+          "x": 69.901254,
+          "z": -79.723188
+        },
+        "opponentCommander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": -3.3169,
+          "z": -19.318675
+        },
+        "runtime": {
+          "player": {
+            "decisions": 200,
+            "acceptedCommands": 264,
+            "commanderOrders": 145,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 1.166667,
+            "pending": false,
+            "lastDecisionAt": 238.833333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 200,
+            "acceptedCommands": 600,
+            "commanderOrders": 1,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 1.166667,
+            "pending": false,
+            "lastDecisionAt": 238.833333,
+            "squadCount": 0
+          }
+        }
+      },
+      {
+        "tick": 7201,
+        "elapsed": 240.033333,
+        "captureReason": "final",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 9,
+              "hp": 855,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "holdPosition": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 21.73,
+              "centroid": {
+                "x": -2.5442751111111113,
+                "z": -28.66803411111111
+              }
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 15,
+              "hp": 1196.1,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 15
+              },
+              "targets": 15,
+              "minTargetDistance": 23.57,
+              "centroid": {
+                "x": -5.211348533333333,
+                "z": -54.51999999999998
+              }
+            },
+            "sword": {
+              "n": 10,
+              "hp": 1573.38,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 10
+              },
+              "targets": 10,
+              "minTargetDistance": 23.57,
+              "centroid": {
+                "x": 0.18863930000000004,
+                "z": -53.94999999999999
+              }
+            },
+            "archer": {
+              "n": 9,
+              "hp": 563.72,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 39.28,
+              "centroid": {
+                "x": 18.917332555555557,
+                "z": -66.60945944444444
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 3,
+              "hp": 210.15,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "defendArea": 3
+              },
+              "targets": 3,
+              "minTargetDistance": 21.73,
+              "centroid": {
+                "x": -9.468473333333334,
+                "z": -50.96078033333333
+              }
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": -59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 29.57,
+            "type": "spear",
+            "group": "infantry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 3,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": 2,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "minimaxLogic": {
+          "spearCentroid": {
+            "x": -2.5442751111111113,
+            "z": -28.66803411111111
+          },
+          "cavThreat": 0,
+          "cavDetails": [
+            {
+              "type": "horsearcher",
+              "d": 23.36,
+              "speedCurrent": 2.38
+            },
+            {
+              "type": "horsearcher",
+              "d": 22.57,
+              "speedCurrent": 2.37
+            }
+          ],
+          "meleeOnSpear": 0
+        },
+        "commander": {
+          "id": 102,
+          "dead": false,
+          "hp": 210,
+          "x": 69.901254,
+          "z": -79.723188
+        },
+        "opponentCommander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": -3.3169,
+          "z": -19.318675
+        },
+        "runtime": {
+          "player": {
+            "decisions": 201,
+            "acceptedCommands": 265,
+            "commanderOrders": 146,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0,
+            "pending": false,
+            "lastDecisionAt": 240.033333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 201,
+            "acceptedCommands": 603,
+            "commanderOrders": 1,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0,
+            "pending": false,
+            "lastDecisionAt": 240.033333,
+            "squadCount": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "diagnosticId": "D1-diag-002",
+    "originalCaseId": "C2-minimax-2.0.0-992103-player",
+    "role": "tail",
+    "lastDamageTick": 2776,
+    "finalTick": 7201,
+    "keySnapshots": [
+      {
+        "tick": 2776,
+        "elapsed": 92.533333,
+        "captureReason": "damage",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 14,
+              "hp": 1134.64,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 14
+              },
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": {
+                "x": -1.6650481428571429,
+                "z": 54.37505314285714
+              }
+            },
+            "sword": {
+              "n": 10,
+              "hp": 1573.8,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 10
+              },
+              "targets": 3,
+              "minTargetDistance": 23.91,
+              "centroid": {
+                "x": 3.4026083,
+                "z": 53.9369686
+              }
+            },
+            "archer": {
+              "n": 9,
+              "hp": 577.77,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 3,
+              "minTargetDistance": 30.94,
+              "centroid": {
+                "x": 5.872906111111111,
+                "z": 61.601798333333335
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 2,
+              "hp": 172.75,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "defendArea": 2
+              },
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": {
+                "x": -6.792142999999999,
+                "z": 50.9239035
+              }
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 7,
+              "hp": 597.07,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "holdPosition": 7
+              },
+              "targets": 7,
+              "minTargetDistance": 20.94,
+              "centroid": {
+                "x": -2.418703285714286,
+                "z": 29.089107857142857
+              }
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": 59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 29.02,
+            "type": "spear",
+            "group": "infantry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 2,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": 2,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "minimaxLogic": {
+          "spearCentroid": {
+            "x": -2.418703285714286,
+            "z": 29.089107857142857
+          },
+          "cavThreat": 0,
+          "cavDetails": [
+            {
+              "type": "horsearcher",
+              "d": 22.69,
+              "speedCurrent": 1.38
+            },
+            {
+              "type": "horsearcher",
+              "d": 21.94,
+              "speedCurrent": 1.38
+            }
+          ],
+          "meleeOnSpear": 0
+        },
+        "commander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": 71.967486,
+          "z": 80.61122
+        },
+        "opponentCommander": {
+          "id": 102,
+          "dead": false,
+          "hp": 210,
+          "x": -3.189475,
+          "z": 20.165436
+        },
+        "runtime": {
+          "player": {
+            "decisions": 78,
+            "acceptedCommands": 247,
+            "commanderOrders": 3,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.1,
+            "pending": false,
+            "lastDecisionAt": 92.433333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 78,
+            "acceptedCommands": 150,
+            "commanderOrders": 45,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.1,
+            "pending": false,
+            "lastDecisionAt": 92.433333,
+            "squadCount": 0
+          }
+        }
+      },
+      {
+        "tick": 7200,
+        "elapsed": 240,
+        "captureReason": "periodic",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 14,
+              "hp": 1134.64,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 14
+              },
+              "targets": 14,
+              "minTargetDistance": 20.26,
+              "centroid": {
+                "x": -4.5539995,
+                "z": 54.35714285714284
+              }
+            },
+            "sword": {
+              "n": 10,
+              "hp": 1573.8,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 10
+              },
+              "targets": 10,
+              "minTargetDistance": 20.26,
+              "centroid": {
+                "x": 0.7044719,
+                "z": 53.94999999999999
+              }
+            },
+            "archer": {
+              "n": 9,
+              "hp": 577.77,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 37.17,
+              "centroid": {
+                "x": 18.892043666666666,
+                "z": 66.60511377777779
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 2,
+              "hp": 172.75,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "defendArea": 2
+              },
+              "targets": 2,
+              "minTargetDistance": 18.74,
+              "centroid": {
+                "x": -11.186395000000001,
+                "z": 50.910428499999995
+              }
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 7,
+              "hp": 597.07,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "holdPosition": 7
+              },
+              "targets": 7,
+              "minTargetDistance": 18.74,
+              "centroid": {
+                "x": -2.7902815714285714,
+                "z": 31.64851857142857
+              }
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": 59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 26.29,
+            "type": "spear",
+            "group": "infantry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 2,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": 2,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "minimaxLogic": {
+          "spearCentroid": {
+            "x": -2.7902815714285714,
+            "z": 31.64851857142857
+          },
+          "cavThreat": 2,
+          "cavDetails": [
+            {
+              "type": "horsearcher",
+              "d": 21.76,
+              "speedCurrent": 4.46
+            },
+            {
+              "type": "horsearcher",
+              "d": 20.35,
+              "speedCurrent": 4.46
+            }
+          ],
+          "meleeOnSpear": 0
+        },
+        "commander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": 71.967486,
+          "z": 80.61122
+        },
+        "opponentCommander": {
+          "id": 102,
+          "dead": false,
+          "hp": 210,
+          "x": -3.481675,
+          "z": 20.58766
+        },
+        "runtime": {
+          "player": {
+            "decisions": 200,
+            "acceptedCommands": 613,
+            "commanderOrders": 3,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 1.166667,
+            "pending": false,
+            "lastDecisionAt": 238.833333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 200,
+            "acceptedCommands": 154,
+            "commanderOrders": 47,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 1.166667,
+            "pending": false,
+            "lastDecisionAt": 238.833333,
+            "squadCount": 0
+          }
+        }
+      },
+      {
+        "tick": 7201,
+        "elapsed": 240.033333,
+        "captureReason": "final",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 14,
+              "hp": 1134.64,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 14
+              },
+              "targets": 14,
+              "minTargetDistance": 20.26,
+              "centroid": {
+                "x": -4.609958571428572,
+                "z": 54.35714285714284
+              }
+            },
+            "sword": {
+              "n": 10,
+              "hp": 1573.8,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 10
+              },
+              "targets": 10,
+              "minTargetDistance": 20.26,
+              "centroid": {
+                "x": 0.6493306000000001,
+                "z": 53.94999999999999
+              }
+            },
+            "archer": {
+              "n": 9,
+              "hp": 577.77,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 37.17,
+              "centroid": {
+                "x": 18.892043666666666,
+                "z": 66.60511377777779
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 2,
+              "hp": 172.75,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "defendArea": 2
+              },
+              "targets": 2,
+              "minTargetDistance": 18.76,
+              "centroid": {
+                "x": -11.265737,
+                "z": 50.911085
+              }
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 7,
+              "hp": 597.07,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "holdPosition": 7
+              },
+              "targets": 7,
+              "minTargetDistance": 18.76,
+              "centroid": {
+                "x": -2.7902815714285714,
+                "z": 31.64851857142857
+              }
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": 59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 26.29,
+            "type": "spear",
+            "group": "infantry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 2,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": 2,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "minimaxLogic": {
+          "spearCentroid": {
+            "x": -2.7902815714285714,
+            "z": 31.64851857142857
+          },
+          "cavThreat": 0,
+          "cavDetails": [
+            {
+              "type": "horsearcher",
+              "d": 21.8,
+              "speedCurrent": 2.38
+            },
+            {
+              "type": "horsearcher",
+              "d": 20.38,
+              "speedCurrent": 2.38
+            }
+          ],
+          "meleeOnSpear": 0
+        },
+        "commander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": 71.967486,
+          "z": 80.61122
+        },
+        "opponentCommander": {
+          "id": 102,
+          "dead": false,
+          "hp": 210,
+          "x": -3.481675,
+          "z": 20.58766
+        },
+        "runtime": {
+          "player": {
+            "decisions": 201,
+            "acceptedCommands": 616,
+            "commanderOrders": 3,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0,
+            "pending": false,
+            "lastDecisionAt": 240.033333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 201,
+            "acceptedCommands": 154,
+            "commanderOrders": 47,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0,
+            "pending": false,
+            "lastDecisionAt": 240.033333,
+            "squadCount": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "diagnosticId": "D1-diag-003",
+    "originalCaseId": "C2-muse-0.7.1-992103-player",
+    "role": "tail",
+    "lastDamageTick": 2727,
+    "finalTick": 7201,
+    "keySnapshots": [
+      {
+        "tick": 2727,
+        "elapsed": 90.9,
+        "captureReason": "damage",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "sword": {
+              "n": 9,
+              "hp": 1125.26,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 56.32,
+              "centroid": {
+                "x": 1.4225274444444442,
+                "z": 53.84484044444444
+              }
+            },
+            "archer": {
+              "n": 11,
+              "hp": 654.91,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 10,
+                "defendArea": 1
+              },
+              "targets": 11,
+              "minTargetDistance": 63.13,
+              "centroid": {
+                "x": 3.8088189999999997,
+                "z": 60.90467963636363
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 3,
+              "hp": 114.76,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 2,
+                "volley": 1
+              },
+              "targets": 3,
+              "minTargetDistance": 59.82,
+              "centroid": {
+                "x": 15.038757666666667,
+                "z": -9.917017666666666
+              }
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": 59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 63.2,
+            "type": "horsearcher",
+            "group": "cavalry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 0,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": null,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "museHorsearchers": [
+          {
+            "id": 99,
+            "hp": 51.309248,
+            "ammo": 0,
+            "x": 16.169494,
+            "z": -21.365418,
+            "speedCurrent": 6.2,
+            "order": "retreat",
+            "target": {
+              "id": 21,
+              "side": "player",
+              "type": "sword",
+              "group": "infantry",
+              "x": 4.579116,
+              "z": 52.999198,
+              "distance": 75.262427,
+              "dead": false
+            }
+          },
+          {
+            "id": 100,
+            "hp": 12.456486,
+            "ammo": 0,
+            "x": 13.049738,
+            "z": -6.213808,
+            "speedCurrent": 6.191143,
+            "order": "retreat",
+            "target": {
+              "id": 21,
+              "side": "player",
+              "type": "sword",
+              "group": "infantry",
+              "x": 4.579116,
+              "z": 52.999198,
+              "distance": 59.815813,
+              "dead": false
+            }
+          },
+          {
+            "id": 101,
+            "hp": 50.998357,
+            "ammo": 0,
+            "x": 15.897041,
+            "z": -2.171827,
+            "speedCurrent": 1.972075,
+            "order": "volley",
+            "target": {
+              "id": 29,
+              "side": "player",
+              "type": "archer",
+              "group": "archer",
+              "x": 3.4763,
+              "z": 59.043957,
+              "distance": 62.463166,
+              "dead": false
+            }
+          }
+        ],
+        "commander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": 69.901254,
+          "z": 79.723188
+        },
+        "opponentCommander": {
+          "id": 102,
+          "dead": false,
+          "hp": 2.32493,
+          "x": 20.570409,
+          "z": -23.615882
+        },
+        "runtime": {
+          "player": {
+            "decisions": 76,
+            "acceptedCommands": 177,
+            "commanderOrders": 1,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.866667,
+            "pending": false,
+            "lastDecisionAt": 90.033333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 76,
+            "acceptedCommands": 228,
+            "commanderOrders": 50,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.866667,
+            "pending": false,
+            "lastDecisionAt": 90.033333,
+            "squadCount": 0
+          }
+        }
+      },
+      {
+        "tick": 7200,
+        "elapsed": 240,
+        "captureReason": "periodic",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "sword": {
+              "n": 9,
+              "hp": 1125.26,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 40.67,
+              "centroid": {
+                "x": 0.4930254444444444,
+                "z": 53.844444444444434
+              }
+            },
+            "archer": {
+              "n": 11,
+              "hp": 654.91,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 11
+              },
+              "targets": 11,
+              "minTargetDistance": 59.47,
+              "centroid": {
+                "x": 18.907044545454543,
+                "z": 66.62605881818182
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 3,
+              "hp": 114.76,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 3
+              },
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": {
+                "x": 12.102677333333332,
+                "z": -86
+              }
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": 59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 145.27,
+            "type": "horsearcher",
+            "group": "cavalry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 0,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": null,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "museHorsearchers": [
+          {
+            "id": 99,
+            "hp": 51.309248,
+            "ammo": 0,
+            "x": 8.900044,
+            "z": -86,
+            "speedCurrent": 0,
+            "order": "retreat",
+            "target": null
+          },
+          {
+            "id": 100,
+            "hp": 12.456486,
+            "ammo": 0,
+            "x": 12.126462,
+            "z": -86,
+            "speedCurrent": 0,
+            "order": "retreat",
+            "target": null
+          },
+          {
+            "id": 101,
+            "hp": 50.998357,
+            "ammo": 0,
+            "x": 15.281526,
+            "z": -86,
+            "speedCurrent": 0,
+            "order": "retreat",
+            "target": null
+          }
+        ],
+        "commander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": 72.105302,
+          "z": 80.455596
+        },
+        "opponentCommander": {
+          "id": 102,
+          "dead": false,
+          "hp": 2.32493,
+          "x": -16.706588,
+          "z": 15.276952
+        },
+        "runtime": {
+          "player": {
+            "decisions": 200,
+            "acceptedCommands": 314,
+            "commanderOrders": 13,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 1.166667,
+            "pending": false,
+            "lastDecisionAt": 238.833333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 200,
+            "acceptedCommands": 361,
+            "commanderOrders": 174,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 1.166667,
+            "pending": false,
+            "lastDecisionAt": 238.833333,
+            "squadCount": 0
+          }
+        }
+      },
+      {
+        "tick": 7201,
+        "elapsed": 240.033333,
+        "captureReason": "final",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "sword": {
+              "n": 9,
+              "hp": 1125.26,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 9
+              },
+              "targets": 9,
+              "minTargetDistance": 40.82,
+              "centroid": {
+                "x": 0.4379254444444445,
+                "z": 53.844444444444434
+              }
+            },
+            "archer": {
+              "n": 11,
+              "hp": 654.91,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 11
+              },
+              "targets": 11,
+              "minTargetDistance": 59.67,
+              "centroid": {
+                "x": 18.907044545454543,
+                "z": 66.62605881818182
+              }
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 3,
+              "hp": 114.76,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 3
+              },
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": {
+                "x": 12.102677333333332,
+                "z": -86
+              }
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": 59
+          },
+          "close": false,
+          "nearestEnemyToBase": {
+            "d": 145.27,
+            "type": "horsearcher",
+            "group": "cavalry"
+          },
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 0,
+          "apexArcherAmmo": 0,
+          "apexHorsearchers": 0,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": null,
+          "apexLancers": 0,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": null
+        },
+        "museHorsearchers": [
+          {
+            "id": 99,
+            "hp": 51.309248,
+            "ammo": 0,
+            "x": 8.900044,
+            "z": -86,
+            "speedCurrent": 0,
+            "order": "retreat",
+            "target": null
+          },
+          {
+            "id": 100,
+            "hp": 12.456486,
+            "ammo": 0,
+            "x": 12.126462,
+            "z": -86,
+            "speedCurrent": 0,
+            "order": "retreat",
+            "target": null
+          },
+          {
+            "id": 101,
+            "hp": 50.998357,
+            "ammo": 0,
+            "x": 15.281526,
+            "z": -86,
+            "speedCurrent": 0,
+            "order": "retreat",
+            "target": null
+          }
+        ],
+        "commander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": 72.105302,
+          "z": 80.455596
+        },
+        "opponentCommander": {
+          "id": 102,
+          "dead": false,
+          "hp": 2.32493,
+          "x": -16.928309,
+          "z": 15.185083
+        },
+        "runtime": {
+          "player": {
+            "decisions": 201,
+            "acceptedCommands": 315,
+            "commanderOrders": 13,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0,
+            "pending": false,
+            "lastDecisionAt": 240.033333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 201,
+            "acceptedCommands": 362,
+            "commanderOrders": 175,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0,
+            "pending": false,
+            "lastDecisionAt": 240.033333,
+            "squadCount": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "diagnosticId": "D1-diag-004",
+    "originalCaseId": "C2-minimax-2.0.0-992100-player",
+    "role": "control-normal-army-wipe",
+    "lastDamageTick": 2363,
+    "finalTick": 2363,
+    "keySnapshots": [
+      {
+        "tick": 2363,
+        "elapsed": 78.766667,
+        "captureReason": "final,damage",
+        "perSide": {
+          "player": {
+            "spear": {
+              "n": 15,
+              "hp": 1215.63,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "defendArea": 15
+              },
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": {
+                "x": 0.3859544666666667,
+                "z": 54.51025513333333
+              }
+            },
+            "sword": {
+              "n": 9,
+              "hp": 729.98,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "charge": 9
+              },
+              "targets": 3,
+              "minTargetDistance": 27.12,
+              "centroid": {
+                "x": -4.120788888888889,
+                "z": 41.65700966666667
+              }
+            },
+            "archer": {
+              "n": 8,
+              "hp": 508.02,
+              "ammo": 47,
+              "withAmmo": 8,
+              "orderCounts": {
+                "defendArea": 8
+              },
+              "targets": 8,
+              "minTargetDistance": 33.97,
+              "centroid": {
+                "x": -0.7304889999999999,
+                "z": 59.17537125
+              }
+            },
+            "lancer": {
+              "n": 2,
+              "hp": 132.31,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {
+                "retreat": 2
+              },
+              "targets": 2,
+              "minTargetDistance": 45.18,
+              "centroid": {
+                "x": -7.2238165,
+                "z": 66.59425250000001
+              }
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          },
+          "enemy": {
+            "spear": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "sword": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "archer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "lancer": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            },
+            "horsearcher": {
+              "n": 0,
+              "hp": 0,
+              "ammo": 0,
+              "withAmmo": 0,
+              "orderCounts": {},
+              "targets": 0,
+              "minTargetDistance": null,
+              "centroid": null
+            }
+          }
+        },
+        "apexLogic": {
+          "base": {
+            "x": 0,
+            "z": 59
+          },
+          "close": false,
+          "enemyWithin19Count": 0,
+          "apexArchersWithAmmo": 8,
+          "apexArcherAmmo": 47,
+          "apexHorsearchers": 0,
+          "apexHorsearchersWithin24OfOpponentSpearCentroid": null,
+          "apexLancers": 2,
+          "lancerRush": false,
+          "enemyArchersWithin80OfApexArcherCenter": 0
+        },
+        "minimaxLogic": {
+          "spearCentroid": null,
+          "cavThreat": null,
+          "cavDetails": [],
+          "meleeOnSpear": null
+        },
+        "commander": {
+          "id": 51,
+          "dead": false,
+          "hp": 210,
+          "x": 69.901254,
+          "z": 79.723188
+        },
+        "opponentCommander": {
+          "id": 102,
+          "dead": false,
+          "hp": 210,
+          "x": 20.967553,
+          "z": 30.02093
+        },
+        "runtime": {
+          "player": {
+            "decisions": 66,
+            "acceptedCommands": 152,
+            "commanderOrders": 1,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.733333,
+            "pending": false,
+            "lastDecisionAt": 78.033333,
+            "squadCount": 0
+          },
+          "enemy": {
+            "decisions": 66,
+            "acceptedCommands": 158,
+            "commanderOrders": 37,
+            "rejectedBatches": 0,
+            "rejectedCommands": 0,
+            "errors": 0,
+            "lastError": null,
+            "timer": 0.733333,
+            "pending": false,
+            "lastDecisionAt": 78.033333,
+            "squadCount": 0
+          }
+        }
+      }
+    ]
+  }
+]

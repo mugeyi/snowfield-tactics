@@ -1,0 +1,34 @@
+{
+  "registeredAt": "2026-12-14T16:09:06.476Z",
+  "scope": "C1/C2/C3 formal 80-match run",
+  "measurementAnomalies": [],
+  "rawVerdictConflicts": [],
+  "checks": {
+    "expectedResults": 80,
+    "actualResults": 80,
+    "eligibleSentinelStats": true,
+    "excludedMatches": 0,
+    "rejectedBatchesTotal": 0,
+    "runtimeErrorsTotal": 0,
+    "terminationSources": {
+      "C1": "cutoff x40",
+      "C2": "engine x20",
+      "C3": "cutoff x20"
+    },
+    "safetyLimitMatches": 0,
+    "C1C2Tick1800PairedStatesConsistent": 20,
+    "timelineHPIncreases": [],
+    "frozenFileIdentityFailuresAtFinalCheck": []
+  },
+  "legitimateNotableOutcomes": [
+    "C3 has one draw: C3-minimax-2.0.0-992100-player (raw HP 470.9727 vs 542.7506, difference -71.778; 80 HP rule).",
+    "C2 has three engine time-rule endings at tick 7201 (240.033 s), all reached naturally before safetyTicks=9000.",
+    "C2 has three cases with a long post-damage tail (146-149 s) detected by the 1-second read-only timeline; this is an observation to research, not an evaluator failure."
+  ],
+  "toolingCorrectionNote": "The first analysis-script version referenced a non-existent derived flag in an internal consistency check and printed 20 false positive \"internal continued flag error\" messages. The check was corrected before final analysis; raw results, manifest, and preflight were not modified. Final validation is clean.",
+  "nonAnomalies": [
+    "C2 native time endings are normal engine endings; they were not substituted by a 7200-tick external cutoff.",
+    "C3 one draw and the opponent-specific small-roster shifts are legitimate results and were retained.",
+    "No B-stage tests were rerun for this C-stage packaging."
+  ]
+}

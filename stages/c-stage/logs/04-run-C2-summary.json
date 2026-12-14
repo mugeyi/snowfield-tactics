@@ -1,0 +1,10 @@
+{
+  "block": "C2",
+  "plannedCases": 20,
+  "resultsLines": 20,
+  "timelineCases": 20,
+  "finalTypeLines": 60,
+  "anomaly": false,
+  "manifestSha256": "4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5",
+  "completedAt": "2026-12-14T16:01:51.750Z"
+}

@@ -1,0 +1,462 @@
+{
+  "checkedAt": "2026-12-14T16:31:49.173Z",
+  "copySha256": "200e038325a132aeb1c5459dc05d0a815fc40b02b209afb353617dd685176add",
+  "status": "TEMPORARY, NON-SUBMISSION COUNTERFACTUAL — never a new competitor strategy; not included in official results or strength rankings",
+  "results": [
+    {
+      "counterfactualId": "D1-cf-001",
+      "originalCaseId": "C2-minimax-2.0.0-992101-enemy",
+      "role": "tail",
+      "fromDiagnostic": "D1-diag-001",
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 4066,
+        "elapsedSeconds": 135.53333333332822,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 0,
+          "enemy": 2983.206227802286
+        },
+        "hpDisplay": {
+          "player": 0,
+          "enemy": 2983
+        },
+        "survivors": {
+          "player": 0,
+          "enemy": 32
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 0,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 0
+          },
+          "enemy": {
+            "spear": 13,
+            "sword": 10,
+            "archer": 9,
+            "lancer": 0,
+            "horsearcher": 0
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 0,
+          "enemyRaw": 2983.206227802286,
+          "diffRaw": -2983.206227802286,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": false
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 113,
+          "acceptedCommands": 162,
+          "commanderOrders": 38,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 113,
+          "acceptedCommands": 348,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "resultDigest": {
+        "algorithm": "sha256",
+        "value": "c50ab0eee4ef7684c51218b71664122ad326b9939c48092634649305db422017"
+      },
+      "lastDamageTick": 4066,
+      "firstAllApexChargeTick": 2809,
+      "allApexChargeTicks": 646,
+      "maxTickAllApexCharge": 4066,
+      "comparedToOriginalDiagnostic": null
+    },
+    {
+      "counterfactualId": "D1-cf-002",
+      "originalCaseId": "C2-minimax-2.0.0-992103-player",
+      "role": "tail",
+      "fromDiagnostic": "D1-diag-002",
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 3746,
+        "elapsedSeconds": 124.86666666666214,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 3009.8253155022776,
+          "enemy": 0
+        },
+        "hpDisplay": {
+          "player": 3010,
+          "enemy": 0
+        },
+        "survivors": {
+          "player": 30,
+          "enemy": 0
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 11,
+            "sword": 10,
+            "archer": 9,
+            "lancer": 0,
+            "horsearcher": 0
+          },
+          "enemy": {
+            "spear": 0,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 0
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 3009.8253155022776,
+          "enemyRaw": 0,
+          "diffRaw": 3009.8253155022776,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": false
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 105,
+          "acceptedCommands": 332,
+          "commanderOrders": 3,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 105,
+          "acceptedCommands": 168,
+          "commanderOrders": 57,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "resultDigest": {
+        "algorithm": "sha256",
+        "value": "1052bce9f5728b32e68fe626044a502c65b60037a4a8f9f94998cac6a7e3facd"
+      },
+      "lastDamageTick": 3746,
+      "firstAllApexChargeTick": 2773,
+      "allApexChargeTicks": 504,
+      "maxTickAllApexCharge": 3744,
+      "comparedToOriginalDiagnostic": null
+    },
+    {
+      "counterfactualId": "D1-cf-003",
+      "originalCaseId": "C2-muse-0.7.1-992103-player",
+      "role": "tail",
+      "fromDiagnostic": "D1-diag-003",
+      "outcome": {
+        "winner": "player",
+        "endReason": "hp-threshold",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 1780.1689032287868,
+          "enemy": 114.76409099696855
+        },
+        "hpDisplay": {
+          "player": 1780,
+          "enemy": 115
+        },
+        "survivors": {
+          "player": 20,
+          "enemy": 3
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 0,
+            "sword": 9,
+            "archer": 11,
+            "lancer": 0,
+            "horsearcher": 0
+          },
+          "enemy": {
+            "spear": 0,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 3
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 2.324930130671941,
+            "hpDisplay": 2
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 1780.1689032287868,
+          "enemyRaw": 114.76409099696855,
+          "diffRaw": 1665.4048122318181,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": true
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 201,
+          "acceptedCommands": 440,
+          "commanderOrders": 13,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 201,
+          "acceptedCommands": 362,
+          "commanderOrders": 175,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "resultDigest": {
+        "algorithm": "sha256",
+        "value": "1c69781b7fa304ca8d42a8e7a3cb3da59090b54318ad2c87e3265fdc84daf723"
+      },
+      "lastDamageTick": 2727,
+      "firstAllApexChargeTick": 2737,
+      "allApexChargeTicks": 2233,
+      "maxTickAllApexCharge": 7201,
+      "comparedToOriginalDiagnostic": null
+    },
+    {
+      "counterfactualId": "D1-cf-004",
+      "originalCaseId": "C2-minimax-2.0.0-992100-player",
+      "role": "control-normal-army-wipe",
+      "fromDiagnostic": "D1-diag-004",
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "termination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2363,
+        "elapsedSeconds": 78.76666666666476,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "finalState": {
+        "phase": "result",
+        "hpRaw": {
+          "player": 2585.931523690006,
+          "enemy": 0
+        },
+        "hpDisplay": {
+          "player": 2586,
+          "enemy": 0
+        },
+        "survivors": {
+          "player": 34,
+          "enemy": 0
+        },
+        "aliveByType": {
+          "player": {
+            "spear": 15,
+            "sword": 9,
+            "archer": 8,
+            "lancer": 2,
+            "horsearcher": 0
+          },
+          "enemy": {
+            "spear": 0,
+            "sword": 0,
+            "archer": 0,
+            "lancer": 0,
+            "horsearcher": 0
+          }
+        },
+        "commanders": {
+          "player": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          },
+          "enemy": {
+            "dead": false,
+            "hpRaw": 210,
+            "hpDisplay": 210
+          }
+        },
+        "hpDecision": {
+          "playerRaw": 2585.931523690006,
+          "enemyRaw": 0,
+          "diffRaw": 2585.931523690006,
+          "threshold": 80,
+          "rule": "abs(playerRaw - enemyRaw) < 80",
+          "usedByEvaluator": false
+        }
+      },
+      "runtime": {
+        "player": {
+          "decisions": 66,
+          "acceptedCommands": 152,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 66,
+          "acceptedCommands": 158,
+          "commanderOrders": 37,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "evaluator": {
+        "id": "snowfield-tick-exact",
+        "version": "1.0.0",
+        "source": "agent-kit/sim/evaluator.mjs",
+        "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+      },
+      "resultDigest": {
+        "algorithm": "sha256",
+        "value": "9c88c85dd0c145b7c50090e4e2731542706556e8a314d48db14b16e2ea88febe"
+      },
+      "lastDamageTick": 2363,
+      "firstAllApexChargeTick": null,
+      "allApexChargeTicks": 0,
+      "maxTickAllApexCharge": null,
+      "comparedToOriginalDiagnostic": {
+        "nonIdentityFieldsEqual": false,
+        "originalOutcome": {
+          "winner": "player",
+          "endReason": "enemy-army-wiped",
+          "primarySource": "engine",
+          "conflict": false,
+          "specialCases": []
+        },
+        "originalTermination": {
+          "mode": "native",
+          "source": "engine",
+          "reason": "engine-ended",
+          "actualTick": 2363,
+          "elapsedSeconds": 78.76666666666476,
+          "engineEnded": true,
+          "completed": true,
+          "eligibleForStrength": true
+        }
+      }
+    }
+  ]
+}

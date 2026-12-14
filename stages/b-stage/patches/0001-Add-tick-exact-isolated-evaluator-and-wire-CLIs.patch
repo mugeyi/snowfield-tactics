@@ -1,0 +1,1162 @@
+From c6f0a691398f6c771bbc945ea670a02bc9f5b8e9 Mon Sep 17 00:00:00 2001
+From: mugeyi <dine1213@126.com>
+Date: Mon, 14 Dec 2026 23:27:42 +0800
+Subject: [PATCH 1/2] Add tick-exact isolated evaluator and wire CLIs
+
+---
+ agent-kit/sim/evaluator.mjs   | 711 ++++++++++++++++++++++++++++++++++
+ agent-kit/sim/game.js         |  14 +-
+ agent-kit/tools/evaluate.mjs  | 191 +++++++--
+ agent-kit/tools/run-match.mjs | 149 +++++--
+ 4 files changed, 996 insertions(+), 69 deletions(-)
+ create mode 100644 agent-kit/sim/evaluator.mjs
+
+diff --git a/agent-kit/sim/evaluator.mjs b/agent-kit/sim/evaluator.mjs
+new file mode 100644
+index 0000000..be176fa
+--- /dev/null
++++ b/agent-kit/sim/evaluator.mjs
+@@ -0,0 +1,711 @@
++// Tick-exact, per-match isolated evaluator for trusted synchronous strategies.
++//
++// This is the B-stage evaluator. It deliberately leaves the combat engine and
++// the legacy frame-based harness untouched at the rule level. Each match gets
++// its own loader-created VM/game environment and two freshly instantiated
++// strategy modules (even when both sides use the same file).
++//
++// The legacy frame harness remains at sim/harness.mjs. It is intentionally
++// not imported here.
++
++import fs from 'node:fs';
++import path from 'node:path';
++import crypto from 'node:crypto';
++import { performance } from 'node:perf_hooks';
++import { fileURLToPath } from 'node:url';
++import { loadGame } from './loader.mjs';
++
++const HERE = path.dirname(fileURLToPath(import.meta.url));
++const KIT_ROOT = path.resolve(HERE, '..');
++const REPO_ROOT = path.resolve(KIT_ROOT, '..');
++const SELF_FILE = fileURLToPath(import.meta.url);
++const GAME_FILE = path.join(HERE, 'game.js');
++const LOADER_FILE = path.join(HERE, 'loader.mjs');
++
++export const TICKS_PER_SECOND = 30;
++export const FIXED_STEP_SECONDS = 1 / TICKS_PER_SECOND;
++export const EVALUATOR_ID = 'snowfield-tick-exact';
++export const EVALUATOR_VERSION = '1.0.0';
++export const RESULT_SCHEMA_VERSION = 'snowfield-eval-result/1';
++export const DRAW_HP_THRESHOLD = 80;
++export const RULES_BASELINE_COMMIT = 'bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8';
++export const PROTOCOL_NAME = 'snowfield-agent';
++export const SUPPORTED_PROTOCOL_VERSIONS = Object.freeze([1, 2]);
++export const TYPE_ORDER = Object.freeze(['spear', 'sword', 'archer', 'lancer', 'horsearcher']);
++export const ROSTER = Object.freeze({
++  spear: 15, sword: 10, archer: 12, lancer: 8, horsearcher: 5,
++});
++export const FORMATIONS = Object.freeze({
++  spear: 'line', sword: 'line', archer: 'line', lancer: 'wedge', horsearcher: 'loose',
++});
++
++// Historical identity of the pre-B frame harness. The source hashes are for
++// the baseline commit's content (UTF-8, LF-normalized). The code is recoverable
++// from the commit; the current harness/loader are still present unchanged.
++export const LEGACY_FRAME_EVALUATOR = Object.freeze({
++  id: 'legacy-frame-harness',
++  version: 'baseline-bd1f259',
++  baselineCommit: RULES_BASELINE_COMMIT,
++  files: Object.freeze({
++    'agent-kit/sim/harness.mjs': '8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09',
++    'agent-kit/sim/loader.mjs': 'f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112',
++    'agent-kit/sim/game.js': '1becccfe2128bd43ced6a2a4301fdc59a2c9abe479e527c4017b264f26ab5f46',
++  }),
++});
++
++const ALLOWED_FORMATIONS = new Set(['line', 'wedge', 'square', 'loose']);
++const SIDE_NAMES = Object.freeze(['player', 'enemy']);
++const ENGINE_KEY_PLAYER = 'eval-player';
++const ENGINE_KEY_ENEMY = 'eval-enemy';
++
++function sha256Buffer(buffer) {
++  return crypto.createHash('sha256').update(buffer).digest('hex');
++}
++function canonicalText(text) {
++  return Buffer.from(String(text).replace(/\r\n/g, '\n'), 'utf8');
++}
++function sha256Text(text) {
++  return sha256Buffer(canonicalText(text));
++}
++function fileText(file) {
++  return fs.readFileSync(file, 'utf8');
++}
++
++const EVALUATOR_AND_ENGINE_IDENTITY = Object.freeze({
++  evaluator: Object.freeze({
++    id: EVALUATOR_ID,
++    version: EVALUATOR_VERSION,
++    source: 'agent-kit/sim/evaluator.mjs',
++    sha256: sha256Text(fileText(SELF_FILE)),
++  }),
++  rules: Object.freeze({
++    id: 'snowfield-tactics-headless',
++    baselineCommit: RULES_BASELINE_COMMIT,
++    engineSource: 'agent-kit/sim/game.js',
++    engineSha256: sha256Text(fileText(GAME_FILE)),
++    loaderSource: 'agent-kit/sim/loader.mjs',
++    loaderSha256: sha256Text(fileText(LOADER_FILE)),
++  }),
++  protocol: Object.freeze({
++    name: PROTOCOL_NAME,
++    supportedVersions: SUPPORTED_PROTOCOL_VERSIONS,
++  }),
++});
++
++function isPlainObject(value) {
++  return !!value && typeof value === 'object' && !Array.isArray(value);
++}
++function clonePlain(value) {
++  if (value === undefined) return undefined;
++  return JSON.parse(JSON.stringify(value));
++}
++function roundMs(ms) {
++  return Math.round(ms * 1000) / 1000;
++}
++function protocolVersionOf(meta) {
++  return Number(meta && meta.protocolVersion) || 1;
++}
++function validateFormation(formation, type, sideLabel) {
++  if (!ALLOWED_FORMATIONS.has(formation)) {
++    throw new Error(`${sideLabel}.formations.${type} must be one of line/wedge/square/loose`);
++  }
++  return formation;
++}
++function normalizeRoster(input, label) {
++  if (!isPlainObject(input)) throw new Error(`${label} must be an object`);
++  const out = {};
++  let total = 0;
++  for (const type of TYPE_ORDER) {
++    const count = input[type] === undefined ? 0 : input[type];
++    if (!Number.isInteger(count) || count < 0) {
++      throw new Error(`${label}.${type} must be a non-negative integer`);
++    }
++    out[type] = count;
++    total += count;
++  }
++  if (total === 0) throw new Error(`${label} must contain at least one unit`);
++  return out;
++}
++function normalizeFormations(input, label) {
++  if (!isPlainObject(input)) throw new Error(`${label} must be an object`);
++  const out = {};
++  for (const type of TYPE_ORDER) {
++    const value = input[type] === undefined ? FORMATIONS[type] : input[type];
++    out[type] = validateFormation(value, type, label);
++  }
++  return out;
++}
++function identityPath(absolutePath) {
++  const rel = path.relative(REPO_ROOT, absolutePath);
++  if (rel && !rel.startsWith('..') && !path.isAbsolute(rel)) {
++    return rel.split(path.sep).join('/');
++  }
++  return absolutePath.split(path.sep).join('/');
++}
++
++function loadStrategyModule(file) {
++  const absolute = path.resolve(file);
++  const bytes = fs.readFileSync(absolute);
++  const text = bytes.toString('utf8');
++  if (/^\s*import\s/m.test(text)) {
++    throw new Error(`${absolute}: strategy must be a single file with zero imports`);
++  }
++  let src = text.replace(/export\s+const\s+meta/, 'const meta')
++    .replace(/export\s+let\s+meta/, 'let meta')
++    .replace(/export\s+(async\s+)?function\s+decide/, '$1function decide')
++    .replace(/export\s+const\s+decide/, 'const decide')
++    .replace(/export\s+let\s+decide/, 'let decide')
++    .replace(/export\s*\{[^}]*\};?/g, '');
++  const factory = new Function(src + '\nreturn { meta, decide };');
++  let mod;
++  try {
++    mod = factory();
++  } catch (error) {
++    throw new Error(`${absolute}: failed to load strategy: ${error && error.message || error}`);
++  }
++  if (!mod.meta || typeof mod.meta !== 'object' || typeof mod.decide !== 'function') {
++    throw new Error(`${absolute}: strategy must export meta and a decide() function`);
++  }
++  const protocolVersion = protocolVersionOf(mod.meta);
++  if (protocolVersion !== 1 && protocolVersion !== 2) {
++    throw new Error(`${absolute}: meta.protocolVersion only supports 1 or 2, got ${mod.meta.protocolVersion}`);
++  }
++  return {
++    absolutePath: absolute,
++    file: path.basename(absolute),
++    meta: mod.meta,
++    decide: mod.decide,
++    sha256: sha256Text(text),
++    protocolVersion,
++  };
++}
++
++function strategyIdentity(loaded) {
++  return {
++    path: identityPath(loaded.absolutePath),
++    sha256: loaded.sha256,
++    id: loaded.meta.id === undefined ? null : loaded.meta.id,
++    name: loaded.meta.name === undefined ? null : loaded.meta.name,
++    version: loaded.meta.version === undefined ? null : loaded.meta.version,
++    protocolVersion: loaded.protocolVersion,
++  };
++}
++
++function makeSynchronousEntry(loaded) {
++  let asyncDetected = false;
++  function decide(snapshot, context) {
++    const decision = loaded.decide.call(this, snapshot, context);
++    if (decision && typeof decision.then === 'function') {
++      asyncDetected = true;
++      // The official evaluator only supports synchronous decide(). Observe the
++      // rejection so a rejected unsupported strategy cannot become an
++      // unhandled process-level rejection.
++      try { Promise.resolve(decision).catch(() => {}); } catch (_) {}
++      throw new Error('UNSUPPORTED_ASYNC_DECISION: only synchronous decide() is supported');
++    }
++    return decision;
++  }
++  return {
++    entry: {
++      key: '', // filled by caller
++      file: loaded.file,
++      displayName: loaded.meta.name || loaded.file,
++      meta: loaded.meta,
++      custom: true,
++      decide,
++    },
++    isAsyncDetected() { return asyncDetected; },
++  };
++}
++
++function emptyRuntimeSummary() {
++  return {
++    decisions: 0, acceptedCommands: 0, commanderOrders: 0,
++    rejectedBatches: 0, rejectedCommands: 0, errors: 0, lastError: null,
++  };
++}
++function runtimeSummary(runtime) {
++  if (!runtime) return emptyRuntimeSummary();
++  return {
++    decisions: runtime.decisions || 0,
++    acceptedCommands: runtime.acceptedCommands || 0,
++    commanderOrders: runtime.commanderOrders || 0,
++    rejectedBatches: runtime.rejectedBatches || 0,
++    rejectedCommands: runtime.rejectedCommands || 0,
++    errors: runtime.errors || 0,
++    lastError: runtime.lastError === undefined ? null : runtime.lastError,
++  };
++}
++
++function finalStateOf(game) {
++  const hpRaw = {}, hpDisplay = {}, survivors = {}, aliveByType = {}, commanders = {};
++  for (const side of SIDE_NAMES) {
++    const live = game.units.filter((u) => u.side === side && !u.dead && u.type !== 'commander');
++    const byType = {};
++    for (const type of TYPE_ORDER) byType[type] = live.filter((u) => u.type === type).length;
++    aliveByType[side] = byType;
++    survivors[side] = live.length;
++    const raw = live.reduce((sum, u) => sum + u.hp, 0);
++    hpRaw[side] = raw;
++    hpDisplay[side] = Math.round(raw);
++    const commander = game.commanders[side];
++    commanders[side] = commander ? {
++      dead: !!commander.dead,
++      hpRaw: commander.hp,
++      hpDisplay: Math.max(0, Math.round(commander.hp)),
++    } : null;
++  }
++  return { phase: game.phase, hpRaw, hpDisplay, survivors, aliveByType, commanders };
++}
++
++function decideEvaluatorOutcome(game, finalState) {
++  const playerCommander = game.commanders.player;
++  const enemyCommander = game.commanders.enemy;
++  const playerAlive = finalState.survivors.player;
++  const enemyAlive = finalState.survivors.enemy;
++  // This intentionally mirrors the legacy harness's outcome resolver. In
++  // particular, a simultaneous non-commander army wipe with both commanders
++  // alive falls through to the HP branch here; engineResult separately records
++  // the engine's own victory. B does not unify that rule.
++  if (enemyCommander.dead && !playerCommander.dead) {
++    return { winner: 'player', reason: 'enemy-commander-dead' };
++  }
++  if (playerCommander.dead && !enemyCommander.dead) {
++    return { winner: 'enemy', reason: 'player-commander-dead' };
++  }
++  if (playerCommander.dead && enemyCommander.dead) {
++    return { winner: 'draw', reason: 'both-commanders-dead' };
++  }
++  if (enemyAlive === 0 && playerAlive > 0) {
++    return { winner: 'player', reason: 'enemy-army-wiped' };
++  }
++  if (playerAlive === 0 && enemyAlive > 0) {
++    return { winner: 'enemy', reason: 'player-army-wiped' };
++  }
++  const diff = finalState.hpRaw.player - finalState.hpRaw.enemy;
++  return {
++    winner: Math.abs(diff) < DRAW_HP_THRESHOLD ? 'draw' : (diff > 0 ? 'player' : 'enemy'),
++    reason: 'hp-threshold',
++  };
++}
++
++function engineSideOfOutcome(outcome) {
++  if (outcome === 'victory') return 'player';
++  if (outcome === 'defeat') return 'enemy';
++  if (outcome === 'draw') return 'draw';
++  return null;
++}
++function engineResultOf(engineResult) {
++  if (!engineResult) return null;
++  return {
++    outcome: engineResult.outcome,
++    winner: engineSideOfOutcome(engineResult.outcome),
++    reason: engineResult.reason,
++    tick: engineResult.tick,
++    elapsedSeconds: engineResult.elapsed,
++  };
++}
++
++function stableNormalize(value) {
++  if (Array.isArray(value)) return value.map(stableNormalize);
++  if (value && typeof value === 'object') {
++    const out = {};
++    for (const key of Object.keys(value).sort()) {
++      if (value[key] === undefined) continue;
++      out[key] = stableNormalize(value[key]);
++    }
++    return out;
++  }
++  return value;
++}
++export function canonicalJson(value) {
++  return JSON.stringify(stableNormalize(value));
++}
++function digestOf(value) {
++  return sha256Buffer(Buffer.from(canonicalJson(value), 'utf8'));
++}
++
++/**
++ * Convert a seconds value to an integer tick count for a cutoff.
++ * This is provided for CLI tools; the evaluator's own API consumes ticks.
++ */
++export function secondsToTicks(seconds) {
++  if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) {
++    throw new Error('seconds must be a positive finite number');
++  }
++  const ticks = Math.round(seconds * TICKS_PER_SECOND);
++  if (ticks < 1) throw new Error('seconds produce fewer than one tick');
++  return ticks;
++}
++
++/**
++ * Read just enough metadata to label a strategy in a CLI. The module is loaded
++ * fresh here and not reused by any match.
++ */
++export function inspectStrategy(file) {
++  const loaded = loadStrategyModule(file);
++  return {
++    identity: strategyIdentity(loaded),
++    meta: clonePlain(loaded.meta),
++  };
++}
++
++/**
++ * Run one match in a fresh game/strategy environment.
++ *
++ * Required: playerFile, enemyFile. Mode defaults to 'cutoff'; cutoff requires
++ * maxTicks, native requires safetyTicks. A synchronous strategy that returns a
++ * Promise is marked unsupported and excluded from strength statistics.
++ */
++export function runMatch(options = {}) {
++  if (!isPlainObject(options)) throw new Error('runMatch options must be an object');
++  const {
++    playerFile, enemyFile, seed = 1, mode = 'cutoff',
++    maxTicks, safetyTicks, onTick, runMeta,
++    roster, enemyRoster, formations, enemyFormations,
++  } = options;
++  if (typeof playerFile !== 'string' || !playerFile) throw new Error('playerFile is required');
++  if (typeof enemyFile !== 'string' || !enemyFile) throw new Error('enemyFile is required');
++  if (!Number.isFinite(seed)) throw new Error('seed must be a finite number');
++  if (mode !== 'cutoff' && mode !== 'native') throw new Error('mode must be cutoff or native');
++  if (mode === 'cutoff') {
++    if (!Number.isInteger(maxTicks) || maxTicks < 1) {
++      throw new Error('cutoff mode requires a positive integer maxTicks');
++    }
++    if (safetyTicks !== undefined) throw new Error('safetyTicks is only valid in native mode');
++  } else {
++    if (!Number.isInteger(safetyTicks) || safetyTicks < 1) {
++      throw new Error('native mode requires a positive integer safetyTicks');
++    }
++    if (maxTicks !== undefined) throw new Error('maxTicks is only valid in cutoff mode');
++  }
++  if (onTick !== undefined && typeof onTick !== 'function') {
++    throw new Error('onTick must be a function when provided');
++  }
++  if (runMeta !== undefined && !isPlainObject(runMeta)) throw new Error('runMeta must be an object');
++  const normalizedRoster = normalizeRoster(roster === undefined ? ROSTER : roster, 'roster');
++  const normalizedEnemyRoster = normalizeRoster(
++    enemyRoster === undefined ? normalizedRoster : enemyRoster, 'enemyRoster');
++  const normalizedFormations = normalizeFormations(
++    formations === undefined ? FORMATIONS : formations, 'formations');
++  const normalizedEnemyFormations = normalizeFormations(
++    enemyFormations === undefined ? normalizedFormations : enemyFormations, 'enemyFormations');
++
++  const startedAt = new Date().toISOString();
++  const wallStart = performance.now();
++  const tLoadStart = performance.now();
++  const env = loadGame();
++  const { api, game, sandbox } = env;
++  const loadGameMs = performance.now() - tLoadStart;
++  if (!api || !game || !sandbox) throw new Error('loadGame() did not return a complete environment');
++  if (typeof api.stepSimulationTick !== 'function') {
++    throw new Error('headless engine does not expose stepSimulationTick()');
++  }
++
++  const tStrategyStart = performance.now();
++  const playerLoaded = loadStrategyModule(playerFile);
++  const enemyLoaded = loadStrategyModule(enemyFile);
++  const playerIdentity = strategyIdentity(playerLoaded);
++  const enemyIdentity = strategyIdentity(enemyLoaded);
++  const strategyLoadMs = performance.now() - tStrategyStart;
++
++  const playerModule = makeSynchronousEntry(playerLoaded);
++  const enemyModule = makeSynchronousEntry(enemyLoaded);
++  playerModule.entry.key = ENGINE_KEY_PLAYER;
++  enemyModule.entry.key = ENGINE_KEY_ENEMY;
++  sandbox.SnowfieldStrategies.list.push(playerModule.entry, enemyModule.entry);
++
++  const tSetupStart = performance.now();
++  game.roster = normalizedRoster;
++  game.enemyRoster = normalizedEnemyRoster;
++  game.formations = normalizedFormations;
++  game.enemyFormations = normalizedEnemyFormations;
++  game.seed = seed;
++  if (!api.setController('player', 'strategy:' + ENGINE_KEY_PLAYER) ||
++      !api.setController('enemy', 'strategy:' + ENGINE_KEY_ENEMY)) {
++    throw new Error('failed to bind evaluator strategies');
++  }
++  api.startBattle();
++  if (game.phase !== 'battle') throw new Error('startBattle() did not enter battle phase');
++  const battleSetupMs = performance.now() - tSetupStart;
++
++  const tSimulationStart = performance.now();
++  let terminationKind = null;
++  let engineError = null;
++  let iteration = 0;
++  const maxSteps = mode === 'cutoff' ? maxTicks : safetyTicks;
++  while (iteration < maxSteps) {
++    try {
++      api.stepSimulationTick(FIXED_STEP_SECONDS);
++    } catch (error) {
++      engineError = error;
++      terminationKind = 'engine_error';
++      break;
++    }
++    iteration++;
++    if (onTick) onTick({ tick: iteration, game, api });
++    if (playerModule.isAsyncDetected() || enemyModule.isAsyncDetected()) {
++      terminationKind = 'unsupported_async';
++      break;
++    }
++    if (game.phase !== 'battle') {
++      terminationKind = 'engine';
++      break;
++    }
++  }
++  if (!terminationKind) terminationKind = mode === 'cutoff' ? 'cutoff' : 'safety_limit';
++  const simulationMs = performance.now() - tSimulationStart;
++
++  const tAssembleStart = performance.now();
++  const actualTick = game.tick;
++  if (terminationKind === 'engine' && !game.engineResult) {
++    // The engine ended without exposing its raw outcome: treat it as an
++    // abnormal, non-counted run rather than inventing a primary result.
++    terminationKind = 'engine_error';
++    engineError = new Error('engine ended without game.engineResult');
++  }
++  const completed = terminationKind === 'engine' || terminationKind === 'cutoff';
++  const eligibleForStrength = completed;
++  const engineEnded = terminationKind === 'engine';
++  const asyncSides = SIDE_NAMES.filter((side) =>
++    (side === 'player' ? playerModule : enemyModule).isAsyncDetected());
++
++  let engineResult = null;
++  let evaluatorResult = null;
++  let outcome;
++  let finalState = finalStateOf(game);
++  if (completed) {
++    if (engineEnded) engineResult = engineResultOf(game.engineResult);
++    evaluatorResult = decideEvaluatorOutcome(game, finalState);
++    const conflict = !!(engineResult && evaluatorResult && engineResult.winner !== evaluatorResult.winner);
++    const specialCases = [];
++    if (!game.commanders.player.dead && !game.commanders.enemy.dead &&
++        finalState.survivors.player === 0 && finalState.survivors.enemy === 0) {
++      specialCases.push('simultaneous-noncommander-army-wipe');
++    }
++    let primarySource = null;
++    if (terminationKind === 'cutoff') primarySource = 'cutoff';
++    else if (terminationKind === 'engine') primarySource = conflict ? 'evaluator' : 'engine';
++    outcome = {
++      winner: evaluatorResult.winner,
++      endReason: evaluatorResult.reason,
++      primarySource,
++      conflict,
++      specialCases,
++    };
++  } else {
++    outcome = {
++      winner: null,
++      endReason: null,
++      primarySource: null,
++      conflict: false,
++      specialCases: [],
++    };
++  }
++
++  const hpRaw = finalState.hpRaw;
++  const rawHpDiff = hpRaw.player - hpRaw.enemy;
++  const hpDecision = {
++    playerRaw: hpRaw.player,
++    enemyRaw: hpRaw.enemy,
++    diffRaw: rawHpDiff,
++    threshold: DRAW_HP_THRESHOLD,
++    rule: 'abs(playerRaw - enemyRaw) < 80',
++    usedByEvaluator: !!(evaluatorResult && evaluatorResult.reason === 'hp-threshold'),
++  };
++  finalState = { ...finalState, hpDecision };
++
++  // Map both raw engine outcome and the existing legacy evaluator semantics.
++  // Continue to record the legacy evaluator result even when the engine itself
++  // ended the match, so the special simultaneous-wipe case is never erased.
++  let terminationReason;
++  if (terminationKind === 'engine') terminationReason = 'engine-ended';
++  else if (terminationKind === 'cutoff') terminationReason = 'tick-cutoff';
++  else if (terminationKind === 'safety_limit') terminationReason = 'safety-limit';
++  else if (terminationKind === 'unsupported_async') terminationReason = 'unsupported-async-strategy';
++  else terminationReason = 'engine-exception';
++
++  const termination = {
++    mode,
++    source: terminationKind,
++    reason: terminationReason,
++    actualTick,
++    elapsedSeconds: game.elapsed,
++    engineEnded,
++    completed,
++    eligibleForStrength,
++  };
++  if (asyncSides.length) termination.asyncSides = asyncSides;
++  if (engineError) termination.error = String(engineError && engineError.message || engineError);
++
++  const protocol = {
++    name: PROTOCOL_NAME,
++    engineSupported: SUPPORTED_PROTOCOL_VERSIONS.slice(),
++    player: playerIdentity.protocolVersion,
++    enemy: enemyIdentity.protocolVersion,
++  };
++  const config = {
++    seed,
++    mode,
++    cutoffTicks: mode === 'cutoff' ? maxTicks : null,
++    safetyTicks: mode === 'native' ? safetyTicks : null,
++    roster: { player: normalizedRoster, enemy: normalizedEnemyRoster },
++    formations: { player: normalizedFormations, enemy: normalizedEnemyFormations },
++    strategies: { player: playerIdentity, enemy: enemyIdentity },
++  };
++
++  const deterministic = {
++    schemaVersion: RESULT_SCHEMA_VERSION,
++    evaluator: EVALUATOR_AND_ENGINE_IDENTITY.evaluator,
++    rules: EVALUATOR_AND_ENGINE_IDENTITY.rules,
++    protocol,
++    config,
++    termination,
++    engineResult,
++    evaluatorResult,
++    outcome,
++    finalState,
++    combatStats: clonePlain(game.combatStats),
++    runtime: {
++      player: runtimeSummary(game.agentRuntime.player),
++      enemy: runtimeSummary(game.agentRuntime.enemy),
++    },
++  };
++  const resultDigest = {
++    algorithm: 'sha256',
++    value: digestOf(deterministic),
++  };
++  const resultAssemblyMs = performance.now() - tAssembleStart;
++  const finishedAt = new Date().toISOString();
++  const wallDurationMs = performance.now() - wallStart;
++  const meta = {
++    startedAt,
++    finishedAt,
++    wallDurationMs: roundMs(wallDurationMs),
++    timings: {
++      loadGameMs: roundMs(loadGameMs),
++      strategyLoadMs: roundMs(strategyLoadMs),
++      battleSetupMs: roundMs(battleSetupMs),
++      simulationMs: roundMs(simulationMs),
++      resultAssemblyMs: roundMs(resultAssemblyMs),
++    },
++    environment: {
++      node: process.version,
++      platform: process.platform,
++      arch: process.arch,
++      pid: process.pid,
++    },
++    run: runMeta === undefined ? {} : clonePlain(runMeta),
++  };
++  return { ...deterministic, resultDigest, meta };
++}
++
++/**
++ * Run a candidate against one opponent with red/blue sides swapped for every
++ * seed. Each result is produced by a fresh runMatch() environment.
++ */
++export function runMirrored({ candidateFile, opponentFile, seeds, batchIndexStart = 0, ...options }) {
++  if (typeof candidateFile !== 'string' || !candidateFile) throw new Error('candidateFile is required');
++  if (typeof opponentFile !== 'string' || !opponentFile) throw new Error('opponentFile is required');
++  if (!Array.isArray(seeds) || seeds.length === 0) throw new Error('seeds must be a non-empty array');
++  const entries = [];
++  let batchIndex = batchIndexStart;
++  for (const seed of seeds) {
++    for (const candidateSide of SIDE_NAMES) {
++      const playerFile = candidateSide === 'player' ? candidateFile : opponentFile;
++      const enemyFile = candidateSide === 'enemy' ? candidateFile : opponentFile;
++      const result = runMatch({
++        ...options,
++        playerFile, enemyFile, seed,
++        runMeta: {
++          ...(options.runMeta || {}),
++          candidateSide, batchIndex: batchIndex++,
++        },
++      });
++      entries.push({ candidateFile, opponentFile, candidateSide, seed, result });
++    }
++  }
++  return { entries, summary: summarizeMirrored(entries) };
++}
++
++/**
++ * Aggregate only matches that ended normally (engine or explicit cutoff).
++ * Safety-limit, unsupported-async and engine-error matches are excluded.
++ */
++export function summarizeMirrored(entries) {
++  if (!Array.isArray(entries)) throw new Error('entries must be an array');
++  const eligible = entries.filter((entry) => entry.result.termination.eligibleForStrength);
++  const excluded = entries.filter((entry) => !entry.result.termination.eligibleForStrength);
++  const n = entries.length;
++  const w = eligible.filter((entry) => {
++    const winner = entry.result.outcome.winner;
++    return winner !== 'draw' && winner === entry.candidateSide;
++  }).length;
++  const d = eligible.filter((entry) => entry.result.outcome.winner === 'draw').length;
++  const l = eligible.length - w - d;
++  const sideOf = (entry) => entry.candidateSide;
++  const foeOf = (entry) => entry.candidateSide === 'player' ? 'enemy' : 'player';
++  const average = (values) => values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
++  const avgRounded = (values, digits = 2) => {
++    const value = average(values);
++    return value === null ? null : +value.toFixed(digits);
++  };
++  const eligibleCount = eligible.length;
++  const rejected = eligible.reduce((sum, entry) => {
++    const r = entry.result.runtime;
++    return sum + (r.player.rejectedBatches || 0) + (r.enemy.rejectedBatches || 0);
++  }, 0);
++  const errors = eligible.reduce((sum, entry) => {
++    const r = entry.result.runtime;
++    return sum + (r.player.errors || 0) + (r.enemy.errors || 0);
++  }, 0);
++  const excludedBy = {};
++  for (const entry of excluded) {
++    const source = entry.result.termination.source;
++    excludedBy[source] = (excludedBy[source] || 0) + 1;
++  }
++  const stat = (entry, side, key) => {
++    const stats = entry.result.combatStats[side];
++    return (stats && stats[key]) || 0;
++  };
++  const own = (entry) => sideOf(entry);
++  const foe = (entry) => foeOf(entry);
++  return {
++    n,
++    eligible: eligibleCount,
++    excluded: n - eligibleCount,
++    excludedBy,
++    w, d, l,
++    score: eligibleCount ? +((w + 0.5 * d) / eligibleCount).toFixed(3) : null,
++    cmdrKills: eligible.filter((entry) =>
++      entry.result.finalState.commanders[foe(entry)].dead).length,
++    cmdrDeaths: eligible.filter((entry) =>
++      entry.result.finalState.commanders[own(entry)].dead).length,
++    avgDuration: avgRounded(eligible.map((entry) =>
++      entry.result.termination.actualTick / TICKS_PER_SECOND), 2),
++    avgHpDiff: avgRounded(eligible.map((entry) => {
++      const ownHp = entry.result.finalState.hpRaw[own(entry)];
++      const foeHp = entry.result.finalState.hpRaw[foe(entry)];
++      return ownHp - foeHp;
++    }), 2),
++    avgSurvOwn: avgRounded(eligible.map((entry) =>
++      entry.result.finalState.survivors[own(entry)]), 2),
++    avgSurvFoe: avgRounded(eligible.map((entry) =>
++      entry.result.finalState.survivors[foe(entry)]), 2),
++    bracesOwn: avgRounded(eligible.map((entry) =>
++      stat(entry, own(entry), 'braces')), 2),
++    guardRedirectsOwn: avgRounded(eligible.map((entry) =>
++      stat(entry, own(entry), 'guardRedirects')), 2),
++    flankOwn: avgRounded(eligible.map((entry) =>
++      stat(entry, own(entry), 'flankHits')), 2),
++    blocksOwn: avgRounded(eligible.map((entry) =>
++      stat(entry, own(entry), 'blocks')), 2),
++    arrowHitOwn: (() => {
++      const shots = eligible.reduce((sum, entry) => sum + stat(entry, own(entry), 'shots'), 0);
++      const hits = eligible.reduce((sum, entry) => sum + stat(entry, own(entry), 'hits'), 0);
++      return shots ? +(hits / shots).toFixed(3) : null;
++    })(),
++    rejected,
++    errors,
++  };
++}
+diff --git a/agent-kit/sim/game.js b/agent-kit/sim/game.js
+index a706c7d..804c658 100644
+--- a/agent-kit/sim/game.js
++++ b/agent-kit/sim/game.js
+@@ -5,6 +5,10 @@
+    模拟、协议校验、命令执行逻辑与网页版完全一致 —— 这是刻意的：
+    保证你在本地测的胜负与网页版一致。不要手工改本文件来"优化"，
+    改了就与线上游戏不一致了。 */
++/* B-stage headless evaluation hooks (no combat rule changes):
++   - endBattle records its original outcome/reason in game.engineResult;
++   - window.__snowfield exposes stepSimulationTick (one 1/30 s updateBattle call)
++     so the evaluator can advance exact integer ticks without the frame loop. */
+ 
+ (function(){
+ "use strict";
+@@ -1326,7 +1330,7 @@ var game={
+   formations:{spear:"line",sword:"line",archer:"line",lancer:"wedge",horsearcher:"loose"},
+   enemyRoster:{},enemyFormations:{},
+   units:[],projectiles:[],stuckArrows:[],logs:[],
+-  elapsed:0,tick:0,paused:false,resultShown:false,speed:1,
++  elapsed:0,tick:0,paused:false,resultShown:false,engineResult:null,speed:1,
+   control:{player:"manual",enemy:"cpu"},
+   agentKey:{player:null,enemy:null},
+   battleSeq:0,battleId:"session-0",
+@@ -1573,7 +1577,7 @@ function startBattle(){
+   clearBattle();
+   seedRng(game.seed);
+   game.phase="battle";game.elapsed=0;game.tick=0;
+-  game.paused=false;game.resultShown=false;
++  game.paused=false;game.resultShown=false;game.engineResult=null;
+   game.battleSeq++;game.battleId="session-"+game.battleSeq;
+   game.commanderOrders={player:null,enemy:null};
+   ["player","enemy"].forEach(function(side){
+@@ -1637,7 +1641,7 @@ function returnToDeployment(){
+   game.phase="deploy";
+   game.selection=[];game.tempFormations={};game.pendingCommand=null;
+   targetMarker.visible=false;
+-  game.paused=false;game.resultShown=false;
++  game.paused=false;game.resultShown=false;game.engineResult=null;
+   clearBattle();
+   grid.material.opacity=0.16;
+   $("deployment").hidden=false;
+@@ -1652,6 +1656,7 @@ function returnToDeployment(){
+ }
+ function endBattle(outcome,reason){
+   if(game.phase!=="battle"||game.resultShown)return;
++  game.engineResult={outcome:outcome,reason:reason,tick:game.tick,elapsed:game.elapsed};
+   cancelTargetCommand();
+   targetMarker.visible=false;
+   game.selection=[];game.pendingCommand=null;
+@@ -5223,7 +5228,8 @@ window.__snowfield={
+   startBattle:startBattle,issueOrder:issueOrder,handleCommand:handleCommand,setSelection:setSelection,
+   setController:setController,controllerName:controllerName,
+   strategies:allStrategies,loadCustomStrategyText:loadCustomStrategyText,
+-  openAgentCenter:openAgentCenter,closeAgentCenter:closeAgentCenter
++  openAgentCenter:openAgentCenter,closeAgentCenter:closeAgentCenter,
++  stepSimulationTick:updateBattle
+ };
+ veil.hidden=true;
+ requestAnimationFrame(animate);
+diff --git a/agent-kit/tools/evaluate.mjs b/agent-kit/tools/evaluate.mjs
+index df28276..82ab7c7 100644
+--- a/agent-kit/tools/evaluate.mjs
++++ b/agent-kit/tools/evaluate.mjs
+@@ -1,48 +1,165 @@
+ #!/usr/bin/env node
+-// 镜像评估：node tools/evaluate.mjs <你的策略.mjs> [种子数=10] [起始种子=10000] [seconds=60]
+-// 对当前强度梯队 6 个对手（MiniMax 2.0.0/Muse 0.7.1/DeepSeek 1.1.0/Gemini 2.7.0/Muse 0.7.0/Adaptive）
+-// 各打 种子数×2 场（每种子红蓝互换），等阵容，打印胜-平-负表。接近的对局请用 20 种子=40 场。
+-// 例：node tools/evaluate.mjs strategies/template-agent.mjs 10 10000
+-// 评估卫生：调参用一组种子、汇报用另一组没见过的种子（改起始种子即可），不要对着固定种子过拟合。
++// 镜像评估（tick-exact 评测器）：
++//   node tools/evaluate.mjs <你的策略.mjs> [种子数=10] [起始种子=10000] [seconds=60] [options]
++// 对当前强度梯队 6 个对手，每种 种子数×2 场（每种子红蓝互换）。
++// 默认 cutoff：seconds=60 → 恰好 1800 tick。native 模式必须用 --safety-ticks。
++// 选项：
++//   --mode=cutoff|native
++//   --safety-ticks=N         native 模式必填；不能用 positional seconds
++//   --jsonl=<path>           写出全部逐场完整结果
++// 例：
++//   node tools/evaluate.mjs strategies/template-agent.mjs 10 10000
++//   node tools/evaluate.mjs strategies/template-agent.mjs 10 10000 60
++//   node tools/evaluate.mjs strategies/template-agent.mjs 10 10000 --mode=native --safety-ticks=18000
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+-import { injectStrategy, mirrored } from '../sim/harness.mjs';
++import {
++  EVALUATOR_ID, EVALUATOR_VERSION, TICKS_PER_SECOND,
++  inspectStrategy, runMirrored, secondsToTicks,
++} from '../sim/evaluator.mjs';
+ 
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+-const [file, seedsArg, startArg, secondsArg] = process.argv.slice(2);
+-if (!file) {
+-  console.error('用法: node tools/evaluate.mjs <你的策略.mjs> [种子数=10] [起始种子=10000] [seconds=60]');
++
++function usage() {
++  console.error('用法: node tools/evaluate.mjs <你的策略.mjs> [种子数=10] [起始种子=10000] [seconds=60] [--mode=cutoff|native] [--safety-ticks=N] [--jsonl=path]');
++  console.error('cutoff 模式用 seconds（默认 60）；native 模式必须用 --safety-ticks，不能再用 seconds。');
++}
++function parseFlags(argv, allowed) {
++  const positional = [];
++  const flags = {};
++  for (const arg of argv) {
++    if (!arg.startsWith('--')) { positional.push(arg); continue; }
++    const at = arg.indexOf('=');
++    if (at < 0) throw new Error('flag must be --name=value: ' + arg);
++    const key = arg.slice(2, at);
++    if (!allowed.has(key)) throw new Error('unknown flag: --' + key);
++    flags[key] = arg.slice(at + 1);
++  }
++  return { positional, flags };
++}
++function labelOf(meta) {
++  return `${meta.name || meta.id || 'strategy'}${meta.version ? ' v' + meta.version : ''}`;
++}
++function fmt(value, digits = 2, signed = false) {
++  if (value === null || value === undefined) return '-';
++  const text = signed && value > 0 ? '+' + value : String(value);
++  return digits === null ? text : Number(value).toFixed(digits);
++}
++
++let parsed;
++try {
++  parsed = parseFlags(process.argv.slice(2), new Set(['mode', 'safety-ticks', 'jsonl']));
++} catch (error) {
++  console.error(error.message);
++  usage();
++  process.exit(2);
++}
++const { positional, flags } = parsed;
++const [file, seedsArg, startArg, secondsArg] = positional;
++if (!file || positional.length > 4) {
++  usage();
++  process.exit(2);
++}
++const mode = flags.mode === undefined ? 'cutoff' : flags.mode;
++if (mode !== 'cutoff' && mode !== 'native') {
++  console.error('--mode must be cutoff or native');
++  usage();
+   process.exit(2);
+ }
+-const seedCount = seedsArg === undefined ? 10 : Number(seedsArg);
+-const startSeed = startArg === undefined ? 10000 : Number(startArg);
+-const seconds = secondsArg === undefined ? 60 : Number(secondsArg);
+-const seeds = Array.from({ length: seedCount }, (_, i) => startSeed + i);
+ 
+-const candidate = injectStrategy('candidate', path.resolve(file));
+-console.log(`评估 ${candidate.meta.name} v${candidate.meta.version}（协议 V${candidate.meta.protocolVersion || 1}）`);
+-console.log(`阵容 枪15/刀10/弓12/枪骑8/弓骑5 等阵容镜像，每对手 ${seedCount} 种子×2 边=${seedCount * 2} 场，${seconds}s 上限，种子 ${startSeed}–${startSeed + seedCount - 1}\n`);
++try {
++  const seedCount = seedsArg === undefined ? 10 : Number(seedsArg);
++  const startSeed = startArg === undefined ? 10000 : Number(startArg);
++  if (!Number.isInteger(seedCount) || seedCount < 1) throw new Error('种子数必须为正整数');
++  if (!Number.isInteger(startSeed)) throw new Error('起始种子必须为整数');
++  const seeds = Array.from({ length: seedCount }, (_, i) => startSeed + i);
++  let maxTicks;
++  let safetyTicks;
++  if (mode === 'cutoff') {
++    if (flags['safety-ticks'] !== undefined) throw new Error('--safety-ticks is only valid with --mode=native');
++    maxTicks = secondsToTicks(secondsArg === undefined ? 60 : Number(secondsArg));
++  } else {
++    if (secondsArg !== undefined) throw new Error('native mode does not take positional seconds; use --safety-ticks=N');
++    if (flags['safety-ticks'] === undefined) throw new Error('native mode requires --safety-ticks=N');
++    const raw = flags['safety-ticks'];
++    if (!/^\d+$/.test(raw) || Number(raw) < 1) throw new Error('--safety-ticks must be a positive integer');
++    safetyTicks = Number(raw);
++  }
++  const jsonlPath = flags.jsonl === undefined ? null : path.resolve(flags.jsonl);
+ 
+-const opponents = [
+-  ['minimax-2.0.0', 'strategies/minimax-v2-agent-2.0.0.mjs'],
+-  ['muse-0.7.1', 'strategies/muse-v2-agent-0.7.1.mjs'],
+-  ['deepseek-warlord-1.1.0', 'strategies/deepseek-warlord-1.1.0.mjs'],
+-  ['gemini-2.7.0', 'strategies/gemini-v2-agent-2.7.0.mjs'],
+-  ['muse-0.7.0', 'strategies/muse-v2-agent-0.7.0.mjs'],
+-  ['adaptive-v2', 'strategies/adaptive-v2.mjs'],
+-];
++  const candidateFile = path.resolve(file);
++  const candidateInfo = inspectStrategy(candidateFile);
++  console.log(`评估 ${labelOf(candidateInfo.meta)}（协议 V${candidateInfo.identity.protocolVersion}）`);
++  console.log(`评测器 ${EVALUATOR_ID} v${EVALUATOR_VERSION}；模式 ${mode}` +
++    (mode === 'cutoff'
++      ? `；精确上限 ${maxTicks} tick（${(maxTicks / TICKS_PER_SECOND).toFixed(3)} s）`
++      : `；安全上限 ${safetyTicks} tick，引擎自行结束时优先采用引擎结果`));
++  console.log(`默认阵容 枪15/刀10/弓12/枪骑8/弓骑5，双方相同并红蓝镜像；每对手 ${seedCount} 种子×2 边=${seedCount * 2} 场，种子 ${startSeed}–${startSeed + seedCount - 1}\n`);
+ 
+-let totW = 0, totD = 0, totL = 0, totRejected = 0;
+-console.log('对手                胜-平-负   得分率  生命差/场  斩将  己帅亡  均时长  存活我/敌  拒马/场  箭命中  被拒批');
+-for (const [key, rel] of opponents) {
+-  const oppFile = path.join(HERE, '..', rel);
+-  if (!fs.existsSync(oppFile)) { console.log(`${key}: 文件缺失，跳过`); continue; }
+-  const mod = injectStrategy(key, oppFile);
+-  const { summary: s } = mirrored('candidate', key, seeds, seconds);
+-  totW += s.w; totD += s.d; totL += s.l; totRejected += s.rejected;
+-  const label = `${mod.meta.name} v${mod.meta.version}`.padEnd(28);
+-  console.log(`${label}${s.w}-${s.d}-${s.l}     ${s.score.toFixed(3)}   ${s.avgHpDiff >= 0 ? '+' : ''}${s.avgHpDiff}      ${s.cmdrKills}/${s.n}   ${s.cmdrDeaths}/${s.n}    ${s.avgDuration}s   ${s.avgSurvOwn}/${s.avgSurvFoe}    ${s.bracesOwn}     ${s.arrowHitOwn === null ? '-' : (s.arrowHitOwn * 100).toFixed(0) + '%'}     ${s.rejected}`);
+-}
+-const total = totW + totD + totL;
+-console.log(`\n总计 ${totW}-${totD}-${totL}（${total} 场）得分率 ${total ? ((totW + 0.5 * totD) / total).toFixed(3) : '-'}，被拒批次合计 ${totRejected}（应为 0）`);
++  const opponents = [
++    ['minimax-2.0.0', 'strategies/minimax-v2-agent-2.0.0.mjs'],
++    ['muse-0.7.1', 'strategies/muse-v2-agent-0.7.1.mjs'],
++    ['deepseek-warlord-1.1.0', 'strategies/deepseek-warlord-1.1.0.mjs'],
++    ['gemini-2.7.0', 'strategies/gemini-v2-agent-2.7.0.mjs'],
++    ['muse-0.7.0', 'strategies/muse-v2-agent-0.7.0.mjs'],
++    ['adaptive-v2', 'strategies/adaptive-v2.mjs'],
++  ];
++
++  console.log('对手                          胜-平-负   得分率  生命差/场  斩将/场  己帅亡/场  均时长  存活我/敌  拒马/场  箭命中  被拒批  有效/总');
++  let totW = 0, totD = 0, totL = 0, totEligible = 0, totExcluded = 0, totRejected = 0;
++  let globalBatchIndex = 0;
++  const allEntries = [];
++  for (const [key, rel] of opponents) {
++    const oppFile = path.join(HERE, '..', rel);
++    if (!fs.existsSync(oppFile)) {
++      console.log(`${labelOf({ name: key })}: 文件缺失，跳过`);
++      continue;
++    }
++    const info = inspectStrategy(oppFile);
++    const { entries, summary: s } = runMirrored({
++      candidateFile, opponentFile: oppFile, seeds,
++      ...(mode === 'cutoff' ? { maxTicks } : { safetyTicks }),
++      batchIndexStart: globalBatchIndex,
++      runMeta: { opponentKey: key },
++    });
++    globalBatchIndex += entries.length;
++    allEntries.push(...entries);
++    totW += s.w; totD += s.d; totL += s.l;
++    totEligible += s.eligible; totExcluded += s.excluded; totRejected += s.rejected;
++    const label = labelOf(info.meta).padEnd(30);
++    const score = s.score === null ? '-' : s.score.toFixed(3);
++    const hp = s.avgHpDiff === null ? '-' : (s.avgHpDiff >= 0 ? '+' : '') + s.avgHpDiff.toFixed(2);
++    const wdl = s.eligible ? `${s.w}-${s.d}-${s.l}` : '-';
++    console.log(
++      `${label}  ${wdl.padEnd(9)}  ${score.padEnd(7)}  ${hp.padEnd(10)}  ` +
++      `${s.eligible ? `${s.cmdrKills}/${s.eligible}` : '-'}`.padEnd(8) + '  ' +
++      `${s.eligible ? `${s.cmdrDeaths}/${s.eligible}` : '-'}`.padEnd(9) + '  ' +
++      `${s.avgDuration === null ? '-' : s.avgDuration.toFixed(1) + 's'}`.padEnd(7) + '  ' +
++      `${s.avgSurvOwn === null ? '-' : s.avgSurvOwn.toFixed(1)}/${s.avgSurvFoe === null ? '-' : s.avgSurvFoe.toFixed(1)}`.padEnd(10) + '  ' +
++      `${fmt(s.bracesOwn)}`.padEnd(7) + '  ' +
++      `${s.arrowHitOwn === null ? '-' : (s.arrowHitOwn * 100).toFixed(0) + '%'}`.padEnd(6) + '  ' +
++      `${s.rejected}`.padEnd(6) + '  ' +
++      `${s.eligible}/${s.n}`
++    );
++    if (s.excluded) {
++      console.log(`  注意: ${s.excluded} 场未计入该对手的有效战绩（${JSON.stringify(s.excludedBy)}）`);
++    }
++  }
++  const total = totEligible + totExcluded;
++  const totalScore = totEligible ? ((totW + 0.5 * totD) / totEligible).toFixed(3) : '-';
++  console.log(`\n总计 ${totW}-${totD}-${totL}（有效 ${totEligible} 场，排除 ${totExcluded} 场，运行 ${total} 场）` +
++    ` 得分率 ${totalScore}，被拒批次合计 ${totRejected}`);
++  if (totExcluded) {
++    console.log(`警告: 有 ${totExcluded} 场异常/未完成，未计入正常强度统计。`);
++    process.exitCode = 1;
++  }
++  if (jsonlPath) {
++    fs.mkdirSync(path.dirname(jsonlPath), { recursive: true });
++    fs.writeFileSync(jsonlPath, allEntries.map((entry) => JSON.stringify(entry.result)).join('\n') + (allEntries.length ? '\n' : ''));
++    console.log('逐场完整结果 JSONL 已写入: ' + jsonlPath);
++  }
++} catch (error) {
++  console.error(error && error.stack || error);
++  process.exit(2);
++}
+diff --git a/agent-kit/tools/run-match.mjs b/agent-kit/tools/run-match.mjs
+index 6fbbb54..a4d13ce 100644
+--- a/agent-kit/tools/run-match.mjs
++++ b/agent-kit/tools/run-match.mjs
+@@ -1,36 +1,129 @@
+ #!/usr/bin/env node
+-// 单场对局：node tools/run-match.mjs <策略A.mjs> <策略B.mjs> [seed] [seconds]
+-// A 为蓝方（player），B 为红方（enemy）。等阵容（枪15/刀10/弓12/枪骑8/弓骑5）。
+-// 例：node tools/run-match.mjs strategies/template-agent.mjs strategies/muse-v2-agent-0.3.0.mjs 12345
++// 单场对局（tick-exact 评测器）：
++//   node tools/run-match.mjs <策略A.mjs> <策略B.mjs> [seed] [seconds] [options]
++// A 为蓝方（player），B 为红方（enemy）。等阵容默认 枪15/刀10/弓12/枪骑8/弓骑5。
++// 默认是 cutoff：60 秒 = 1800 tick。
++// 选项：
++//   --mode=cutoff|native      默认 cutoff
++//   --safety-ticks=N          native 模式必填；达到上限仍无引擎结果则标记为未完成
++//   --jsonl=<path>            把完整结果 JSON 写到一行
++// 例：
++//   node tools/run-match.mjs strategies/template-agent.mjs strategies/muse-v2-agent-0.3.0.mjs 12345
++//   node tools/run-match.mjs A.mjs B.mjs 12345 --mode=native --safety-ticks=18000
++import fs from 'node:fs';
+ import path from 'node:path';
+-import { injectStrategy, runMatch } from '../sim/harness.mjs';
++import { runMatch, secondsToTicks } from '../sim/evaluator.mjs';
+ 
+-const [fileA, fileB, seedArg, secondsArg] = process.argv.slice(2);
+-if (!fileA || !fileB) {
+-  console.error('用法: node tools/run-match.mjs <策略A.mjs> <策略B.mjs> [seed=1] [seconds=60]');
+-  process.exit(2);
++function usage() {
++  console.error('用法: node tools/run-match.mjs <策略A.mjs> <策略B.mjs> [seed=1] [seconds=60] [--mode=cutoff|native] [--safety-ticks=N] [--jsonl=path]');
++  console.error('cutoff 模式用 seconds（默认 60）得到精确 tick 上限；native 模式必须用 --safety-ticks，不能再用 seconds。');
+ }
+-const seed = seedArg === undefined ? 1 : Number(seedArg);
+-const seconds = secondsArg === undefined ? 60 : Number(secondsArg);
+ 
+-const modA = injectStrategy('candidate-a', path.resolve(fileA));
+-const modB = injectStrategy('candidate-b', path.resolve(fileB));
+-const r = runMatch({ playerKey: 'candidate-a', enemyKey: 'candidate-b', seed, maxTime: seconds });
++function parseFlags(argv, allowed) {
++  const positional = [];
++  const flags = {};
++  for (const arg of argv) {
++    if (!arg.startsWith('--')) { positional.push(arg); continue; }
++    const at = arg.indexOf('=');
++    if (at < 0) throw new Error('flag must be --name=value: ' + arg);
++    const key = arg.slice(2, at);
++    if (!allowed.has(key)) throw new Error('unknown flag: --' + key);
++    flags[key] = arg.slice(at + 1);
++  }
++  return { positional, flags };
++}
+ 
+-const nameA = `${modA.meta.name} v${modA.meta.version}（蓝）`;
+-const nameB = `${modB.meta.name} v${modB.meta.version}（红）`;
+-console.log(`${nameA} vs ${nameB}  seed=${seed}  上限=${seconds}s`);
+-console.log(`胜者: ${r.winner === 'player' ? nameA : r.winner === 'enemy' ? nameB : '平局'}  结束方式: ${r.endReason}  时长: ${r.duration}s`);
+-console.log(`存活: 蓝 ${r.survivors.player}（生命和 ${r.hpSum.player}） / 红 ${r.survivors.enemy}（生命和 ${r.hpSum.enemy}）`);
+-console.log(`主帅: 蓝 ${r.commander.playerDead ? '阵亡' : '存活 hp=' + r.commander.playerHp} / 红 ${r.commander.enemyDead ? '阵亡' : '存活 hp=' + r.commander.enemyHp}`);
+-for (const [label, side] of [['蓝', 'player'], ['红', 'enemy']]) {
+-  const cs = r.combatStats[side] || {};
+-  const rt = r.runtime[side] || {};
+-  const arrow = cs.shots ? `${cs.hits || 0}/${cs.shots}（${((cs.hits || 0) / cs.shots * 100).toFixed(0)}%）` : '0/0';
+-  console.log(`${label}: 决策 ${rt.decisions} 次, 执行命令 ${rt.accepted} 条（主帅令 ${rt.commanderOrders}）, 被拒批次 ${rt.rejectedBatches}` +
+-    (rt.lastError ? `（最近错误: ${rt.lastError}）` : '') +
+-    `; 格挡 ${cs.blocks || 0}, 破防 ${cs.guardBreaks || 0}, 拒马 ${cs.braces || 0}, 侧背击 ${cs.flankHits || 0}, 护主分担 ${cs.guardRedirects || 0}, 箭命中 ${arrow}`);
++let parsed;
++try {
++  parsed = parseFlags(process.argv.slice(2), new Set(['mode', 'safety-ticks', 'jsonl']));
++} catch (error) {
++  console.error(error.message);
++  usage();
++  process.exit(2);
++}
++const { positional, flags } = parsed;
++if (positional.length < 2 || positional.length > 4) {
++  usage();
++  process.exit(2);
+ }
+-if ((r.runtime.player?.rejectedBatches || 0) + (r.runtime.enemy?.rejectedBatches || 0) > 0) {
+-  console.log('警告: 存在被拒批次 —— 整批原子校验，一条命令非法则整批不执行。先修协议错误再谈战术。');
++const [fileA, fileB, seedArg, secondsArg] = positional;
++const mode = flags.mode === undefined ? 'cutoff' : flags.mode;
++if (mode !== 'cutoff' && mode !== 'native') {
++  console.error('--mode must be cutoff or native');
++  usage();
++  process.exit(2);
++}
++let maxTicks;
++let safetyTicks;
++try {
++  if (mode === 'cutoff') {
++    if (flags['safety-ticks'] !== undefined) throw new Error('--safety-ticks is only valid with --mode=native');
++    const seconds = secondsArg === undefined ? 60 : Number(secondsArg);
++    maxTicks = secondsToTicks(seconds);
++  } else {
++    if (secondsArg !== undefined) throw new Error('native mode does not take positional seconds; use --safety-ticks=N');
++    if (flags['safety-ticks'] === undefined) throw new Error('native mode requires --safety-ticks=N');
++    const raw = flags['safety-ticks'];
++    if (!/^\d+$/.test(raw) || Number(raw) < 1) throw new Error('--safety-ticks must be a positive integer');
++    safetyTicks = Number(raw);
++  }
++  const seed = seedArg === undefined ? 1 : Number(seedArg);
++  if (!Number.isFinite(seed)) throw new Error('seed must be a finite number');
++  const jsonlPath = flags.jsonl === undefined ? null : path.resolve(flags.jsonl);
++  const result = runMatch({
++    playerFile: path.resolve(fileA),
++    enemyFile: path.resolve(fileB),
++    seed,
++    mode,
++    ...(mode === 'cutoff' ? { maxTicks } : { safetyTicks }),
++  });
++  if (jsonlPath) {
++    fs.mkdirSync(path.dirname(jsonlPath), { recursive: true });
++    fs.writeFileSync(jsonlPath, JSON.stringify(result) + '\n');
++  }
++
++  const s = result.config.strategies;
++  const label = (strategy) => `${strategy.name || strategy.path}${strategy.version ? ' v' + strategy.version : ''}`;
++  const nameA = `${label(s.player)}（蓝）`;
++  const nameB = `${label(s.enemy)}（红）`;
++  console.log(`${nameA} vs ${nameB}  seed=${seed}`);
++  console.log(`评测器: ${result.evaluator.id} v${result.evaluator.version}  模式=${result.termination.mode}  ` +
++    (mode === 'cutoff' ? `上限=${maxTicks} tick（${maxTicks / 30}s）` : `安全上限=${safetyTicks} tick`));
++  console.log(`结束: ${result.termination.source} (${result.termination.reason})  tick=${result.termination.actualTick}  elapsed=${result.termination.elapsedSeconds.toFixed(6)}s`);
++  console.log(`结果摘要: ${result.resultDigest.algorithm}:${result.resultDigest.value}`);
++  if (result.termination.eligibleForStrength) {
++    const w = result.outcome.winner;
++    console.log(`胜者: ${w === 'player' ? nameA : w === 'enemy' ? nameB : w === 'draw' ? '平局' : '未知'}  裁决来源=${result.outcome.primarySource}  原因=${result.outcome.endReason}`);
++    if (result.engineResult) {
++      console.log(`引擎原始结果: ${result.engineResult.outcome} (${result.engineResult.winner})  ${result.engineResult.reason}`);
++    }
++    console.log(`评测器裁决: ${result.evaluatorResult.winner} (${result.evaluatorResult.reason})` +
++      (result.outcome.conflict ? '  [与引擎原始结果冲突，已同时保留]' : ''));
++    if (result.outcome.specialCases.length) console.log('特殊情形: ' + result.outcome.specialCases.join(', '));
++    const hp = result.finalState;
++    console.log(`存活: 蓝 ${hp.survivors.player} / 红 ${hp.survivors.enemy}`);
++    console.log(`生命(非主帅存活): 蓝 raw=${hp.hpRaw.player} display=${hp.hpDisplay.player} / 红 raw=${hp.hpRaw.enemy} display=${hp.hpDisplay.enemy}`);
++    console.log(`主帅: 蓝 ${hp.commanders.player.dead ? '阵亡' : '存活 hp=' + hp.commanders.player.hpDisplay} / 红 ${hp.commanders.enemy.dead ? '阵亡' : '存活 hp=' + hp.commanders.enemy.hpDisplay}`);
++    for (const [zh, side] of [['蓝', 'player'], ['红', 'enemy']]) {
++      const cs = result.combatStats[side] || {};
++      const rt = result.runtime[side] || {};
++      const arrow = cs.shots ? `${cs.hits || 0}/${cs.shots}（${((cs.hits || 0) / cs.shots * 100).toFixed(0)}%）` : '0/0';
++      console.log(`${zh}: 决策 ${rt.decisions} 次, 执行命令 ${rt.acceptedCommands} 条（主帅令 ${rt.commanderOrders}）, 被拒批次 ${rt.rejectedBatches}, 错误 ${rt.errors}` +
++        (rt.lastError ? `（最近错误: ${rt.lastError}）` : '') +
++        `; 格挡 ${cs.blocks || 0}, 破防 ${cs.guardBreaks || 0}, 拒马 ${cs.braces || 0}, 侧背击 ${cs.flankHits || 0}, 护主分担 ${cs.guardRedirects || 0}, 箭命中 ${arrow}`);
++    }
++    if ((result.runtime.player.rejectedBatches || 0) + (result.runtime.enemy.rejectedBatches || 0) > 0) {
++      console.log('警告: 存在被拒批次 —— 整批原子校验，一条命令非法则整批不执行。先修协议错误再谈战术。');
++    }
++  } else {
++    console.log('未完成/不计入可信强度统计： ' + (result.termination.error || result.termination.reason));
++    if (result.termination.asyncSides && result.termination.asyncSides.length) {
++      console.log('不支持异步 decide（返回 Promise）： ' + result.termination.asyncSides.join('/') + '。本评测器只支持受信任的同步策略。');
++    }
++    process.exitCode = 1;
++  }
++  if (jsonlPath) console.log('完整结果 JSON 已写入: ' + jsonlPath);
++} catch (error) {
++  console.error(error && error.stack || error);
++  process.exit(2);
+ }
+-- 
+2.56.1.windows.2
+

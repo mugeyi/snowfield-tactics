@@ -1,0 +1,23 @@
+[RERUN-01-apex60] 10/60 completed
+[RERUN-01-apex60] 20/60 completed
+[RERUN-01-apex60] 30/60 completed
+[RERUN-01-apex60] 40/60 completed
+[RERUN-01-apex60] 50/60 completed
+[RERUN-01-apex60] 60/60 completed
+{
+  "run_id": "RERUN-01-apex60",
+  "total_wins": 59,
+  "total_draws": 1,
+  "total_losses": 0,
+  "total_score_rate": 0.9916666666666667,
+  "tick_histogram": {
+    "1807": 36,
+    "1808": 24
+  }
+}
+minimax-2.0.0: 10-0-0/10 score=1.000 avgHpDiff=1386 ticks=1807/1808
+muse-0.7.1: 10-0-0/10 score=1.000 avgHpDiff=1436 ticks=1807/1808
+deepseek-warlord-1.1.0: 9-1-0/10 score=0.950 avgHpDiff=1153 ticks=1808
+gemini-2.7.0: 10-0-0/10 score=1.000 avgHpDiff=1285 ticks=1807/1808
+muse-0.7.0: 10-0-0/10 score=1.000 avgHpDiff=1436 ticks=1807
+adaptive-v2: 10-0-0/10 score=1.000 avgHpDiff=1146 ticks=1807

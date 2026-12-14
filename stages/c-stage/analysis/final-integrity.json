@@ -1,0 +1,496 @@
+{
+  "checkedAt": "2026-12-14T16:09:06.474Z",
+  "stage": "C completed; stopped before D",
+  "git": {
+    "branch": "feature/b-trusted-evaluator",
+    "head": "a85c1d48f3379adf743638c7644902ec936369b3",
+    "main": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+    "statusPorcelain": "",
+    "worktrees": "D:/workspace/_snowfield_review_20261214/repo a85c1d4 [feature/b-trusted-evaluator]",
+    "tagsAtHead": ""
+  },
+  "manifest": {
+    "path": "manifest/experiment-manifest.json",
+    "sha256": "4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5",
+    "locked": "4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5"
+  },
+  "frozenFileChecks": [
+    {
+      "label": "evaluator",
+      "path": "agent-kit/sim/evaluator.mjs",
+      "expectedCanonicalLf": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df",
+      "actualCanonicalLf": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df",
+      "pass": true
+    },
+    {
+      "label": "engine",
+      "path": "agent-kit/sim/game.js",
+      "expectedCanonicalLf": "774d85d48c28da6d3db02a4ed593c800bc38f1409761b38af760205ed00daae4",
+      "actualCanonicalLf": "774d85d48c28da6d3db02a4ed593c800bc38f1409761b38af760205ed00daae4",
+      "pass": true
+    },
+    {
+      "label": "loader",
+      "path": "agent-kit/sim/loader.mjs",
+      "expectedCanonicalLf": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112",
+      "actualCanonicalLf": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112",
+      "pass": true
+    },
+    {
+      "label": "harness",
+      "path": "agent-kit/sim/harness.mjs",
+      "expectedCanonicalLf": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09",
+      "actualCanonicalLf": "8ac2d95f94c5e67daba68364cee79a49c7f80cc5070e80525c4468115874ec09",
+      "pass": true
+    },
+    {
+      "label": "Apex 4.0.0",
+      "path": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "expectedCanonicalLf": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+      "actualCanonicalLf": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+      "pass": true
+    },
+    {
+      "label": "MiniMax 2.0.0",
+      "path": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+      "expectedCanonicalLf": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+      "actualCanonicalLf": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+      "pass": true
+    },
+    {
+      "label": "Muse 0.7.1",
+      "path": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+      "expectedCanonicalLf": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab",
+      "actualCanonicalLf": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab",
+      "pass": true
+    }
+  ],
+  "resultCounts": {
+    "C1": 40,
+    "C2": 20,
+    "C3": 20
+  },
+  "checks": [
+    {
+      "name": "experiment manifest SHA matches lock",
+      "pass": true,
+      "detail": {
+        "actual": "4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5",
+        "locked": "4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5"
+      }
+    },
+    {
+      "name": "preflight file SHA matches manifest",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "branch still frozen",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "HEAD still frozen",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "main still baseline",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "working tree still clean",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no extra worktrees",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no tags at HEAD",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "frozen hash unchanged: evaluator",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "frozen hash unchanged: engine",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "frozen hash unchanged: loader",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "frozen hash unchanged: harness",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "frozen hash unchanged: Apex 4.0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "frozen hash unchanged: MiniMax 2.0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "frozen hash unchanged: Muse 0.7.1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "80 raw result lines",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all 80 eligible",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "zero rejected batches",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "zero runtime errors",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no engine/evaluator conflicts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "no timeline HP increases",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "20 C1/C2 tick-1800 paired states consistent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "analysis validation has no problems",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "combined all-80 file has 80 lines",
+      "pass": true,
+      "detail": 80
+    },
+    {
+      "name": "block result line counts 40/20/20",
+      "pass": true,
+      "detail": {
+        "C1": 40,
+        "C2": 20,
+        "C3": 20
+      }
+    }
+  ],
+  "failedChecks": [],
+  "valid": true,
+  "artifacts": [
+    {
+      "path": "c-stage/analysis/analysis.json",
+      "sha256": "8dc069915632a34bb6c5b39a3af81b13dd310417d2d7957fce6e3ab602f4a283",
+      "bytes": 183643
+    },
+    {
+      "path": "c-stage/analysis/C1-derived.csv",
+      "sha256": "4a67a1acec5ad6d7b2d277cd38e4162d978fce356c46f37ab948fffb13c67be8",
+      "bytes": 21172
+    },
+    {
+      "path": "c-stage/analysis/C1-first5-derived.csv",
+      "sha256": "fd8c834f9072ad851f1e396d1a21f5aa1cccf97137ab23f159f15ca912d6f48b",
+      "bytes": 10943
+    },
+    {
+      "path": "c-stage/analysis/C1-summary.json",
+      "sha256": "1b2b4902fc2f06801b4af659377342bf5dc078a5faac3ee9306b812f80f431dc",
+      "bytes": 15124
+    },
+    {
+      "path": "c-stage/analysis/C2-derived.csv",
+      "sha256": "565bf0b8cbeb5c767e79bad65a12fb942541e80711021766ced5cc251fe7b522",
+      "bytes": 12124
+    },
+    {
+      "path": "c-stage/analysis/C2-summary.json",
+      "sha256": "2d82e2b73bda37192aa77ac2ce66a361128eba426537adabe770a3cf382ea879",
+      "bytes": 11610
+    },
+    {
+      "path": "c-stage/analysis/C2-timeline-analysis.json",
+      "sha256": "8bd1ded9774f1c1cde2eca20741079ae9d92554631f0b78913b776e58287b5fa",
+      "bytes": 24115
+    },
+    {
+      "path": "c-stage/analysis/C2-timeline-analysis.jsonl",
+      "sha256": "af851e23862c126fe5b03bd0b271bd4295374cec58989ad308010e624a33cf98",
+      "bytes": 18205
+    },
+    {
+      "path": "c-stage/analysis/C2-timeline-screen.csv",
+      "sha256": "1651e771f8e0b400a9243a33ff1faf855873803e9e82b693e1fb8e820d5fe142",
+      "bytes": 15352
+    },
+    {
+      "path": "c-stage/analysis/C2-vs-C1-pairs.csv",
+      "sha256": "a6bab2edc97a524b6a4afdc3528dc4f53c3e6867ed96c088d99ae8640e8c1da9",
+      "bytes": 6895
+    },
+    {
+      "path": "c-stage/analysis/C3-derived.csv",
+      "sha256": "7bfbde490b9d5ddee4a14c7e716f2937f72b4aa33a3b015cc447c950249e2cf6",
+      "bytes": 10773
+    },
+    {
+      "path": "c-stage/analysis/C3-summary.json",
+      "sha256": "c50cffb826991c84bc2052bf7cb32cd38e40329db6a0230cbdc67e99734045e2",
+      "bytes": 15524
+    },
+    {
+      "path": "c-stage/analysis/C3-vs-C1-pairs.csv",
+      "sha256": "519359e3404839c1e7f00a71bbf6eb7a87030956b9266d3cc67a2f1c02a3ad34",
+      "bytes": 6292
+    },
+    {
+      "path": "c-stage/analysis/derived-80.jsonl",
+      "sha256": "1ef2f53346e58f454b96940636ba50fff61913b7a02ce08138dde9ec817dfebc",
+      "bytes": 142502
+    },
+    {
+      "path": "c-stage/analysis/summary-tables.md",
+      "sha256": "3b7d41480eebaeb0d823df1ef94fc927b82036226b94911f5f840a4d293ce2d2",
+      "bytes": 7828
+    },
+    {
+      "path": "c-stage/analysis/type-contribution.csv",
+      "sha256": "59d23336aa6da9360ab0c87cf22869a7f1576e30fbe83e3216f9197813eb0d18",
+      "bytes": 6207
+    },
+    {
+      "path": "c-stage/analysis/type-contribution.json",
+      "sha256": "10b0450c78028da5888a27316fac00f838c55f21126fd6fc8e96235e408320fe",
+      "bytes": 27002
+    },
+    {
+      "path": "c-stage/analysis/validation.json",
+      "sha256": "2fe344a4cf4ef798e7ef5b19f996c9de9a3c99bbfa857b5f67e1076be6c29838",
+      "bytes": 29381
+    },
+    {
+      "path": "c-stage/diagnostics/C2-timeline.jsonl",
+      "sha256": "5a443bb8f6fb91d1032faf0617925a7aeca6900cc26475dfb25c98dcbdfdff66",
+      "bytes": 1783229
+    },
+    {
+      "path": "c-stage/diagnostics/final-types.jsonl",
+      "sha256": "a7e238a99ef3a1dc5e55ad99b8543e709081d8c54bcdca43eb97cda008eca472",
+      "bytes": 184052
+    },
+    {
+      "path": "c-stage/logs/01-preflight.log",
+      "sha256": "4141bef6b610b804cc155850768e804405a5a9ecdde8c3fc9f10b14d3a4991aa",
+      "bytes": 1364
+    },
+    {
+      "path": "c-stage/logs/02-b-package-extract-verify.log",
+      "sha256": "dd33e27f2d527fef33fa79ac5f5be775abf7385832abd488e7d4423b4ff27340",
+      "bytes": 444
+    },
+    {
+      "path": "c-stage/logs/02-package-b-stage.log",
+      "sha256": "1e5a4dd49e190df360ab21e6bce2ab464705583fdb90bcb35124e6a84df47d85",
+      "bytes": 656
+    },
+    {
+      "path": "c-stage/logs/03-build-manifest.log",
+      "sha256": "32b4c0fd7d08998a49f05a8d4b732f44d69ef79e399042b30455b8fa9ca31af3",
+      "bytes": 2802
+    },
+    {
+      "path": "c-stage/logs/04-run-C1-cases.jsonl",
+      "sha256": "d79029548259814ef26637d59a59e3e2102c671878633f564bd52fcdfeabb96b",
+      "bytes": 15131
+    },
+    {
+      "path": "c-stage/logs/04-run-C1-summary.json",
+      "sha256": "028baf39fc8e73b8db64deaddc8e44bed3c6f0408cdb404fa1cd45c27e4ac3b2",
+      "bytes": 266
+    },
+    {
+      "path": "c-stage/logs/04-run-C1.log",
+      "sha256": "98ddd4283a7371d328293c85e35e143e757b3c9e20971408333da715604dc2ac",
+      "bytes": 14647
+    },
+    {
+      "path": "c-stage/logs/04-run-C2-cases.jsonl",
+      "sha256": "379c451e978b7a6e57f19c6fa2c1f106e00502619606151cf563c8b09b77a9f6",
+      "bytes": 7664
+    },
+    {
+      "path": "c-stage/logs/04-run-C2-summary.json",
+      "sha256": "85bd936e7a77b82c6c9b7adc9bff502bc1fc895a71fe5ff6ecca089926b292fa",
+      "bytes": 264
+    },
+    {
+      "path": "c-stage/logs/04-run-C2.log",
+      "sha256": "6cca0690f71e14c58f47971cde235905ed92ecb3d3169cd4a7dedae41fa5c9a9",
+      "bytes": 7553
+    },
+    {
+      "path": "c-stage/logs/04-run-C3-cases.jsonl",
+      "sha256": "2d2aa0c142acf1f853964c1ae9afdabac1c3e7d3be3228d6c5e29bfd8302fa65",
+      "bytes": 7568
+    },
+    {
+      "path": "c-stage/logs/04-run-C3-summary.json",
+      "sha256": "a900897ad62ea3fea0d50f228a7d82e02d60681f2384b56a906499674c6c6426",
+      "bytes": 266
+    },
+    {
+      "path": "c-stage/logs/04-run-C3.log",
+      "sha256": "954014fc5cb596bacd3088cfbccaaf39d642c675b55e60189feb981afd63ac35",
+      "bytes": 7464
+    },
+    {
+      "path": "c-stage/logs/05-analyze.log",
+      "sha256": "b7c7772ea0882cef819b098d84d7306ccef58ae7b590a1b476af904e730878e4",
+      "bytes": 67735
+    },
+    {
+      "path": "c-stage/logs/06-summary-tables.log",
+      "sha256": "b64d3a2b4c0f5e48037b58db6f8f3dbe78fa8d462917d8b6ffae67a1040bd421",
+      "bytes": 115
+    },
+    {
+      "path": "c-stage/logs/07-combine-results.log",
+      "sha256": "1cdc63dc84191b54f1a318272d74a2307cc45789dec5fdc3cccda8c27ab031cf",
+      "bytes": 98
+    },
+    {
+      "path": "c-stage/logs/commands.txt",
+      "sha256": "e57ad6c96c4c8531faa650dccb29b7fcb2bef7ffa555e86231d91d2b01ce36c2",
+      "bytes": 3791
+    },
+    {
+      "path": "c-stage/manifest/b-package-staging.json",
+      "sha256": "5cea982986fbfe5e2703a206daa2cac5b12960fe99bdc9775c2e49b352ff8847",
+      "bytes": 631
+    },
+    {
+      "path": "c-stage/manifest/b-package.json",
+      "sha256": "c03e3c8bb8f433b5be5585fd003f3ef77d001dee6a69e9ae320cf268324a255a",
+      "bytes": 1032
+    },
+    {
+      "path": "c-stage/manifest/experiment-manifest.json",
+      "sha256": "4e1d473bd15fc3609e4597e60ccd87e78d062f9cc610a3f417b0d545293198f5",
+      "bytes": 120174
+    },
+    {
+      "path": "c-stage/manifest/experiment-manifest.sha256",
+      "sha256": "16835cc3af1f349ef073da15c045358cc2cbf840f4d7d8c92c51da07bf6a67f5",
+      "bytes": 91
+    },
+    {
+      "path": "c-stage/manifest/preflight.json",
+      "sha256": "c26a919ee113c8b4e9ce886f3daffae1566088cd3e8fa2f2299764cc03f2dc36",
+      "bytes": 8181
+    },
+    {
+      "path": "c-stage/packaging/B阶段完整交付材料_20261214.zip",
+      "sha256": "43880c92e1c6fb27bf85147d781535530f25382b7dc3af07d7ca3ed6021412fc",
+      "bytes": 4336522
+    },
+    {
+      "path": "c-stage/results/all-80.jsonl",
+      "sha256": "81f7d96d28daf072f71d1ded0c1603df2cb4279caa293ba8c81c76c9ad0c6d44",
+      "bytes": 311013
+    },
+    {
+      "path": "c-stage/results/C1.jsonl",
+      "sha256": "33e57d476dbd98b9b5728a71121119b75eae67b3a5395ed9410411bbaaba60c9",
+      "bytes": 154388
+    },
+    {
+      "path": "c-stage/results/C2.jsonl",
+      "sha256": "6d07acb6d6992a83b3b4846794f5d183af0422f51a6bfa54373583817c350906",
+      "bytes": 79839
+    },
+    {
+      "path": "c-stage/results/C3.jsonl",
+      "sha256": "47d54a09bee121e577cf3e20164646540acb7210adeec64bf009cf4f1c2ab43f",
+      "bytes": 76786
+    },
+    {
+      "path": "c-stage/scripts/01_preflight.mjs",
+      "sha256": "2621adbcc27dec6117d05bcede7b6fe5568c9758b9d83e5235856133add67ae6",
+      "bytes": 13566
+    },
+    {
+      "path": "c-stage/scripts/02_package_b.mjs",
+      "sha256": "d47b8f9e85ecf46482717e9be1a07e1a732bea94d0a4010a7ea583a1fad3e298",
+      "bytes": 6694
+    },
+    {
+      "path": "c-stage/scripts/03_build_manifest.mjs",
+      "sha256": "a60cd30a1454ff2a2bf10e92e428ccdcd516b3d235841fc565173c960d5bab01",
+      "bytes": 9698
+    },
+    {
+      "path": "c-stage/scripts/04_run_block.mjs",
+      "sha256": "44fa2928781638a35b9632dac567f23d38bb43156b79ed667ded530635ba32e9",
+      "bytes": 15767
+    },
+    {
+      "path": "c-stage/scripts/05_analyze.mjs",
+      "sha256": "9081b6677a07ea75429d6ca34d69c378888828f5eff5d65c1475753a40621066",
+      "bytes": 35459
+    },
+    {
+      "path": "c-stage/scripts/06_summary_tables.mjs",
+      "sha256": "736944e2d923410af769258e317ae2381b04ae4e1df2a060daba0e4653ad513b",
+      "bytes": 10944
+    },
+    {
+      "path": "c-stage/scripts/07_combine_results.cjs",
+      "sha256": "952e47f1794700bba4ba7653a5e1c6c858201e5045e2906abd80ed4250608157",
+      "bytes": 769
+    },
+    {
+      "path": "c-stage/scripts/08_final_integrity.mjs",
+      "sha256": "c1c4d01a6733b34c944d600776ecac44347c8f362f3afe376228a19d8eec85d4",
+      "bytes": 8879
+    },
+    {
+      "path": "c-stage/scripts/09_make_delivery_manifest.mjs",
+      "sha256": "d3ae11925e96967f08b899d593b31c358bee350885443f9438aa4cd6bee74629",
+      "bytes": 1672
+    },
+    {
+      "path": "C阶段_小型可信基线实验报告_20261214.md",
+      "sha256": "d797bebabbba10efcd88a2714f3f10aa3bc04b11e87cdc9b43b3419656e674e2",
+      "bytes": 32471
+    }
+  ]
+}
