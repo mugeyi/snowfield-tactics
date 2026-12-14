@@ -1,0 +1,108 @@
+✔ M-01: initial charge cooldown is zero and first charge accelerates immediately (69.7832ms)
+✖ M-01: impact sets 5.5s, each later tick decrements once, zero is reached at exactly 165 ticks, then recharge works (200.8526ms)
+✖ M-01: while cooldown is positive, charge order with ready phase and distant target cannot re-accelerate (28.4692ms)
+✖ M-01: braced/blocked impact still sets 5.5s exactly once and extends recovery to 2.2s unchanged (188.5147ms)
+✔ M-01: interrupting a charging lancer enters 0.7s recovery without setting a cooldown (181.6841ms)
+✖ M-01: dead lancer no longer advances its cooldown or starts another charge (223.11ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1069.0288
+
+✖ failing tests:
+
+test at test\lancer-charge-cooldown.test.mjs:58:1
+✖ M-01: impact sets 5.5s, each later tick decrements once, zero is reached at exactly 165 ticks, then recharge works (200.8526ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 5.466666666666667
+  - 5.5
+  
+      at TestContext.<anonymous> (file:///D:/workspace/_snowfield_review_20261214/release-archive/pre-d2.1-worktree/agent-kit/test/lancer-charge-cooldown.test.mjs:64:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5.466666666666667,
+    expected: 5.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\lancer-charge-cooldown.test.mjs:104:1
+✖ M-01: while cooldown is positive, charge order with ready phase and distant target cannot re-accelerate (28.4692ms)
+  AssertionError [ERR_ASSERTION]: still blocked at tick 16
+  + actual - expected
+  
+  + 'accelerating'
+  - 'ready'
+  
+      at TestContext.<anonymous> (file:///D:/workspace/_snowfield_review_20261214/release-archive/pre-d2.1-worktree/agent-kit/test/lancer-charge-cooldown.test.mjs:110:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'accelerating',
+    expected: 'ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\lancer-charge-cooldown.test.mjs:121:1
+✖ M-01: braced/blocked impact still sets 5.5s exactly once and extends recovery to 2.2s unchanged (188.5147ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 5.466666666666667
+  - 5.5
+  
+      at TestContext.<anonymous> (file:///D:/workspace/_snowfield_review_20261214/release-archive/pre-d2.1-worktree/agent-kit/test/lancer-charge-cooldown.test.mjs:127:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5.466666666666667,
+    expected: 5.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\lancer-charge-cooldown.test.mjs:161:1
+✖ M-01: dead lancer no longer advances its cooldown or starts another charge (223.11ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 5.466666666666667
+  - 5.5
+  
+      at TestContext.<anonymous> (file:///D:/workspace/_snowfield_review_20261214/release-archive/pre-d2.1-worktree/agent-kit/test/lancer-charge-cooldown.test.mjs:165:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)
+      at Test.postRun (node:internal/test_runner/test:1587:19)
+      at Test.run (node:internal/test_runner/test:1512:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5.466666666666667,
+    expected: 5.5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

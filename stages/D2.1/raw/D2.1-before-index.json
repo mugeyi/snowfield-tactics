@@ -1,0 +1,84 @@
+{
+  "label": "before",
+  "generatedAt": "2026-12-14T17:02:22.717Z",
+  "evaluator": {
+    "id": "snowfield-tick-exact",
+    "version": "1.0.0"
+  },
+  "selectedCases": [
+    "C2-minimax-2.0.0-992101-player",
+    "C2-minimax-2.0.0-992104-player",
+    "C2-minimax-2.0.0-992104-enemy",
+    "C2-minimax-2.0.0-992100-player"
+  ],
+  "results": [
+    {
+      "caseId": "C2-minimax-2.0.0-992101-player",
+      "actualTick": 2309,
+      "outcome": "player",
+      "endReason": "enemy-army-wiped",
+      "digestMatchesOriginal": true,
+      "finalHpRaw": {
+        "player": 2468.0853949169878,
+        "enemy": 0
+      },
+      "telemetry": {
+        "attempts": 24,
+        "impacts": 17,
+        "braces": 5,
+        "unbracedImpacts": 12
+      }
+    },
+    {
+      "caseId": "C2-minimax-2.0.0-992104-player",
+      "actualTick": 2256,
+      "outcome": "player",
+      "endReason": "enemy-army-wiped",
+      "digestMatchesOriginal": true,
+      "finalHpRaw": {
+        "player": 2453.77824786212,
+        "enemy": 0
+      },
+      "telemetry": {
+        "attempts": 28,
+        "impacts": 20,
+        "braces": 4,
+        "unbracedImpacts": 16
+      }
+    },
+    {
+      "caseId": "C2-minimax-2.0.0-992104-enemy",
+      "actualTick": 2350,
+      "outcome": "enemy",
+      "endReason": "player-army-wiped",
+      "digestMatchesOriginal": true,
+      "finalHpRaw": {
+        "player": 0,
+        "enemy": 3063.4303438411994
+      },
+      "telemetry": {
+        "attempts": 30,
+        "impacts": 24,
+        "braces": 5,
+        "unbracedImpacts": 19
+      }
+    },
+    {
+      "caseId": "C2-minimax-2.0.0-992100-player",
+      "actualTick": 2363,
+      "outcome": "player",
+      "endReason": "enemy-army-wiped",
+      "digestMatchesOriginal": true,
+      "finalHpRaw": {
+        "player": 2585.931523690006,
+        "enemy": 0
+      },
+      "telemetry": {
+        "attempts": 31,
+        "impacts": 22,
+        "braces": 2,
+        "unbracedImpacts": 20
+      }
+    }
+  ]
+}

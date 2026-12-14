@@ -1,0 +1,22 @@
+{
+  "hashConvention": "SHA-256 of UTF-8 text after replacing CRLF with LF",
+  "note": "Canonical-LF hashes for D2.1 changed source, tests, fixtures and docs; git commits are the authoritative raw snapshot.",
+  "files": {
+    "agent-kit/sim/game.js": "17aeaa8fd07f6c720c8f3ad532428c0fba555198f1f69e8257aab873177cbb73",
+    "docs/index.html": "3d9de13c68ef680b884c5074014e39bcdf294a7b5112791643c9c23299a08047",
+    "agent-kit/sim/evaluator.mjs": "ff5f3301f095cebbea206cfe8ea63ddbf481b0070ec71505e264997026118863",
+    "agent-kit/EVALUATORS.md": "e612d3f7bb066b58c54e4c3d2c085774bbbf0caebc88986725850e3e7b68cef2",
+    "agent-kit/RULES_IDENTITY.md": "7e25433ddfb84d1a530b378bdc797067e5cb6a3b5718e8e804727b125685cf78",
+    "agent-kit/package.json": "5beb5ac69b9bb3e2204cc80f10641606a166423ebd315975b7f6b55a094bc6a1",
+    "agent-kit/test/evaluator-contract.test.mjs": "6c3a6b2b2140496e6f253986e15807408542e81504123e6f8c0575f44d30f771",
+    "agent-kit/test/evaluator-parity.test.mjs": "768fd0c801e8baaff8eda5f6ac594b10c9d91a6d02b9759e60468abddccff469",
+    "agent-kit/test/lancer-charge-cooldown.test.mjs": "b38d0826a4518917b2b0b811f6e349be99dc9680455c15b18893722eac026247",
+    "agent-kit/test/web-engine-rules-parity.test.mjs": "f1e3e390a1d649de4d7d2a21b5cac9a75a0e11b56e6b41dfa85511aa6e4ce586",
+    "agent-kit/test/fixtures/README.md": "23462a98443b7abe8dd70990b1f538c1969cfcaacb6355d122c16969d9f3e076",
+    "agent-kit/test/fixtures/baseline-traces.json": "03f2bfad408a2f36b60ea900259a2f3f20b311e239a6859c2e10e0c042908855",
+    "agent-kit/test/fixtures/baseline-traces.pre-d2.1.json": "520d825ae6e1c7eb55eeb749399698a61c7a0af371944b3217698b810296ce1b",
+    "agent-kit/test/fixtures/d2.1-rule-reference.json": "fdea27ea489439f9f2c62cceaf2fbf9739717daaf328081506c3bceec9feba42",
+    "agent-kit/test/fixtures/generate-d2.1-fixtures.mjs": "9bbbad658d3a6eea099cf41e1f5b6b77ec1f11af6cb6b09263693949bc445263",
+    "agent-kit/test/fixtures/prototype-reference.pre-d2.1.json": "372789b688ca0a69517e34d664204418cc00b1f4cb1e9e69834fd1fd84474d53"
+  }
+}

@@ -1,0 +1,31 @@
+
+> test
+> node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs
+
+✔ 60 s cutoff is exactly 1800 ticks and 50 synchronous decisions per side (6113.2644ms)
+✔ engine termination before the cutoff keeps its actual tick and is not padded (8440.2746ms)
+✔ native mode runs to the engine end and records a stable observed tick (7103.6738ms)
+ℹ native engine endpoint observed at tick 7201
+✔ safety limit is abnormal and is not counted in strength statistics (12.5417ms)
+✔ Promise-returning strategies are marked unsupported and excluded (1026.0944ms)
+✔ result schema, hashes, deterministic digest, and run metadata are separated (1450.9836ms)
+✔ HP draw adjudication uses raw HP, not rounded display HP (31.2669ms)
+✔ simultaneous non-commander wipe records engine and evaluator outcomes separately (17.9179ms)
+✔ an engine exception is classified as abnormal and does not produce a winner (17.4292ms)
+✔ runMirrored counts both sides from the candidate perspective (973.1237ms)
+✔ legacy frame evaluator identity stays pinned to the baseline commit (9.1091ms)
+✔ first decision is at tick 1; later decisions are 36 ticks apart (825.5406ms)
+✔ same-file self-play gives each side its own strategy module and context.memory (803.1446ms)
+✔ strategy module state and context.memory reset for each new match (1635.2562ms)
+✔ results are independent of match order and batch position (12754.8872ms)
+✔ representative matches agree with the prior exact-tick prototype output (1.991ms)
+✔ fixed-tick health, positions, orders, and decision states match the baseline trace (8.0477ms)
+✔ the seed 357108 Muse 0.7.0 vs Apex 4.0.0 case is repeatable (0.3776ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74701.6321

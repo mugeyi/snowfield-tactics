@@ -1,0 +1,10 @@
+✔ D2.1 web and headless charge state machine functions are identical (3.0673ms)
+✔ D2.1 both rule copies have exactly one cooldown decrement and no legacy duplicate line (0.9009ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.4605

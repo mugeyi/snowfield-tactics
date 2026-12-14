@@ -1,0 +1,1200 @@
+{
+  "label": "before",
+  "caseId": "C2-minimax-2.0.0-992100-player",
+  "originalCaseId": "C2-minimax-2.0.0-992100-player",
+  "seed": 992100,
+  "candidateSide": "player",
+  "opponentKey": "minimax-2.0.0",
+  "input": {
+    "playerFile": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+    "enemyFile": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+    "mode": "native",
+    "safetyTicks": 9000,
+    "roster": {
+      "spear": 15,
+      "sword": 10,
+      "archer": 12,
+      "lancer": 8,
+      "horsearcher": 5
+    },
+    "enemyRoster": {
+      "spear": 15,
+      "sword": 10,
+      "archer": 12,
+      "lancer": 8,
+      "horsearcher": 5
+    },
+    "formations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    },
+    "enemyFormations": {
+      "spear": "line",
+      "sword": "line",
+      "archer": "line",
+      "lancer": "wedge",
+      "horsearcher": "loose"
+    }
+  },
+  "actualTick": 2363,
+  "elapsedSeconds": 78.766667,
+  "terminationSource": "engine",
+  "outcome": {
+    "winner": "player",
+    "endReason": "enemy-army-wiped",
+    "primarySource": "engine",
+    "conflict": false,
+    "specialCases": []
+  },
+  "finalState": {
+    "phase": "result",
+    "hpRaw": {
+      "player": 2585.931523690006,
+      "enemy": 0
+    },
+    "hpDisplay": {
+      "player": 2586,
+      "enemy": 0
+    },
+    "survivors": {
+      "player": 34,
+      "enemy": 0
+    },
+    "aliveByType": {
+      "player": {
+        "spear": 15,
+        "sword": 9,
+        "archer": 8,
+        "lancer": 2,
+        "horsearcher": 0
+      },
+      "enemy": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 0,
+        "lancer": 0,
+        "horsearcher": 0
+      }
+    },
+    "commanders": {
+      "player": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      },
+      "enemy": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      }
+    },
+    "hpDecision": {
+      "playerRaw": 2585.931523690006,
+      "enemyRaw": 0,
+      "diffRaw": 2585.931523690006,
+      "threshold": 80,
+      "rule": "abs(playerRaw - enemyRaw) < 80",
+      "usedByEvaluator": false
+    }
+  },
+  "runtime": {
+    "player": {
+      "decisions": 66,
+      "acceptedCommands": 152,
+      "commanderOrders": 1,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    },
+    "enemy": {
+      "decisions": 66,
+      "acceptedCommands": 158,
+      "commanderOrders": 37,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    }
+  },
+  "combatStats": {
+    "player": {
+      "blocks": 24,
+      "guardBreaks": 0,
+      "whiffs": 85,
+      "braces": 0,
+      "flankHits": 197,
+      "shots": 414,
+      "hits": 226,
+      "misses": 185,
+      "guardRedirects": 0,
+      "guardDamage": 0
+    },
+    "enemy": {
+      "blocks": 66,
+      "guardBreaks": 1,
+      "whiffs": 49,
+      "braces": 2,
+      "flankHits": 118,
+      "shots": 115,
+      "hits": 52,
+      "misses": 63,
+      "guardRedirects": 0,
+      "guardDamage": 0
+    }
+  },
+  "resultDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+  "originalDigest": "03d57c8b7ffda059b3bea7b894f4963ebd21cd1c5b5e84ca9bb19996ad468a85",
+  "digestMatchesOriginal": true,
+  "evaluator": {
+    "id": "snowfield-tick-exact",
+    "version": "1.0.0",
+    "source": "agent-kit/sim/evaluator.mjs",
+    "sha256": "be86fa6d5819a9f2d55b3f7de0db689e021017c645589fee105f27a69092d7df"
+  },
+  "rules": {
+    "id": "snowfield-tactics-headless",
+    "baselineCommit": "bd1f25997b9c7ca6f1dd7bf8ba1c74648aa8e4c8",
+    "engineSource": "agent-kit/sim/game.js",
+    "engineSha256": "774d85d48c28da6d3db02a4ed593c800bc38f1409761b38af760205ed00daae4",
+    "loaderSource": "agent-kit/sim/loader.mjs",
+    "loaderSha256": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+  },
+  "telemetry": {
+    "chargeAttemptsByLancerSide": {
+      "player": 22,
+      "enemy": 9
+    },
+    "impactEventsByLancerSide": {
+      "player": 15,
+      "enemy": 7
+    },
+    "impactEventsTotal": 22,
+    "attemptEventsTotal": 31,
+    "braceEventsTotal": 2,
+    "braceEventsByDefenderSide": {
+      "player": 0,
+      "enemy": 2
+    },
+    "unbracedImpactEvents": 20,
+    "lancerInitialCount": {
+      "player": 8,
+      "enemy": 8
+    },
+    "lancerFinalAlive": {
+      "player": 2,
+      "enemy": 0
+    },
+    "lancerHp": {
+      "player": 132.31167874684814,
+      "enemy": 0
+    },
+    "lancerHpLost": {
+      "player": 923.688321,
+      "enemy": 1056
+    },
+    "intervals": [
+      {
+        "unitId": 95,
+        "fromTick": 937,
+        "toTick": 1261,
+        "ticks": 324
+      },
+      {
+        "unitId": 39,
+        "fromTick": 1009,
+        "toTick": 1530,
+        "ticks": 521
+      },
+      {
+        "unitId": 39,
+        "fromTick": 1530,
+        "toTick": 1585,
+        "ticks": 55
+      },
+      {
+        "unitId": 40,
+        "fromTick": 1009,
+        "toTick": 1315,
+        "ticks": 306
+      },
+      {
+        "unitId": 41,
+        "fromTick": 1009,
+        "toTick": 1497,
+        "ticks": 488
+      },
+      {
+        "unitId": 41,
+        "fromTick": 1497,
+        "toTick": 1610,
+        "ticks": 113
+      },
+      {
+        "unitId": 42,
+        "fromTick": 1009,
+        "toTick": 1315,
+        "ticks": 306
+      },
+      {
+        "unitId": 43,
+        "fromTick": 1009,
+        "toTick": 1530,
+        "ticks": 521
+      },
+      {
+        "unitId": 43,
+        "fromTick": 1530,
+        "toTick": 1585,
+        "ticks": 55
+      },
+      {
+        "unitId": 44,
+        "fromTick": 1009,
+        "toTick": 1497,
+        "ticks": 488
+      },
+      {
+        "unitId": 44,
+        "fromTick": 1497,
+        "toTick": 1602,
+        "ticks": 105
+      },
+      {
+        "unitId": 44,
+        "fromTick": 1602,
+        "toTick": 1849,
+        "ticks": 247
+      },
+      {
+        "unitId": 45,
+        "fromTick": 1009,
+        "toTick": 1529,
+        "ticks": 520
+      },
+      {
+        "unitId": 45,
+        "fromTick": 1529,
+        "toTick": 1585,
+        "ticks": 56
+      },
+      {
+        "unitId": 45,
+        "fromTick": 1585,
+        "toTick": 1849,
+        "ticks": 264
+      },
+      {
+        "unitId": 39,
+        "fromTick": 1070,
+        "toTick": 1696,
+        "ticks": 626
+      },
+      {
+        "unitId": 40,
+        "fromTick": 1074,
+        "toTick": 1409,
+        "ticks": 335
+      },
+      {
+        "unitId": 41,
+        "fromTick": 1080,
+        "toTick": 1527,
+        "ticks": 447
+      },
+      {
+        "unitId": 41,
+        "fromTick": 1527,
+        "toTick": 1704,
+        "ticks": 177
+      },
+      {
+        "unitId": 42,
+        "fromTick": 1086,
+        "toTick": 1340,
+        "ticks": 254
+      },
+      {
+        "unitId": 45,
+        "fromTick": 1092,
+        "toTick": 1676,
+        "ticks": 584
+      },
+      {
+        "unitId": 44,
+        "fromTick": 1093,
+        "toTick": 1519,
+        "ticks": 426
+      },
+      {
+        "unitId": 44,
+        "fromTick": 1519,
+        "toTick": 1705,
+        "ticks": 186
+      }
+    ],
+    "events": [
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 89,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 90,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 91,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 92,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 93,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 94,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 95,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 937,
+        "side": "enemy",
+        "unitId": 96,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 38,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 39,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 40,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 41,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 42,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 43,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 44,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1009,
+        "side": "player",
+        "unitId": 45,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "impact",
+        "tick": 1050,
+        "side": "enemy",
+        "unitId": 91,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 85.030859,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1054,
+        "side": "enemy",
+        "unitId": 89,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1062,
+        "side": "enemy",
+        "unitId": 94,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1070,
+        "side": "player",
+        "unitId": 39,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1070,
+        "side": "enemy",
+        "unitId": 93,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1072,
+        "side": "enemy",
+        "unitId": 90,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1074,
+        "side": "player",
+        "unitId": 40,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1079,
+        "side": "enemy",
+        "unitId": 96,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1080,
+        "side": "player",
+        "unitId": 41,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1086,
+        "side": "player",
+        "unitId": 42,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1092,
+        "side": "player",
+        "unitId": 45,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1093,
+        "side": "player",
+        "unitId": 44,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "attempt",
+        "tick": 1261,
+        "side": "enemy",
+        "unitId": 95,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "impact",
+        "tick": 1283,
+        "side": "enemy",
+        "unitId": 95,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "attempt",
+        "tick": 1315,
+        "side": "player",
+        "unitId": 40,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1315,
+        "side": "player",
+        "unitId": 42,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "impact",
+        "tick": 1340,
+        "side": "player",
+        "unitId": 42,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1409,
+        "side": "player",
+        "unitId": 40,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 45.983292,
+        "deadAfter": false
+      },
+      {
+        "kind": "attempt",
+        "tick": 1497,
+        "side": "player",
+        "unitId": 41,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1497,
+        "side": "player",
+        "unitId": 44,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "impact",
+        "tick": 1519,
+        "side": "player",
+        "unitId": 44,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 43.552792,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1527,
+        "side": "player",
+        "unitId": 41,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "attempt",
+        "tick": 1529,
+        "side": "player",
+        "unitId": 45,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1530,
+        "side": "player",
+        "unitId": 39,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1530,
+        "side": "player",
+        "unitId": 43,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1585,
+        "side": "player",
+        "unitId": 39,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1585,
+        "side": "player",
+        "unitId": 43,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1585,
+        "side": "player",
+        "unitId": 45,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1602,
+        "side": "player",
+        "unitId": 44,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1610,
+        "side": "player",
+        "unitId": 41,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "brace",
+        "tick": 1675,
+        "side": "enemy",
+        "count": 1
+      },
+      {
+        "kind": "impact",
+        "tick": 1675,
+        "side": "player",
+        "unitId": 43,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 2.2,
+        "hpAfter": 109.766969,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1676,
+        "side": "player",
+        "unitId": 45,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 121.197962,
+        "deadAfter": false
+      },
+      {
+        "kind": "brace",
+        "tick": 1696,
+        "side": "enemy",
+        "count": 1
+      },
+      {
+        "kind": "impact",
+        "tick": 1696,
+        "side": "player",
+        "unitId": 39,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.5,
+        "chargePhaseTimeAfter": 2.2,
+        "hpAfter": -3.958039,
+        "deadAfter": true
+      },
+      {
+        "kind": "impact",
+        "tick": 1704,
+        "side": "player",
+        "unitId": 41,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 132,
+        "deadAfter": false
+      },
+      {
+        "kind": "impact",
+        "tick": 1705,
+        "side": "player",
+        "unitId": 44,
+        "chargePhaseAfter": "recovering",
+        "chargeCooldownAfter": 5.466666667,
+        "chargePhaseTimeAfter": 1.35,
+        "hpAfter": 43.552792,
+        "deadAfter": false
+      },
+      {
+        "kind": "attempt",
+        "tick": 1849,
+        "side": "player",
+        "unitId": 44,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      },
+      {
+        "kind": "attempt",
+        "tick": 1849,
+        "side": "player",
+        "unitId": 45,
+        "chargePhase": "accelerating",
+        "chargeDistance": 0,
+        "chargeCooldown": 0
+      }
+    ],
+    "perLancer": [
+      {
+        "tick": 2363,
+        "id": 38,
+        "side": "player",
+        "hp": -10.523973,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 8.328949,
+        "chargeImpacts": 0,
+        "chargeAttempts": 1,
+        "attempts": [
+          1009
+        ],
+        "impacts": []
+      },
+      {
+        "tick": 2363,
+        "id": 39,
+        "side": "player",
+        "hp": -3.958039,
+        "dead": true,
+        "chargePhase": "recovering",
+        "chargePhaseTime": 2.2,
+        "chargeCooldown": 5.5,
+        "chargeDistance": 26.507939,
+        "chargeImpacts": 1,
+        "chargeAttempts": 3,
+        "attempts": [
+          1009,
+          1530,
+          1585
+        ],
+        "impacts": [
+          1070,
+          1696
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 40,
+        "side": "player",
+        "hp": -3.903074,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 2,
+        "chargeDistance": 11.879253,
+        "chargeImpacts": 1,
+        "chargeAttempts": 2,
+        "attempts": [
+          1009,
+          1315
+        ],
+        "impacts": [
+          1074,
+          1409
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 41,
+        "side": "player",
+        "hp": -12.337541,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 1.266666667,
+        "chargeDistance": 22.373264,
+        "chargeImpacts": 1,
+        "chargeAttempts": 3,
+        "attempts": [
+          1009,
+          1497,
+          1610
+        ],
+        "impacts": [
+          1080,
+          1527,
+          1704
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 42,
+        "side": "player",
+        "hp": -5.651243,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0.533333333,
+        "chargeDistance": 4.249727,
+        "chargeImpacts": 1,
+        "chargeAttempts": 2,
+        "attempts": [
+          1009,
+          1315
+        ],
+        "impacts": [
+          1086,
+          1340
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 43,
+        "side": "player",
+        "hp": -4.786582,
+        "dead": true,
+        "chargePhase": "recovering",
+        "chargePhaseTime": 0.733333,
+        "chargeCooldown": 2.533333333,
+        "chargeDistance": 21.785944,
+        "chargeImpacts": 1,
+        "chargeAttempts": 3,
+        "attempts": [
+          1009,
+          1530,
+          1585
+        ],
+        "impacts": [
+          1675
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 44,
+        "side": "player",
+        "hp": 43.552792,
+        "dead": false,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 3.395349,
+        "chargeImpacts": 0,
+        "chargeAttempts": 4,
+        "attempts": [
+          1009,
+          1497,
+          1602,
+          1849
+        ],
+        "impacts": [
+          1093,
+          1519,
+          1705
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 45,
+        "side": "player",
+        "hp": 88.758887,
+        "dead": false,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 4.52727,
+        "chargeImpacts": 0,
+        "chargeAttempts": 4,
+        "attempts": [
+          1009,
+          1529,
+          1585,
+          1849
+        ],
+        "impacts": [
+          1092,
+          1676
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 89,
+        "side": "enemy",
+        "hp": -4.214363,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 1.4,
+        "chargeDistance": 27.445708,
+        "chargeImpacts": 1,
+        "chargeAttempts": 1,
+        "attempts": [
+          937
+        ],
+        "impacts": [
+          1054
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 90,
+        "side": "enemy",
+        "hp": -5.725166,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 29.940885,
+        "chargeImpacts": 1,
+        "chargeAttempts": 1,
+        "attempts": [
+          937
+        ],
+        "impacts": [
+          1072
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 91,
+        "side": "enemy",
+        "hp": -4.385809,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 1,
+        "chargeDistance": 27.043715,
+        "chargeImpacts": 1,
+        "chargeAttempts": 1,
+        "attempts": [
+          937
+        ],
+        "impacts": [
+          1050
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 92,
+        "side": "enemy",
+        "hp": -5.124731,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 30.211209,
+        "chargeImpacts": 0,
+        "chargeAttempts": 1,
+        "attempts": [
+          937
+        ],
+        "impacts": []
+      },
+      {
+        "tick": 2363,
+        "id": 93,
+        "side": "enemy",
+        "hp": -0.641501,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 30.34684,
+        "chargeImpacts": 1,
+        "chargeAttempts": 1,
+        "attempts": [
+          937
+        ],
+        "impacts": [
+          1070
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 94,
+        "side": "enemy",
+        "hp": -8.935886,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 29.492731,
+        "chargeImpacts": 1,
+        "chargeAttempts": 1,
+        "attempts": [
+          937
+        ],
+        "impacts": [
+          1062
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 95,
+        "side": "enemy",
+        "hp": -0.044182,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 4.27682,
+        "chargeImpacts": 1,
+        "chargeAttempts": 2,
+        "attempts": [
+          937,
+          1261
+        ],
+        "impacts": [
+          1283
+        ]
+      },
+      {
+        "tick": 2363,
+        "id": 96,
+        "side": "enemy",
+        "hp": -4.3514,
+        "dead": true,
+        "chargePhase": "ready",
+        "chargePhaseTime": 0,
+        "chargeCooldown": 0,
+        "chargeDistance": 33.685492,
+        "chargeImpacts": 1,
+        "chargeAttempts": 1,
+        "attempts": [
+          937
+        ],
+        "impacts": [
+          1079
+        ]
+      }
+    ]
+  }
+}

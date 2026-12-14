@@ -1,0 +1,14 @@
+✔ M-01: initial charge cooldown is zero and first charge accelerates immediately (53.4763ms)
+✔ M-01: impact sets 5.5s, each later tick decrements once, zero is reached at exactly 165 ticks, then recharge works (278.3029ms)
+✔ M-01: while cooldown is positive, charge order with ready phase and distant target cannot re-accelerate (32.0507ms)
+✔ M-01: braced/blocked impact still sets 5.5s exactly once and extends recovery to 2.2s unchanged (161.0019ms)
+✔ M-01: interrupting a charging lancer enters 0.7s recovery without setting a cooldown (158.9989ms)
+✔ M-01: dead lancer no longer advances its cooldown or starts another charge (221.3259ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1042.2194

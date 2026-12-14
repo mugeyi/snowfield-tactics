@@ -1,0 +1,68 @@
+{
+  "baseline": [
+    "seed991200-apex-player-minimax-enemy",
+    "seed357108-muse070-player-apex-enemy"
+  ],
+  "reference": [
+    {
+      "label": "d2.1-reference-a60",
+      "terminationSource": "cutoff",
+      "actualTick": 1800,
+      "winner": "player",
+      "endReason": "hp-threshold",
+      "hpDisplay": {
+        "player": 4055,
+        "enemy": 2169
+      },
+      "survivors": {
+        "player": 43,
+        "enemy": 20
+      },
+      "decisions": {
+        "player": 50,
+        "enemy": 50
+      },
+      "resultDigest": "35fbf02e1353a2bc5379cd772ee26f889fe58112efcdfdde5870b4a0de3ddf89"
+    },
+    {
+      "label": "seed991200-apex-player-minimax-enemy",
+      "terminationSource": "cutoff",
+      "actualTick": 3600,
+      "winner": "player",
+      "endReason": "hp-threshold",
+      "hpDisplay": {
+        "player": 3481,
+        "enemy": 517
+      },
+      "survivors": {
+        "player": 37,
+        "enemy": 6
+      },
+      "decisions": {
+        "player": 100,
+        "enemy": 100
+      },
+      "resultDigest": "bc49f0452f24723f33c5340619633c63972cdf52632f9b55350b4f11aca11c39"
+    },
+    {
+      "label": "seed357108-muse070-player-apex-enemy",
+      "terminationSource": "cutoff",
+      "actualTick": 1800,
+      "winner": "enemy",
+      "endReason": "hp-threshold",
+      "hpDisplay": {
+        "player": 2410,
+        "enemy": 3029
+      },
+      "survivors": {
+        "player": 27,
+        "enemy": 36
+      },
+      "decisions": {
+        "player": 50,
+        "enemy": 50
+      },
+      "resultDigest": "217675f7f6a3828c02c119adc39ce156b5c763f3ea8aa9b1d55d8bcebcd973bc"
+    }
+  ]
+}
