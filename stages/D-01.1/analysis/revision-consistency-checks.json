@@ -1,11 +1,14 @@
 {
-  "schema": "d011-revision-consistency/1",
+  "schema": "d011-revision-consistency/2-errata",
   "baselineCommit": "46d06f886f5e16d002234274332a2b5a6a65903d",
-  "note": "Expected reference values are test assertions only, never inputs to analysis output. See REVIEW_REVISION.md for manifest verification result.",
+  "errataBase": "b99996ba38a77da45553b012c17aa75af6fd3e9e",
+  "note": "Expected reference values are test assertions only, never inputs to analysis output. Previous21 checks retained; E0–E3 added for errata. Manifest verification is separate via make_manifest --verify.",
   "summary": {
-    "totalChecks": 21,
-    "passed": 21,
-    "failed": []
+    "totalChecks": 25,
+    "passed": 25,
+    "failed": [],
+    "originalChecks": 21,
+    "addedChecks": 4
   },
   "checks": [
     {
@@ -362,6 +365,86 @@
       "detail": {
         "docBad": [],
         "chartBad": []
+      }
+    },
+    {
+      "id": "E0",
+      "description": "all pre-existing research statistics JSON files except the allowed validation record remain byte-identical to errata base b99996b",
+      "pass": true,
+      "detail": {
+        "comparedFiles": [
+          "stages/D-01.1/analysis/behavior-parity.json",
+          "stages/D-01.1/analysis/command-summary.json",
+          "stages/D-01.1/analysis/confounding-sensitivity.json",
+          "stages/D-01.1/analysis/latency-summary.json",
+          "stages/D-01.1/analysis/position-summary.json",
+          "stages/D-01.1/analysis/window-summary.json"
+        ],
+        "changed": [],
+        "windowSummarySha256": "95c781c97dc87d9f17732e8428e9aa38efaef470c6d89a57ef8370c2f5e2bbea"
+      }
+    },
+    {
+      "id": "E1",
+      "description": "window-latency-summary.csv all 24 rows: complete keys/denominators and every applicable numeric field equals window-summary.json",
+      "pass": true,
+      "detail": {
+        "rows": 24,
+        "uniqueKeys": 24,
+        "completedPairs": {
+          "A": {
+            "all": 38419,
+            "apex": 14637,
+            "minimax": 13389,
+            "muse": 10393
+          },
+          "B": {
+            "all": 49811,
+            "apex": 23412,
+            "minimax": 14590,
+            "muse": 11809
+          }
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "id": "E2",
+      "description": "batch-synchronization.csv all 144 rows/72 tick rows: union header, exact applicable fields vs JSON, tick-specific fields complete and separate",
+      "pass": true,
+      "detail": {
+        "rows": 144,
+        "continuousRows": 72,
+        "tickRows": 72,
+        "uniqueKeys": 144,
+        "tickSpecificPresentInHeader": true,
+        "referenceB_L3_all_T1": {
+          "n": 1901,
+          "continuousGe0_6sCount": 159,
+          "tickGe18Count": 175,
+          "continuousShare": "0.08364",
+          "tickShare": "0.092057"
+        },
+        "mismatches": []
+      }
+    },
+    {
+      "id": "E3",
+      "description": "design wording has exact data-derived P95/max, Muse-only P95, and both denominators for 17,587 with no numerator/denominator mixing",
+      "pass": true,
+      "detail": {
+        "p95All": 0.740993,
+        "maxAll": 1.05,
+        "p95Muse": 1.05,
+        "triple": 17587,
+        "withPrevious": 49811,
+        "allEvents": 51611,
+        "pctPrev": "35.31%",
+        "pctAll": "34.08%",
+        "e3Missing": [],
+        "repeatedTripleLines": 3,
+        "repeatedTripleBad": 0,
+        "repeatedMuseP95": 3
       }
     }
   ]

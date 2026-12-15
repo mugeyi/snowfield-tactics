@@ -177,7 +177,86 @@ const svgBatch=readText('figures/batch-synchronization.svg'); for (const p of [w
 const svgDist=readText('figures/command-distance-distribution.svg'); if(!svgDist.includes('n=51611'))chartBad.push('distance n');
 check('11', 'CSV/JSON/Markdown and SVG charts agree on key revised numbers (and no stale wrong statements)', docBad.length===0 && chartBad.length===0 && fs.existsSync(path.join(ANALYSIS,'window-summary.json')) && docBad.length+chartBad.length<100, { docBad, chartBad });
 
-const out = { schema:'d011-revision-consistency/1', baselineCommit:BASE, note:'Expected reference values are test assertions only, never inputs to analysis output. See REVIEW_REVISION.md for manifest verification result.', summary:{ totalChecks:checks.length, passed:checks.filter((c)=>c.pass).length, failed:checks.filter((c)=>!c.pass).map((c)=>c.id) }, checks };
+// ---- Pre-closure errata E1–E3: row-wise CSV checks, not string-presence only.
+const ERRATA_BASE='b99996ba38a77da45553b012c17aa75af6fd3e9e';
+const priorJsonPaths=execFileSync('git',['-C',REPO,'ls-tree','-r','--name-only',ERRATA_BASE,'--','stages/D-01.1/analysis'],{encoding:'utf8'}).trim().split(/\r?\n/).filter((p)=>p.endsWith('.json')&&path.basename(p)!=='revision-consistency-checks.json');
+const priorJsonChanged=[];
+for(const p of priorJsonPaths){const baseBytes=execFileSync('git',['-C',REPO,'show',ERRATA_BASE+':'+p]);const currentBytes=fs.readFileSync(path.join(REPO,p));if(!baseBytes.equals(currentBytes))priorJsonChanged.push(p);}
+check('E0', 'all pre-existing research statistics JSON files except the allowed validation record remain byte-identical to errata base b99996b', priorJsonPaths.length>=6 && priorJsonChanged.length===0, { comparedFiles:priorJsonPaths, changed:priorJsonChanged, windowSummarySha256:sha(fs.readFileSync(path.join(ANALYSIS,'window-summary.json'))) });
+const wl = objects(fs.readFileSync(path.join(ANALYSIS,'window-latency-summary.csv'),'utf8'));
+const expectedWindowAgents = { all:null, apex:'apex', minimax:'minimax', muse:'muse' };
+const expectedPairs = { A:{all:38419,apex:14637,minimax:13389,muse:10393}, B:{all:49811,apex:23412,minimax:14590,muse:11809} };
+const wlBad = [];
+const wlKey = new Set();
+for (const row of wl) {
+  const key = [row.window,row.agent,row.model].join('|'); wlKey.add(key);
+  const w = win.windows[row.window], scope = expectedWindowAgents[row.agent];
+  if (!w || !scope && row.agent !== 'all' || !['T1','T2','T3'].includes(row.model)) { wlBad.push([key,'bad key']); continue; }
+  const d = row.agent === 'all' ? w.delay[row.model] : w.byAgent[row.agent].delay[row.model];
+  const ps = row.agent === 'all' ? w.pending : w.byAgent[row.agent].pending;
+  const p = ps[row.model];
+  if (row.completedPairs === '' || Number(row.completedPairs) !== expectedPairs[row.window][row.agent] || Number(row.completedPairs) !== ps.pairs) wlBad.push([key,'completedPairs',row.completedPairs,expectedPairs[row.window][row.agent],ps.pairs]);
+  const pairsForMap = {
+    n:[row.n,d.continuous.n], distanceMean:[row.distanceMean,Math.round((row.agent === 'all' ? w.meanIssueDistanceMeters : w.byAgent[row.agent].meanDistance)*1e6)/1e6],
+    continuousMeanSec:[row.continuousMeanSec,d.continuous.mean], medianSec:[row.medianSec,d.continuous.median], p90Sec:[row.p90Sec,d.continuous.p90], p95Sec:[row.p95Sec,d.continuous.p95], maxSec:[row.maxSec,d.continuous.max],
+    zeroShare:[row.zeroShare,d.continuous.zeroShare], ge1_2sShare:[row.ge1_2sShare,d.continuous.ge1_2sShare],
+    tickMean:[row.tickMean,d.tick.mean], tickMedian:[row.tickMedian,d.tick.median], tickP90:[row.tickP90,d.tick.p90], tickP95:[row.tickP95,d.tick.p95], tickMax:[row.tickMax,d.tick.max],
+    previousPending:[row.previousPending,p.pending], previousPendingShare:[row.previousPendingShare,p.pendingShare], previousPendingTick:[row.previousPendingTick,p.pendingTick], previousPendingTickShare:[row.previousPendingTickShare,p.pendingTickShare],
+    overtake:[row.overtake,p.overtake], overtakeTick:[row.overtakeTick,p.overtakeTick], maxPendingDepth:[row.maxPendingDepth,p.maxPendingDepth], atLeastTwoEarlier:[row.atLeastTwoEarlier,p.atLeastTwoEarlier],
+  };
+  for (const [field,[raw,expected]] of Object.entries(pairsForMap)) {
+    if (raw === '' || raw === undefined || !Number.isFinite(Number(raw)) || !Number.isFinite(Number(expected)) || Math.abs(Number(raw)-Number(expected)) > 1e-9) wlBad.push([key,field,raw,expected]);
+  }
+}
+for (const wn of ['A','B']) for (const agent of ['all','apex','minimax','muse']) {
+  const models = wl.filter((r) => r.window === wn && r.agent === agent);
+  if (models.length !== 3 || new Set(models.map((r) => r.model)).size !== 3 || new Set(models.map((r) => r.completedPairs)).size !== 1) wlBad.push([wn,agent,'model/denominator set']);
+}
+check('E1', 'window-latency-summary.csv all 24 rows: complete keys/denominators and every applicable numeric field equals window-summary.json', wl.length===24 && wlKey.size===24 && wlBad.length===0, { rows:wl.length, uniqueKeys:wlKey.size, completedPairs:Object.fromEntries(['A','B'].map((wn)=>[wn,Object.fromEntries(['all','apex','minimax','muse'].map((a)=>[a,Number(wl.find((r)=>r.window===wn&&r.agent===a).completedPairs)]))])), mismatches:wlBad.slice(0,20) });
+
+const bc = objects(fs.readFileSync(path.join(ANALYSIS,'batch-synchronization.csv'),'utf8'));
+const continuousKeys = ['n','mean','median','p10','p25','p75','p90','p95','min','max','sum','zeroShare','ge0_3sShare','ge0_6sShare','ge1_2sShare'];
+const tickKeys = ['n','mean','median','p10','p25','p75','p90','p95','min','max','sum','zeroShare','ge9ticksShare','ge18ticksShare','ge36ticksShare'];
+const bcBad = []; const bcKey = new Set(); let tickRows = 0, continuousRows = 0;
+for (const row of bc) {
+  const key = [row.window,row.layer,row.agent,row.model,row.spreadKind].join('|'); bcKey.add(key);
+  const w = win.windows[row.window], layer = w && w.batch.layers[row.layer];
+  if (!layer || !['T1','T2','T3'].includes(row.model) || !['all','apex','minimax','muse'].includes(row.agent) || !['continuousSeconds','tickSpread'].includes(row.spreadKind)) { bcBad.push([key,'bad key']); continue; }
+  const x = row.agent === 'all' ? layer : layer.byAgent[row.agent]; const src = x.metrics[row.model][row.spreadKind];
+  const applicable = row.spreadKind === 'continuousSeconds' ? continuousKeys : tickKeys;
+  const inapplicable = row.spreadKind === 'continuousSeconds' ? ['ge9ticksShare','ge18ticksShare','ge36ticksShare'] : ['ge0_3sShare','ge0_6sShare','ge1_2sShare'];
+  for (const field of applicable) {
+    const raw = row[field], expected = src[field];
+    if (raw === '' || raw === undefined || !Number.isFinite(Number(raw)) || !Number.isFinite(Number(expected)) || Math.abs(Number(raw)-Number(expected)) > 1e-9) bcBad.push([key,field,raw,expected]);
+  }
+  for (const field of inapplicable) if (row[field] !== '') bcBad.push([key,field,'should be blank',row[field]]);
+  if (row.spreadKind === 'tickSpread') { tickRows++; if (row.ge9ticksShare === '' || row.ge18ticksShare === '' || row.ge36ticksShare === '') bcBad.push([key,'missing dedicated tick field']); }
+  else continuousRows++;
+}
+const refCont = bc.find((r)=>r.window==='B'&&r.layer==='L3'&&r.agent==='all'&&r.model==='T1'&&r.spreadKind==='continuousSeconds');
+const refTick = bc.find((r)=>r.window==='B'&&r.layer==='L3'&&r.agent==='all'&&r.model==='T1'&&r.spreadKind==='tickSpread');
+const refContCount = Math.round(Number(refCont?.ge0_6sShare)*Number(refCont?.n));
+const refTickCount = Math.round(Number(refTick?.ge18ticksShare)*Number(refTick?.n));
+check('E2', 'batch-synchronization.csv all 144 rows/72 tick rows: union header, exact applicable fields vs JSON, tick-specific fields complete and separate', bc.length===144 && tickRows===72 && continuousRows===72 && bcKey.size===144 && bcBad.length===0 && refCont.n==='1901' && refTick.n==='1901' && refContCount===159 && refTickCount===175 && Number(refTick.ge18ticksShare)!==Number(refCont.ge0_6sShare) && tickKeys.every((k)=>Object.prototype.hasOwnProperty.call(bc[0],k) || bc.some((r)=>Object.prototype.hasOwnProperty.call(r,k))), { rows:bc.length, continuousRows, tickRows, uniqueKeys:bcKey.size, tickSpecificPresentInHeader:['ge9ticksShare','ge18ticksShare','ge36ticksShare'].every((k)=>Object.prototype.hasOwnProperty.call(refTick,k)), referenceB_L3_all_T1:{n:Number(refCont.n),continuousGe0_6sCount:refContCount,tickGe18Count:refTickCount,continuousShare:refCont.ge0_6sShare,tickShare:refTick.ge18ticksShare}, mismatches:bcBad.slice(0,20) });
+
+const designLines = readText('DESIGN_RECOMMENDATIONS.md').split(/\r?\n/);
+const designMain = designLines.find((l) => l.startsWith('- **T2/T3静态负担大')) || '';
+const p95All = win.windows.B.batch.layers.L3.metrics.T1.continuousSeconds.p95;
+const maxAll = win.windows.B.batch.layers.L3.metrics.T1.continuousSeconds.max;
+const p95Muse = win.windows.B.batch.layers.L3.byAgent.muse.metrics.T1.continuousSeconds.p95;
+const triple = win.windows.B.pending.T3.atLeastTwoEarlier;
+const withPrevious = win.windows.B.pending.pairs;
+const allEvents = win.windows.B.counts.unitRecipientEvents;
+const pctPrev = (triple/withPrevious*100).toFixed(2)+'%';
+const pctAll = (triple/allEvents*100).toFixed(2)+'%';
+const e3Tokens = [`P95=${p95All.toFixed(6)}s`, `最大值=${maxAll.toFixed(6)}s`, `Muse单独统计的P95=${p95Muse.toFixed(6)}s`, `17,587`, '49,811', pctPrev, '51,611', pctAll, '35.31%'.replace('35.31%',percentText(triple/withPrevious)), '34.08%'.replace('34.08%',percentText(triple/allEvents))];
+const e3Missing = e3Tokens.filter((t)=>!designMain.includes(t));
+const repeatedTripleLines = designLines.filter((l)=>l.includes('17,587'));
+const repeatedTripleBad = repeatedTripleLines.filter((l)=>!l.includes('49,811')||!l.includes(pctPrev)||!l.includes('51,611')||!l.includes(pctAll));
+const repeatedMuseP95 = designLines.filter((l)=>l.includes('Muse')&&l.includes('P95')&&l.includes('1.050000'));
+check('E3', 'design wording has exact data-derived P95/max, Muse-only P95, and both denominators for 17,587 with no numerator/denominator mixing', e3Missing.length===0 && repeatedTripleBad.length===0 && repeatedMuseP95.length>=3 && designMain.includes('连续秒T1') && designMain.includes('P95=0.740993s'), { p95All,maxAll,p95Muse,triple,withPrevious,allEvents,pctPrev,pctAll,e3Missing,repeatedTripleLines:repeatedTripleLines.length,repeatedTripleBad:repeatedTripleBad.length,repeatedMuseP95:repeatedMuseP95.length });
+
+const out = { schema:'d011-revision-consistency/2-errata', baselineCommit:BASE, errataBase:'b99996ba38a77da45553b012c17aa75af6fd3e9e', note:'Expected reference values are test assertions only, never inputs to analysis output. Previous21 checks retained; E0–E3 added for errata. Manifest verification is separate via make_manifest --verify.', summary:{ totalChecks:checks.length, passed:checks.filter((c)=>c.pass).length, failed:checks.filter((c)=>!c.pass).map((c)=>c.id), originalChecks:21, addedChecks:4 }, checks };
 fs.writeFileSync(path.join(ANALYSIS,'revision-consistency-checks.json'), JSON.stringify(out,null,2)+'\n');
 console.log(JSON.stringify({ passed:out.summary.passed,total:out.summary.totalChecks,failed:out.summary.failed, checks: checks.map((c)=>({id:c.id,pass:c.pass})) },null,2));
 if(out.summary.failed.length) process.exitCode=1;

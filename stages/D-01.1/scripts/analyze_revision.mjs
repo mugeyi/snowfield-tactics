@@ -459,15 +459,23 @@ for (const [wn, w] of [['A', wA], ['B', wB]]) for (const layer of ['L1','L2','L3
     for (const mm of MODELS) for (const kind of ['continuousSeconds', 'tickSpread']) batchCsv.push({ window: wn, layer, agent: scope, model: mm.id, spreadKind: kind, ...x.metrics[mm.id][kind] });
   }
 }
-writeCsv(path.join(ANALYSIS, 'batch-synchronization.csv'), Object.keys(batchCsv[0]), batchCsv);
+// Header is the union of ALL row keys: continuous rows carry ge0_3sShare/
+// ge0_6sShare/ge1_2sShare, while the separate tick rows carry
+// ge9ticksShare/ge18ticksShare/ge36ticksShare. Never derive the header from
+// only the first continuous row.
+const batchHeaders = [...new Set(batchCsv.flatMap((row) => Object.keys(row)))];
+writeCsv(path.join(ANALYSIS, 'batch-synchronization.csv'), batchHeaders, batchCsv);
 const windowCsv = [];
 for (const [wn, w] of [['A', wA], ['B', wB]]) {
   for (const scope of ['all', ...AGENTS]) for (const mm of MODELS) {
     const d = scope === 'all' ? w.delay[mm.id] : w.byAgent[scope].delay[mm.id];
-    const p = scope === 'all' ? w.pending[mm.id] : w.byAgent[scope].pending[mm.id];
+    // pending.pairs is the window+agent-scope denominator, not a per-model
+    // property. All T1/T2/T3 rows for the same window+scope must share it.
+    const pendingScope = scope === 'all' ? w.pending : w.byAgent[scope].pending;
+    const p = pendingScope[mm.id];
     windowCsv.push({ window: wn, agent: scope, model: mm.id, n: d.continuous.n, distanceMean: null, continuousMeanSec: d.continuous.mean, medianSec: d.continuous.median, p90Sec: d.continuous.p90, p95Sec: d.continuous.p95, maxSec: d.continuous.max, zeroShare: d.continuous.zeroShare, ge1_2sShare: d.continuous.ge1_2sShare,
       tickMean: d.tick.mean, tickMedian: d.tick.median, tickP90: d.tick.p90, tickP95: d.tick.p95, tickMax: d.tick.max,
-      completedPairs: p.pairs, previousPending: p.pending, previousPendingShare: p.pendingShare, previousPendingTick: p.pendingTick, previousPendingTickShare: p.pendingTickShare,
+      completedPairs: pendingScope.pairs, previousPending: p.pending, previousPendingShare: p.pendingShare, previousPendingTick: p.pendingTick, previousPendingTickShare: p.pendingTickShare,
       overtake: p.overtake, overtakeTick: p.overtakeTick, maxPendingDepth: p.maxPendingDepth, atLeastTwoEarlier: p.atLeastTwoEarlier });
   }
 }

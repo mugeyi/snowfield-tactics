@@ -85,7 +85,7 @@
 
 新增`scripts/verify_revision.mjs`仅读raw/derived/文档/图表及git父提交，不写raw。它把评审参考值只作为**assertion**，不是分析生成输入；`analyze_revision.mjs`计算自原始telemetry/receipts。初次修复了检查脚本自身假设（target previous count实际203，不强行243；参考仅展示三位小数的数值按舍入比较），这些不是重算结果差异。
 
-最终`analysis/revision-consistency-checks.json`：**21/21通过，0失败**。覆盖：①85受保护原文件SHA-256/Git diff一致（原manifest147存在）；②18+18原始JSON原生终局、18telemetry/18samples/4轨迹、9对换边完整；③raw accepted7728=unit6371+commander1357=runtime sum；raw recipients52968=(普通51611+commander1357)；event became effective51611、overwrite0；④前后两套动作分组各49,811、两套interval分母分别配对、9动作参考全部；⑤完整间隔min1.2、mean1.967156/P954.8/max49.2，首条null不转0；⑥模型连续/tick均值一致；⑦A/B边界counts与参考，tick1800有36活样本；⑧L1/L2/L3 counts/mean/P95/max/byAgent及Muse样例全；⑨repeat/pending分类、各策略贡献、每场等权、去Apex/仅MM/去2长局、>120秒全部A；⑩顶层priority=0、targetpriority1254；⑪active proxy1660/1564；⑫文档/JSON/CSV/SVG关键数值一致。逐项detail在JSON。
+评审批次2时`analysis/revision-consistency-checks.json`为**21/21通过，0失败**（结项前资料勘误保留全部21项并新增E0–E3检查，当前为25/25；见[ERRATA.md](ERRATA.md)）。覆盖：①85受保护原文件SHA-256/Git diff一致（原manifest147存在）；②18+18原始JSON原生终局、18telemetry/18samples/4轨迹、9对换边完整；③raw accepted7728=unit6371+commander1357=runtime sum；raw recipients52968=(普通51611+commander1357)；event became effective51611、overwrite0；④前后两套动作分组各49,811、两套interval分母分别配对、9动作参考全部；⑤完整间隔min1.2、mean1.967156/P954.8/max49.2，首条null不转0；⑥模型连续/tick均值一致；⑦A/B边界counts与参考，tick1800有36活样本；⑧L1/L2/L3 counts/mean/P95/max/byAgent及Muse样例全；⑨repeat/pending分类、各策略贡献、每场等权、去Apex/仅MM/去2长局、>120秒全部A；⑩顶层priority=0、targetpriority1254；⑪active proxy1660/1564；⑫文档/JSON/CSV/SVG关键数值一致。逐项detail在JSON。
 
 `make_manifest.mjs`重新生成时排除自身；最终条目数/哈希校验见交付消息（原147项已由git父提交保留，新清单替代工作树但保留差异历史）。清单`--verify`无缺失、无多余、无hash mismatch。**未运行正式npm test、run_experiments或任何浏览器/模拟；原日志保持原字节。**
 
