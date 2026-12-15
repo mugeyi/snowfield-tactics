@@ -1,10 +1,18 @@
 # 《雪原兵符》Snowfield Tactics｜项目交接与长期管理
 
-**交接节点　2026 年 12 月 15 日（北京时间）｜D2.2 正式发布，独立发布复核通过**
+**2026 年 12 月 15 日（北京时间）｜D-01.1 主帅指挥价值诊断结项，三项勘误独立复核通过**
 
-当前可用版本为 [D2.2 稳定标签][tag]，对应 [发布提交][release]。M-01、M-02 均已关闭。**停在 D2.2，未启动 D2.3，也没有授权下一项研究或开发。** 下一项产品决策建议讨论 D-01 主帅的指挥价值。
+负责人已批准 D-01.1 研究结项，并明确 **D-01.2 暂不启动**。本轮只办理管理文档归档。正式游戏沿用 [D2.2][tag] 的即时传令规则。研究成果保留在[勘误提交][final]，没有合入正式分支，没有改变规则、评测器或协议。D-01 整体仍开放。
 
-本稿由独立评审 AI 编写，供新的项目管理与独立评审对话直接接手。正文记载交接时点的事实和决策。未来如有新提交，按实际提交、标签、后续验收和负责人最新决定更新判断。本文不授予仓库写入、运行实验或发布权限。
+| 接手时先看 | 结论 |
+|---|---|
+| 正式版本 | D2.2，规则 `d2.2-m02`，评测器 `snowfield-tick-exact` v1.2.0，Agent V1/V2。M-01、M-02 已关闭 |
+| 归档前 [main][beforearchive] | `8d404b942477f92b743a185b03ffa3c9c7413387`，仅比 D2.2 发布多一次管理归档 |
+| 研究分支 | `research/d01-commander-diagnostics`，复核时为 `8149b4be148e67e8c4272bf4b7435cdcded4338d` |
+| 独立意见 | 保留即时规则。T1 仅作候选，暂缓 T2/T3。静态投影无法确定胜率、实际协同损失或引入机制的必要性 |
+| 停止位置 | 本稿记载归档前的事实。归档后核验远端管理提交并停止。没有合并研究分支、打标、发布、实施原型或继续研究的授权 |
+
+本稿由独立评审 AI 编写，可单独用于接手。第 1 至 6 节保留现行管理约定、正式规则和历史证据。第 7 至 9 节记录本次研究、复核及负责人决定。后续以实际 GitHub 提交、标签、证据和负责人最新决定为准。
 
 ## 1. 接手方式与职责
 
@@ -13,10 +21,11 @@
 3. 独立评审 AI 负责设计、路线、项目管理、独立复核和起草开发指令。默认只读，可查看相关提交、源码、日志、数据、公开静态文件和部署记录，并做离线统计、哈希复算或静态分析。未经明确授权，不改项目文件、分支或 PR，不运行游戏、测试、实验或联赛，不启动开发任务，不联系开发 AI，不后台监控。本项目与《将弈》独立，代码、方案、编号和结论分开管理。
 4. 开发 AI 负责编码、运行和测试、证据归档、提交及推送。开发完成可推独立分支供审阅。独立评审通过且负责人批准后，才可合并 `main`、创建正式附注标签并发布。禁止强推、覆盖或移动历史标签。发布后由独立评审核实远程状态。
 5. 每次指令列明目标、完整基点、范围、保护项、验证、证据及停止位置。优先做能回答问题的最小对照，具体实现交给开发方。评审从完整 SHA 和相关证据入手，分别说明独立核实、既有运行记录、推断和未验证范围，给出通过、部分通过、需补充验证或暂不通过的结论。只有关键证据在仓库中确实缺失时才索取最小补充材料，大型附件可汇总成一个 ZIP。
+6. 控制对话长度。优先提供结论、证据链接和待决策项。独立评审或归档核验完成后，按上下文余量主动提供精简的换窗说明。
 
 ## 2. 发布记录与身份
 
-[在线游戏][play]由 GitHub Pages 提供，源目录为 `main` 的 `docs/`。下表固定本次复核时点，便于以后区分正式版本与管理归档。
+[在线游戏][play]由 GitHub Pages 提供，源目录为 `main` 的 `docs/`。下表记录 D2.2 发布复核时点，便于以后区分正式版本与管理归档。
 
 | 节点 | 提交或对象 |
 |---|---|
@@ -42,7 +51,7 @@
 
 D2.2 标签回答“发布了哪个提交”，D2.1 来源标签回答“这次修复基于哪个稳定版本”。管理文档归档不改变这两项。实际规则行为变化要独立更新规则与引擎身份，另行判断是否需要改变评测器版本、协议或结果格式。不同规则的统计分开保存，跨版本的 `resultDigest` 变化也可能来自身份或输入差异。
 
-[发布源码摘要][hashes]按 LF 统一换行后计算 SHA-256。本次独立复算下列五项均相符。
+[发布源码摘要][hashes]按 LF 统一换行后计算 SHA-256。D2.2 发布复核已独立复算下列五项，均相符。
 
 | 文件 | SHA-256 |
 |---|---|
@@ -53,6 +62,8 @@ D2.2 标签回答“发布了哪个提交”，D2.1 来源标签回答“这次�
 | `docs/assets/review-rules-compat.js` | `9bb3474c18c8d5c580d96f6509f41eb7d5d571b0c34a49a44c20d075e1f52522` |
 
 ## 3. D2.2 的裁决与证据
+
+本节沿用 D2.2 发布复核的记录。D-01.1 期间没有重新运行这些测试，也没有重新核验线上部署。
 
 ### M-02 已关闭
 
@@ -136,7 +147,7 @@ D2.2 标签回答“发布了哪个提交”，D2.1 来源标签回答“这次�
 
 **已经决定保留的内容。** 保留五兵种、原生 240 秒收局和现有正式策略。D1 未引入强制进攻、残局战旗或安全区收缩。快速评测与原生口径并存，最终竞技赛制未定。规则改动需要独立的玩法理由，不因固定阵容中单一策略领先就直接削弱它。主动认输、独立目标模式、可选观战加速均只是候选。
 
-完整登记以 [ISSUES.md][issues] 为准。请区分已经关闭、历史更正、部分缓解与尚待产品决策的事项。
+[ISSUES.md][issues] 记录正式发布时的状态。D-01 的研究进度以后续负责人决定和本稿第 7 至 9 节为准。请区分已经关闭、历史更正、部分缓解与尚待产品决策的事项。
 
 | 编号 | 交接状态与后续判断 |
 |---|---|
@@ -147,36 +158,141 @@ D2.2 标签回答“发布了哪个提交”，D2.1 来源标签回答“这次�
 | E-01、E-02、E-03 | 旧正式评测入口已替换。当前有 44 项本地测试记录，仍缺完整测试 CI。Pages 构建成功不等于 CI 跑过全套测试。归档和标签已补强，历史缺口照实保留 |
 | E-04、E-05、E-06 | 双引擎仍需同步。策略执行限可信代码，异步和隔离能力有限。内置策略、默认对手与指南有版本漂移风险 |
 | E-07、E-08、E-09 | 两套时间口径待产品决策。网页本地战录仅留 6 场，历史原始数据有缺口。Apex 3.2.0 / 4.0.0 报告身份已澄清，继续分开引用 |
-| D-01 | 主帅位置与指挥权没有绑定，建议优先讨论指挥价值，目前无研究或实施授权 |
+| D-01 | 正式规则下主帅位置与指挥权没有绑定。D-01.1 诊断已结项，D-01 整体仍开放，D-01.2 暂不启动 |
 | D-02、D-03 | AI 自选建军、人类六种意图军令与 Agent 能力差异，均待研究 |
 | D-04、D-05 | 低交战平局和赛制区分、难度梯度、目标型单人玩法、观赛体验，均待决策 |
 
-### 下一项建议，尚待负责人决定
+## 7. D-01.1 诊断研究与第二次独立评审
 
-建议先讨论 D-01。核心问题是主帅在何种情况下值得靠近前线，留在后方能保住什么，又会失去什么。先界定希望玩家作出的选择，再决定是否需要新机制。指挥半径、士气、额外增益都没有定案。若获研究授权，应同时考虑现有规则可否形成选择、双方反制与可读性、人工与 Agent 的操作负担、确定性及旧策略兼容成本。研究和实现分别决策。
+### 7.1 研究问题与证据链
 
-M-03 可独立安排，M-04 需先明确语义。两项均不构成进入设计讨论的前置条件。不得把这份候选顺序解释为已经启动 D2.3。
+主帅定位为统帅兼武将。研究关注前移能否换取响应优势、留后能否依靠预判保持指挥效率，以及分兵时有多少同步代价。应保留不同站位的可行性，不能根据某个策略的强弱倒推规则。
 
-## 7. 交接归档与停止位置
+| 节点 | 固定提交 | 结论 |
+|---|---|---|
+| [初次研究][initial] | `46d06f886f5e16d002234274332a2b5a6a65903d` | 首评部分通过，负责人批准离线修订 |
+| [修订研究][second] | `b99996ba38a77da45553b012c17aa75af6fd3e9e` | R1 至 R4 均通过。第二次独立评审建议结项，提出三处非阻塞勘误 |
+| [结项勘误][final] | `8149b4be148e67e8c4272bf4b7435cdcded4338d` | 负责人已批准结项。E1 至 E3 独立复核通过，进入管理归档 |
 
-按[管理规范][management]，重大节点由独立评审重新提供一份可单独使用的完整交接稿。负责人转交并授权开发 AI 归档，开发方先检查敏感信息和旧快照完整性。如有疑问，暂停归档并报告，不擅自改写结论。
+[研究证据目录][study]中的阶段说明、首次修订记录和勘误记录分别反映开发方交付时点。文中的“等待复核”已由后续独立评审更新。正式分支的 D2.2 问题登记早于本次研究。双方均不得将这些时间差理解为额外授权。
 
-- 发布提交中的 `management/CURRENT_HANDOVER.md` 仍为 D2.1。其内容与 `management/history/2026-12-15-D2.1.md` 的 Git blob 相同，旧稿 SHA-256 为 `60467db608fa242417f8564b9d9ef315baff9bd38b648f1d55aa84c43e3cadc3`。保留原历史文件。
-- 本稿归档时，按附件原始字节同时更新 `management/CURRENT_HANDOVER.md` 并新增 `management/history/2026-12-15-D2.2.md`。在 `management/README.md` 追加节点、日期、来源、作者、字节数、SHA-256 及核验结果。正文、标点、链接和换行均保持原样，核对附件与两份副本的字节数和 SHA-256。
-- 管理归档单独提交，范围仅上述三份管理文件。若已获推送授权，回报提交和远端结果后停止。不移动发布标签，不刷新阶段清单，不更改规则、评测器或策略，不自动开展下一阶段。
+三套策略为 Apex 4.0.0、MiniMax 2.0.0、Muse 0.7.1。标准阵容、种子 993100 至 993102、两两换边，共 9 组、18 场原生对局，另有同配置 18 场未插桩对照。对照不增加独立样本量。九类结果字段逐场一致。首次评审已核验 36 份结果摘要、18 组引擎哈希归一后的摘要及一组完整换边的固定轨迹。本次核对其对应原始文件未变，沿用该结论。
 
-**最终交接状态　D2.2 已发布并通过独立复核。本稿待管理归档，下一阶段待负责人决定。**
+T1 的理论传令时间为 `min(1.05, max(0, d − 15) × 0.015)` 秒。d 是发令时主帅到实际接令单位的平面距离，单位为米。T2、T3 分别乘二和乘三。逐单位先计算时间，再按 `Math.round(T × 30)` 换算成 tick。连续时间与取整后的传令时差分别统计。所有结果均由原有即时轨迹静态投影得到。
 
-## 8. 快速查阅
+### 7.2 已通过的四项复核
 
-- [仓库][repo] · [在线游戏][play] · [发布提交][release] · [稳定标签][tag] · [Pages 部署][pages]
-- [稳定基线][stable] · [问题登记][issues] · [D2.2 发布说明][notes] · [证据目录][index] · [发布清单][manifest]
-- [评测器][ev] · [规则身份][identity] · [Agent 协议][protocol] · [网页兼容模块][compat]
-- [A/B/C/D1 归档][early] · [D2.1 发布说明][d21] · [上一版交接原文][previous] · [管理规范][management]
+以下数值及原始证据复算沿用第二次独立评审。其时已逐项复算 160 份清单文件，原清单 SHA-256 为 `d8e0d673254c8053a0ca3c4115e0260e9e69b00c7e29c59038b409d88ed6e3ba`。
+
+**R1　通过。** 对每场、每侧、每个普通单位重建外部命令序列。依据发令坐标核对二维距离，按实际接令者比对 51,611 行距离、动作、目标、状态变化和间隔。1,800 条首令独立，4,364 次相邻动作变化。91 条无新单位目标的 volley 已与旧目标分开。公开口径重复 1,479 次，其中 312 次改写 home。严格重复 635 次，其中 58 次改写 home。重复不能直接视作可删除的冗余。
+
+按前令和按后令各覆盖 49,811 对，连续与取整后未达计数分动作核对一致。以 charge 为前令，T2 到下一令发出时仍未达的有 36/1,132，即 3.18%。以 charge 为后令，发出时前令仍未达的有 325/1,391，即 23.36%。这两个比例回答不同的问题。间隔最小 1.2 秒、均值 1.967156 秒、P95 为 4.8 秒。全局尾记录中 1,306 个单位终局前死亡，15 个在终局 tick 死亡，479 个存活至终局。动作表 9 行、兵种表 5 行均已恢复。
+
+**R2　通过。** L1 表示同条命令涉及至少两名普通单位，L2 表示同侧同决策至少两条普通单位命令，L3 表示同侧同决策覆盖至少两个普通兵种。主帅自身命令排除。层级有交叉。用两窗、三层、全体及三个策略、三个模型、连续和 tick 两种口径独立重算 144 组分布，均与 [窗口 JSON](https://github.com/mugeyi/snowfield-tactics/blob/b99996ba38a77da45553b012c17aa75af6fd3e9e/stages/D-01.1/analysis/window-summary.json) 一致。
+
+| 全局 T1 | 批数 | 平均时差 | P95 | 最大 |
+|---|---:|---:|---:|---:|
+| L1 | 6,055 | 0.067838 秒 | 0.139457 秒 | 0.444337 秒 |
+| L2 | 1,930 | 0.306515 秒 | 0.740601 秒 | 1.050000 秒 |
+| L3 | 1,901 | 0.309994 秒 | 0.740993 秒 | 1.050000 秒 |
+
+**R3　通过。** A 窗按整数 tick 1 至 1,800 统计，含第 1,800 tick 的 36 个样本。B 窗到各自原生终局。A 是同一场对局的行为窗口。A 的位移仅可用采样折线近似，B 有逐 tick 累计值。下表未达比例以各窗内完成的相邻对为分母，采用连续时间。
+
+| 项目 | A 前 1,800 tick | B 原生全局 |
+|---|---:|---:|
+| 活主帅位置样本 | 4,356 | 7,333 |
+| 14 米内无亲卫的样本占比 | 47.08% | 54.06% |
+| 普通军令 / 主帅自身命令 | 4,740 / 658 | 6,371 / 1,357 |
+| 普通单位接令 / 完成相邻对 | 40,219 / 38,419 | 51,611 / 49,811 |
+| 主帅受伤 / 发生分担的对局侧数 | 8 / 3 | 16 / 12 |
+| T1 平均绝对等待 | 0.439401 秒 | 0.504546 秒 |
+| T2 前令未达 | 12,577，32.74% | 21,186，42.53% |
+| T3 前令未达 | 15,510，40.37% | 24,275，48.73% |
+
+此前指令误写为 3 场时间裁决。D-01.1 原始结果只有 2 场时间裁决，均为 MiniMax 在 player 侧对 Apex，种子 993100、993102，tick 7201。其余 15 场普通部队覆没、1 场主帅阵亡。开发方按实排除 2 场正确。剩余 16 场、36,775 对的 T2/T3 比例为 30.65% / 38.00%。超过 120 秒的 5,252 次接令全部来自 Apex。
+
+**R4　通过。** [命令路径审阅](https://github.com/mugeyi/snowfield-tactics/blob/b99996ba38a77da45553b012c17aa75af6fd3e9e/stages/D-01.1/COMMAND_PATH_AUDIT.md) 已区分 V2 原序校验、临时小队状态、非法整批拒绝、通过后按顶层 priority 稳定升序应用、版本递增及单位更新时的有效命令解析。顶层优先级与目标选择优先级分开。本批 7,728 条命令均未显式设置顶层 priority。排序更正不影响这组数据，也无法用它验证混合优先级的实际表现。
+
+### 7.3 设计判断及解释边界
+
+| 策略 | T1 每次接令平均等待 | L3 各单位时差均值 | L3 时差至少 0.6 秒 | 补充复算中各兵种均值相差至少 0.6 秒 |
+|---|---:|---:|---:|---:|
+| Apex | 0.835 秒 | 0.237 秒 | 0 / 868 | 0 / 868 |
+| MiniMax | 0.266 秒 | 0.354 秒 | 62 / 537 | 51 / 537 |
+| Muse | 0.158 秒 | 0.390 秒 | 97 / 496 | 88 / 496 |
+
+L3 取批内最快与最慢单位之差，两个极值可能来自同一兵种。第二次独立评审补算了同一批内各兵种平均等待值，再取最大与最小兵种均值之差。仍有 139 批达到 0.6 秒，全部来自 MiniMax 和 Muse。这个阈值仅用于描述。批次是否需要协同、是否实际失步，无法从时差单独判定。
+
+Apex 在 L3 内的平均距离极差仅 17.70 米，MiniMax 为 26.42 米，Muse 为 32.24 米。Apex 全部 24,012 次接令中只有 1,208 次触及上限。直接检查同批距离分布，比把 Apex 的时差较小全部归因于延迟封顶更稳妥。
+
+T2 未达总数中，16,574/21,186 来自 Apex 长枪与刀盾以 retreat 周期横移 20 米。剔除 Apex 一侧事件，T2/T3 为 5.97% / 14.65%。只看 MiniMax 与 Muse 直接交手，为 10.03% / 18.39%。按 18 场等权，整体为 34.68% / 41.61%。不能把单位事件当成独立比赛，也不能把每次 retreat 都理解为紧急撤退。
+
+**建议继续保留即时规则为基线，T1 仅保留为候选，暂缓 T2/T3。** T1 上限折算 32 tick，低于本组 Agent 的 36 tick 决策间隔。无跨周期积压是此处参数与决策节奏的结果，人工连续输入另需讨论。主帅靠近某个战区能否换来有价值的响应优势，以及分兵时是否付出过高的同步代价，应分开判断。静态数据无法回答胜率变化或证明必须修改规则。
+
+## 8. 结项勘误独立复核
+
+**结论为通过。** GitHub [勘误差异][delta]显示研究分支在第二次评审后仅增加一个提交，修改 8 项、新增 2 项。[相对正式分支的全部研究差异][researchdiff]为 3 次提交、163 个新增路径，均在 `stages/D-01.1/` 内。正式分支仍停在 D2.2 管理归档。三个既有稳定标签的目标与第 2 节一致。
+
+### 8.1 两张导出表及摘要
+
+独立评审从固定提交读取原始文件，自行解析 CSV 与 [窗口统计 JSON][window]。检查组合键的全集、唯一性、适用值和应留空的字段，并与勘误前两张表逐项比较。未执行开发方脚本。
+
+- **E1 通过。** [窗口延迟表][latcsv] 24 行、26 列全部符合。改动仅填入原来缺失的 24 个 `completedPairs`。取窗口及策略层的 `pending.pairs`，同组 T1、T2、T3 共用一个分母。
+- **E2 通过。** [批内时差表][batchcsv] 144 行、23 列全部符合。原列值未变。连续秒和整数 tick 各 72 行，取各行字段并集作为表头。72 行 tick 的 `ge9ticksShare`、`ge18ticksShare`、`ge36ticksShare` 共 216 个值完整。两类专用字段没有互填。B 窗全体 L3 T1 的 1,901 批中，按两种占比各自还原，连续时差至少 0.6 秒有 159 批，取整时差至少 18 tick 有 175 批。
+- **E3 通过。** [设计建议][design]已区分 B 窗全体 L3 T1 连续时差 P95（0.740993 秒）、最大值（1.050000 秒）和 Muse 单独 P95（1.050000 秒）。B 窗 T3 下至少两条旧令未达的 17,587 次，占 49,811 个有前令事件的 35.31%，占 51,611 次普通单位接令的 34.08%。三处提及这一计数的段落均已注明两个分母。
+
+| 完成相邻对 | 全体 | Apex | MiniMax | Muse |
+|---|---:|---:|---:|---:|
+| A 窗 | 38,419 | 14,637 | 13,389 | 10,393 |
+| B 窗 | 49,811 | 23,412 | 14,590 | 11,809 |
+
+### 8.2 清单、保护项与验证限度
+
+| 文件 | 独立复算的 SHA-256 |
+|---|---|
+| [MANIFEST.sha256][newmanifest] | `1e8c88ab1d3eb491f28d7052ea7aced08c8f64d360060db8235f9e196a30ec6f` |
+| [window-summary.json][window] | `95c781c97dc87d9f17732e8428e9aa38efaef470c6d89a57ef8370c2f5e2bbea` |
+| [window-latency-summary.csv][latcsv] | `ddff29d8e9b7f028fdc4aab4988c698ce0f35959a8ac95efb39fdc6b634bc7bd` |
+| [batch-synchronization.csv][batchcsv] | `411a653c88da932ffc6400cc3f4112cc39ef5aada486f2f93b5e776604a2819f` |
+
+- 清单 Git blob 为 `d73fd66c043955a068901ede47d6e80a05bbc4f6`。162 条路径与研究分支新增文件扣除清单自身完全一致，无重复、漏项或额外路径。7 项修改、2 项新增均按 GitHub 原始字节独立复算，与新清单相符。其余 153 项逐路径核对 Git 差异和前后两版清单，沿用此前全量复算结果。其中窗口统计 JSON 另行复算。开发方回执报告本次全量 162 项通过。
+- 85 个保护文件在初次研究、修订、勘误三份清单中的摘要相同。本轮 Git 差异不涉及保护项和 6 份研究统计 JSON。保护范围含 78 份原始文件、3 份插桩资料、原运行和构建脚本、行为等价证据及原测试日志。
+- [开发方验证记录][checks]为 25/25。独立对照确认原 21 项记录内容保留，新增 E0 至 E3。文档检查仍包含文本匹配，因此另行审读相关段落。本轮未运行仓库脚本、测试、游戏、模拟或联赛。开发方本地工作区状态和运行过程以回执为依据。
+- **引用更正。** [勘误记录第 3 行][typo]将归档前的 `main` 误写为 `8d404942…`。正确短 SHA 为 `8d404b94`，完整值见本稿首表及[实际提交][beforearchive]。此处笔误不影响数据、判定或提交关系。保留已评审研究提交原样，后续以本稿更正及完整 SHA 为准。
+
+## 9. 后续决策与归档边界
+
+### 9.1 未启动的候选阶段
+
+负责人已明确暂停后续阶段。以下内容仅供未来单独决策。
+
+| 阶段 | 如另获批准，可回答的问题 |
+|---|---|
+| D-01.2 | 候选机制与传令语义设计。厘清群体阵位计算和写入时点、同 tick 顺序、在途新旧令、目标失效、人工与 CPU 路径、协议和重演兼容性 |
+| D-01.3 | 隔离原型。将同一策略的不同主帅站位与即时、T1 交叉对照，分别考察响应收益及分兵同步代价 |
+| D-01.4 | 综合评审。结合实际玩法、反制、可读性、公平、确定性及兼容成本，决定是否引入正式规则 |
+
+设计倾向是保留全图指挥与视野、主帅自身即时移动、已生效军令持续和自主战斗即时反应。士气、光环、资源、兵种数值和胜负规则不在本次研究范围。D-01.1 结项不关闭 D-01，也不启动 D2.3。
+
+### 9.2 管理归档与接续
+
+依据[长期管理规范][management]，由负责人转交本稿，开发 AI 负责敏感信息检查、原样归档、单独提交及推送。独立评审方收到回执后核验 GitHub 远端。
+
+1. 核验 D2.1、D2.2 历史快照，完整保留两份历史文件。归档前 D2.2 的 CURRENT 与历史副本同为 25,117 字节，SHA-256 为 `7facec784f78571f162785c28bae2f8dfb2a9637a111747f8e5d72177b8895b7`。
+2. 用本稿原始字节更新 `management/CURRENT_HANDOVER.md`，新增 `management/history/2026-12-15-D-01.1.md`，在 `management/README.md` 更新当前节点和历史索引。发现敏感信息或版本疑问应报告负责人，不自行改写正文。
+3. 此次归档只包括上述三份管理文件。研究证据通过固定提交引用，保留研究分支。不得合并研究分支、改动研究证据、更新阶段清单、改变正式规则、打标或发布。
+4. 接手时核对实际远端，区分归档前基点与归档后提交。若三份管理文件已归档并通过核验，直接等待负责人下一项决定。不得重复归档或自动开展后续阶段。
+
+**停止位置　D-01.1 已结项，三处勘误复核通过。正式游戏仍为 D2.2。D-01.2 暂不启动。**
+
+## 10. 快速查阅
+
+- [项目仓库][repo] · [在线游戏][play] · [稳定基线][stable] · [问题登记][issues] · [管理规范][management] · [D2.2 历史交接稿][oldhandover]
+- [D2.2 发布说明][notes] · [证据目录][index] · [可信评测器][ev] · [规则身份][identity] · [Agent 协议][protocol]
+- [D-01.1 研究目录][study] · [诊断报告][diagreport] · [修订记录][revisions] · [勘误记录][errata] · [最终清单][newmanifest] · [设计建议][design]
 
 [repo]: https://github.com/mugeyi/snowfield-tactics
 [play]: https://mugeyi.github.io/snowfield-tactics/
-[release]: https://github.com/mugeyi/snowfield-tactics/commit/586348ff5d105048881c709946f7a8c392dfdcb7
 [tag]: https://github.com/mugeyi/snowfield-tactics/tree/stable-2026-12-15-d2.2
 [pages]: https://github.com/mugeyi/snowfield-tactics/actions/runs/49459478064
 [livecompat]: https://mugeyi.github.io/snowfield-tactics/assets/review-rules-compat.js
@@ -192,8 +308,7 @@ M-03 可独立安排，M-04 需先明确语义。两项均不构成进入设计�
 [d21]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.1/RELEASE_NOTES.md
 [cdata]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/c-stage/results/all-80.jsonl
 [charge]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.1/analysis/lancer-charge-comparison.md
-[management]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/management/README.md
-[previous]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/management/history/2026-12-15-D2.1.md
+[management]: https://github.com/mugeyi/snowfield-tactics/blob/main/management/README.md
 [hashes]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.2/release-evidence/source-hashes.log
 [m02]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.2/M02_RULE_CHANGE.md
 [report]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.2/REPORT.md
@@ -205,3 +320,21 @@ M-03 可独立安排，M-04 需先明确语义。两项均不构成进入设计�
 [manifest]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.2/MANIFEST.sha256
 [index]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.2/README.md
 [notes]: https://github.com/mugeyi/snowfield-tactics/blob/586348ff5d105048881c709946f7a8c392dfdcb7/stages/D2.2/RELEASE_NOTES.md
+[beforearchive]: https://github.com/mugeyi/snowfield-tactics/commit/8d404b942477f92b743a185b03ffa3c9c7413387
+[initial]: https://github.com/mugeyi/snowfield-tactics/commit/46d06f886f5e16d002234274332a2b5a6a65903d
+[second]: https://github.com/mugeyi/snowfield-tactics/commit/b99996ba38a77da45553b012c17aa75af6fd3e9e
+[final]: https://github.com/mugeyi/snowfield-tactics/commit/8149b4be148e67e8c4272bf4b7435cdcded4338d
+[delta]: https://github.com/mugeyi/snowfield-tactics/compare/b99996ba38a77da45553b012c17aa75af6fd3e9e...8149b4be148e67e8c4272bf4b7435cdcded4338d
+[researchdiff]: https://github.com/mugeyi/snowfield-tactics/compare/8d404b942477f92b743a185b03ffa3c9c7413387...8149b4be148e67e8c4272bf4b7435cdcded4338d
+[study]: https://github.com/mugeyi/snowfield-tactics/tree/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1
+[oldhandover]: https://github.com/mugeyi/snowfield-tactics/blob/8d404b942477f92b743a185b03ffa3c9c7413387/management/history/2026-12-15-D2.2.md
+[window]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/analysis/window-summary.json
+[latcsv]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/analysis/window-latency-summary.csv
+[batchcsv]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/analysis/batch-synchronization.csv
+[design]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/DESIGN_RECOMMENDATIONS.md
+[newmanifest]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/MANIFEST.sha256
+[checks]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/analysis/revision-consistency-checks.json
+[typo]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/ERRATA.md#L3
+[errata]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/ERRATA.md
+[diagreport]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/REPORT.md
+[revisions]: https://github.com/mugeyi/snowfield-tactics/blob/8149b4be148e67e8c4272bf4b7435cdcded4338d/stages/D-01.1/REVIEW_REVISION.md
