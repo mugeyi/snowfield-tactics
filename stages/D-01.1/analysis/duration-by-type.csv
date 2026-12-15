@@ -1,0 +1,2 @@
+type,n,mean,median,p10,p25,p75,p90,p95,min,max,sum
+horsearcher,4593,1.649641,1.2,1.2,1.2,1.2,2.4,3.6,1.2,32.4,7576.8

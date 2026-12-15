@@ -1,0 +1,2333 @@
+{
+  "schema": "d011-latency-projection/1",
+  "generatedAt": "2026-12-15T05:06:48.547Z",
+  "status": "STATIC OFFLINE PROJECTION ONLY — actual simulations executed every command immediately; no latency, cancellation, retry or reordering was applied.",
+  "definitions": {
+    "d": "2D Euclidean distance (x,z) at issue moment from the commander to each actual recipient of the accepted unit_order; commander self-orders excluded.",
+    "models": [
+      {
+        "id": "T1",
+        "name": "轻度",
+        "formula": "T1(d)=min(1.05, max(0,d-15)*0.015) seconds",
+        "maxTicks": 32
+      },
+      {
+        "id": "T2",
+        "name": "中度",
+        "formula": "T2(d)=min(2.10, max(0,d-15)*0.030) seconds",
+        "maxTicks": 63
+      },
+      {
+        "id": "T3",
+        "name": "重度",
+        "formula": "T3(d)=min(3.15, max(0,d-15)*0.045) seconds",
+        "maxTicks": 95
+      }
+    ],
+    "tickProjection": "diagnostic-only Math.round(T(d)*30); arrival tick = issueTick + round(T*30); not a proposed formal engine rule",
+    "issueTime": "game.elapsed at the synchronous applyAgentCommand call, 30 Hz; arrivalTime=issueTime+T (continuous)",
+    "unitOfAnalysis": "actual unit recipient-event (each command contributes one event per actualRecipientId); a 15-person order is one command and 15 recipient-events",
+    "terminalTime": "unmodified native match terminal elapsed time; safety-limit terminations (none observed) would not be valid terminal events"
+  },
+  "counts": {
+    "diagnosticMatches": 18,
+    "eligibleCommands": 6371,
+    "recipientEvents": 51611,
+    "multiRecipientCommands": 6055,
+    "singleRecipientCommands": 316,
+    "mixedTypeCommands": 0,
+    "unitTargetedRecipientEvents": 243
+  },
+  "modelMetrics": {
+    "T1": {
+      "name": "轻度",
+      "formula": "min(1.05, max(0,d-15)*0.015) seconds",
+      "continuousSeconds": {
+        "n": 51611,
+        "mean": 0.504546,
+        "median": 0.487386,
+        "p10": 0,
+        "p25": 0.09768,
+        "p75": 0.895781,
+        "p90": 0.972267,
+        "p95": 1.01747,
+        "min": 0,
+        "max": 1.05,
+        "sum": 26040.130923,
+        "zeroShare": 0.15799,
+        "ge0_6sShare": 0.459902,
+        "ge1_2sShare": 0,
+        "ge2_4sShare": 0,
+        "reachesMaxShare": 0.025285
+      },
+      "tickProjection": {
+        "n": 51611,
+        "mean": 15.149135,
+        "median": 15,
+        "p10": 0,
+        "p25": 3,
+        "p75": 27,
+        "p90": 29,
+        "p95": 31,
+        "min": 0,
+        "max": 32,
+        "sum": 781862,
+        "zeroShare": 0.178954,
+        "ge18ticksShare": 0.464746,
+        "ge36ticksShare": 0,
+        "ge72ticksShare": 0,
+        "reachesMaxProjectedTicks": 32,
+        "reachesMaxShare": 0.025285
+      },
+      "continuousDelayHistogram": {
+        "bins": [
+          {
+            "lo": 0,
+            "hiInclusive": 0.3,
+            "count": 21458,
+            "share": 0.415764
+          },
+          {
+            "lo": 0.3,
+            "hiInclusive": 0.6,
+            "count": 6417,
+            "share": 0.124334
+          },
+          {
+            "lo": 0.6,
+            "hiInclusive": 0.9,
+            "count": 11308,
+            "share": 0.219101
+          },
+          {
+            "lo": 0.9,
+            "hiInclusive": 1.2,
+            "count": 12428,
+            "share": 0.240801
+          },
+          {
+            "lo": 1.2,
+            "hiInclusive": 1.5,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 1.5,
+            "hiInclusive": 1.8,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 1.8,
+            "hiInclusive": 2.1,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 2.1,
+            "hiInclusive": 2.4,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 2.4,
+            "hiInclusive": 2.7,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 2.7,
+            "hiInclusive": 3,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 3,
+            "hiInclusive": 3.15,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 3.15,
+            "hiInclusive": null,
+            "count": 0,
+            "share": 0
+          }
+        ],
+        "note": "first bin is [0,0.3], following bins (lo,hi]"
+      },
+      "tickDelayHistogram": {
+        "counts": {
+          "0": 9236,
+          "1": 1563,
+          "2": 1541,
+          "3": 1231,
+          "4": 1229,
+          "5": 1599,
+          "6": 1688,
+          "7": 1571,
+          "8": 1313,
+          "9": 1082,
+          "10": 787,
+          "11": 700,
+          "12": 810,
+          "13": 715,
+          "14": 659,
+          "15": 717,
+          "16": 651,
+          "17": 533,
+          "18": 425,
+          "19": 345,
+          "20": 376,
+          "21": 289,
+          "22": 403,
+          "23": 655,
+          "24": 1604,
+          "25": 2697,
+          "26": 3017,
+          "27": 3486,
+          "28": 3312,
+          "29": 2954,
+          "30": 1827,
+          "31": 1291,
+          "32": 1305
+        },
+        "max": 32
+      }
+    },
+    "T2": {
+      "name": "中度",
+      "formula": "min(2.10, max(0,d-15)*0.030) seconds",
+      "continuousSeconds": {
+        "n": 51611,
+        "mean": 1.009092,
+        "median": 0.974771,
+        "p10": 0,
+        "p25": 0.195359,
+        "p75": 1.791561,
+        "p90": 1.944534,
+        "p95": 2.034939,
+        "min": 0,
+        "max": 2.1,
+        "sum": 52080.262213,
+        "zeroShare": 0.15799,
+        "ge0_6sShare": 0.584236,
+        "ge1_2sShare": 0.459902,
+        "ge2_4sShare": 0,
+        "reachesMaxShare": 0.025285
+      },
+      "tickProjection": {
+        "n": 51611,
+        "mean": 30.270407,
+        "median": 29,
+        "p10": 0,
+        "p25": 6,
+        "p75": 54,
+        "p90": 58,
+        "p95": 61,
+        "min": 0,
+        "max": 63,
+        "sum": 1562286,
+        "zeroShare": 0.168511,
+        "ge18ticksShare": 0.589506,
+        "ge36ticksShare": 0.462188,
+        "ge72ticksShare": 0,
+        "reachesMaxProjectedTicks": 63,
+        "reachesMaxShare": 0.030245
+      },
+      "continuousDelayHistogram": {
+        "bins": [
+          {
+            "lo": 0,
+            "hiInclusive": 0.3,
+            "count": 14800,
+            "share": 0.286761
+          },
+          {
+            "lo": 0.3,
+            "hiInclusive": 0.6,
+            "count": 6658,
+            "share": 0.129004
+          },
+          {
+            "lo": 0.6,
+            "hiInclusive": 0.9,
+            "count": 3607,
+            "share": 0.069888
+          },
+          {
+            "lo": 0.9,
+            "hiInclusive": 1.2,
+            "count": 2810,
+            "share": 0.054446
+          },
+          {
+            "lo": 1.2,
+            "hiInclusive": 1.5,
+            "count": 1588,
+            "share": 0.030769
+          },
+          {
+            "lo": 1.5,
+            "hiInclusive": 1.8,
+            "count": 9720,
+            "share": 0.188332
+          },
+          {
+            "lo": 1.8,
+            "hiInclusive": 2.1,
+            "count": 12428,
+            "share": 0.240801
+          },
+          {
+            "lo": 2.1,
+            "hiInclusive": 2.4,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 2.4,
+            "hiInclusive": 2.7,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 2.7,
+            "hiInclusive": 3,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 3,
+            "hiInclusive": 3.15,
+            "count": 0,
+            "share": 0
+          },
+          {
+            "lo": 3.15,
+            "hiInclusive": null,
+            "count": 0,
+            "share": 0
+          }
+        ],
+        "note": "first bin is [0,0.3], following bins (lo,hi]"
+      },
+      "tickDelayHistogram": {
+        "counts": {
+          "0": 8697,
+          "1": 904,
+          "2": 747,
+          "3": 813,
+          "4": 816,
+          "5": 699,
+          "6": 615,
+          "7": 578,
+          "8": 665,
+          "9": 673,
+          "10": 781,
+          "11": 818,
+          "12": 816,
+          "13": 833,
+          "14": 805,
+          "15": 658,
+          "16": 769,
+          "17": 499,
+          "18": 612,
+          "19": 453,
+          "20": 412,
+          "21": 380,
+          "22": 348,
+          "23": 395,
+          "24": 365,
+          "25": 387,
+          "26": 358,
+          "27": 335,
+          "28": 321,
+          "29": 365,
+          "30": 344,
+          "31": 354,
+          "32": 315,
+          "33": 324,
+          "34": 263,
+          "35": 240,
+          "36": 193,
+          "37": 186,
+          "38": 173,
+          "39": 183,
+          "40": 188,
+          "41": 152,
+          "42": 147,
+          "43": 164,
+          "44": 170,
+          "45": 301,
+          "46": 304,
+          "47": 516,
+          "48": 815,
+          "49": 1007,
+          "50": 1442,
+          "51": 1465,
+          "52": 1546,
+          "53": 1552,
+          "54": 1820,
+          "55": 1800,
+          "56": 1610,
+          "57": 1755,
+          "58": 1395,
+          "59": 1136,
+          "60": 875,
+          "61": 766,
+          "62": 632,
+          "63": 1561
+        },
+        "max": 63
+      }
+    },
+    "T3": {
+      "name": "重度",
+      "formula": "min(3.15, max(0,d-15)*0.045) seconds",
+      "continuousSeconds": {
+        "n": 51611,
+        "mean": 1.513638,
+        "median": 1.462157,
+        "p10": 0,
+        "p25": 0.293039,
+        "p75": 2.687342,
+        "p90": 2.9168,
+        "p95": 3.052409,
+        "min": 0,
+        "max": 3.15,
+        "sum": 78120.392838,
+        "zeroShare": 0.15799,
+        "ge0_6sShare": 0.666718,
+        "ge1_2sShare": 0.535855,
+        "ge2_4sShare": 0.402608,
+        "reachesMaxShare": 0.025285
+      },
+      "tickProjection": {
+        "n": 51611,
+        "mean": 45.424348,
+        "median": 44,
+        "p10": 0,
+        "p25": 9,
+        "p75": 81,
+        "p90": 88,
+        "p95": 92,
+        "min": 0,
+        "max": 95,
+        "sum": 2344396,
+        "zeroShare": 0.16541,
+        "ge18ticksShare": 0.672105,
+        "ge36ticksShare": 0.538005,
+        "ge72ticksShare": 0.406037,
+        "reachesMaxProjectedTicks": 95,
+        "reachesMaxShare": 0.025285
+      },
+      "continuousDelayHistogram": {
+        "bins": [
+          {
+            "lo": 0,
+            "hiInclusive": 0.3,
+            "count": 13004,
+            "share": 0.251962
+          },
+          {
+            "lo": 0.3,
+            "hiInclusive": 0.6,
+            "count": 4197,
+            "share": 0.08132
+          },
+          {
+            "lo": 0.6,
+            "hiInclusive": 0.9,
+            "count": 4257,
+            "share": 0.082482
+          },
+          {
+            "lo": 0.9,
+            "hiInclusive": 1.2,
+            "count": 2497,
+            "share": 0.048381
+          },
+          {
+            "lo": 1.2,
+            "hiInclusive": 1.5,
+            "count": 2117,
+            "share": 0.041018
+          },
+          {
+            "lo": 1.5,
+            "hiInclusive": 1.8,
+            "count": 1803,
+            "share": 0.034934
+          },
+          {
+            "lo": 1.8,
+            "hiInclusive": 2.1,
+            "count": 1015,
+            "share": 0.019666
+          },
+          {
+            "lo": 2.1,
+            "hiInclusive": 2.4,
+            "count": 1942,
+            "share": 0.037628
+          },
+          {
+            "lo": 2.4,
+            "hiInclusive": 2.7,
+            "count": 8351,
+            "share": 0.161807
+          },
+          {
+            "lo": 2.7,
+            "hiInclusive": 3,
+            "count": 9080,
+            "share": 0.175931
+          },
+          {
+            "lo": 3,
+            "hiInclusive": 3.15,
+            "count": 3348,
+            "share": 0.06487
+          },
+          {
+            "lo": 3.15,
+            "hiInclusive": null,
+            "count": 0,
+            "share": 0
+          }
+        ],
+        "note": "first bin is [0,0.3], following bins (lo,hi]"
+      },
+      "tickDelayHistogram": {
+        "counts": {
+          "0": 8537,
+          "1": 699,
+          "2": 497,
+          "3": 514,
+          "4": 552,
+          "5": 490,
+          "6": 596,
+          "7": 455,
+          "8": 420,
+          "9": 427,
+          "10": 384,
+          "11": 380,
+          "12": 495,
+          "13": 354,
+          "14": 515,
+          "15": 523,
+          "16": 561,
+          "17": 524,
+          "18": 533,
+          "19": 631,
+          "20": 461,
+          "21": 592,
+          "22": 518,
+          "23": 385,
+          "24": 530,
+          "25": 398,
+          "26": 299,
+          "27": 416,
+          "28": 367,
+          "29": 253,
+          "30": 307,
+          "31": 227,
+          "32": 254,
+          "33": 221,
+          "34": 225,
+          "35": 304,
+          "36": 244,
+          "37": 262,
+          "38": 259,
+          "39": 258,
+          "40": 198,
+          "41": 208,
+          "42": 215,
+          "43": 236,
+          "44": 232,
+          "45": 226,
+          "46": 259,
+          "47": 219,
+          "48": 210,
+          "49": 222,
+          "50": 227,
+          "51": 162,
+          "52": 144,
+          "53": 157,
+          "54": 137,
+          "55": 131,
+          "56": 133,
+          "57": 88,
+          "58": 124,
+          "59": 138,
+          "60": 120,
+          "61": 118,
+          "62": 92,
+          "63": 94,
+          "64": 103,
+          "65": 128,
+          "66": 97,
+          "67": 178,
+          "68": 168,
+          "69": 185,
+          "70": 302,
+          "71": 537,
+          "72": 517,
+          "73": 550,
+          "74": 735,
+          "75": 930,
+          "76": 1032,
+          "77": 1094,
+          "78": 929,
+          "79": 994,
+          "80": 1112,
+          "81": 1172,
+          "82": 1202,
+          "83": 1152,
+          "84": 1115,
+          "85": 1045,
+          "86": 1370,
+          "87": 844,
+          "88": 740,
+          "89": 666,
+          "90": 683,
+          "91": 478,
+          "92": 517,
+          "93": 422,
+          "94": 352,
+          "95": 1305
+        },
+        "max": 95
+      }
+    }
+  },
+  "byType": [
+    {
+      "model": "T1",
+      "type": "spear",
+      "n": 22298,
+      "meanSec": 0.561164,
+      "medianSec": 0.658446,
+      "p90Sec": 0.985925,
+      "p95Sec": 1.017703,
+      "zeroShare": 0.135079,
+      "passesMaxShare": 0.019329,
+      "meanTick": 16.855,
+      "medianTick": 20,
+      "p90Tick": 30,
+      "p95Tick": 31
+    },
+    {
+      "model": "T1",
+      "type": "sword",
+      "n": 13877,
+      "meanSec": 0.563348,
+      "medianSec": 0.774146,
+      "p90Sec": 0.895188,
+      "p95Sec": 0.920276,
+      "zeroShare": 0.093464,
+      "passesMaxShare": 0.004684,
+      "meanTick": 16.895,
+      "medianTick": 23,
+      "p90Tick": 27,
+      "p95Tick": 28
+    },
+    {
+      "model": "T1",
+      "type": "archer",
+      "n": 8197,
+      "meanSec": 0.186231,
+      "medianSec": 0.015854,
+      "p90Sec": 0.837892,
+      "p95Sec": 0.893871,
+      "zeroShare": 0.436623,
+      "passesMaxShare": 0,
+      "meanTick": 5.57,
+      "medianTick": 0,
+      "p90Tick": 25,
+      "p95Tick": 27
+    },
+    {
+      "model": "T1",
+      "type": "lancer",
+      "n": 2466,
+      "meanSec": 0.553522,
+      "medianSec": 0.549862,
+      "p90Sec": 1.044399,
+      "p95Sec": 1.05,
+      "zeroShare": 0.021087,
+      "passesMaxShare": 0.097729,
+      "meanTick": 16.646,
+      "medianTick": 16.5,
+      "p90Tick": 31,
+      "p95Tick": 32
+    },
+    {
+      "model": "T1",
+      "type": "horsearcher",
+      "n": 4773,
+      "meanSec": 0.590447,
+      "medianSec": 0.531733,
+      "p90Sec": 1.05,
+      "p95Sec": 1.05,
+      "zeroShare": 0.044836,
+      "passesMaxShare": 0.119003,
+      "meanTick": 17.781,
+      "medianTick": 16,
+      "p90Tick": 32,
+      "p95Tick": 32
+    },
+    {
+      "model": "T2",
+      "type": "spear",
+      "n": 22298,
+      "meanSec": 1.122327,
+      "medianSec": 1.316891,
+      "p90Sec": 1.971851,
+      "p95Sec": 2.035406,
+      "zeroShare": 0.135079,
+      "passesMaxShare": 0.019329,
+      "meanTick": 33.66,
+      "medianTick": 40,
+      "p90Tick": 59,
+      "p95Tick": 61
+    },
+    {
+      "model": "T2",
+      "type": "sword",
+      "n": 13877,
+      "meanSec": 1.126697,
+      "medianSec": 1.548292,
+      "p90Sec": 1.790377,
+      "p95Sec": 1.840553,
+      "zeroShare": 0.093464,
+      "passesMaxShare": 0.004684,
+      "meanTick": 33.812,
+      "medianTick": 46,
+      "p90Tick": 54,
+      "p95Tick": 55
+    },
+    {
+      "model": "T2",
+      "type": "archer",
+      "n": 8197,
+      "meanSec": 0.372462,
+      "medianSec": 0.031708,
+      "p90Sec": 1.675784,
+      "p95Sec": 1.787742,
+      "zeroShare": 0.436623,
+      "passesMaxShare": 0,
+      "meanTick": 11.17,
+      "medianTick": 1,
+      "p90Tick": 50,
+      "p95Tick": 54
+    },
+    {
+      "model": "T2",
+      "type": "lancer",
+      "n": 2466,
+      "meanSec": 1.107045,
+      "medianSec": 1.099723,
+      "p90Sec": 2.088799,
+      "p95Sec": 2.1,
+      "zeroShare": 0.021087,
+      "passesMaxShare": 0.097729,
+      "meanTick": 33.208,
+      "medianTick": 33,
+      "p90Tick": 63,
+      "p95Tick": 63
+    },
+    {
+      "model": "T2",
+      "type": "horsearcher",
+      "n": 4773,
+      "meanSec": 1.180893,
+      "medianSec": 1.063466,
+      "p90Sec": 2.1,
+      "p95Sec": 2.1,
+      "zeroShare": 0.044836,
+      "passesMaxShare": 0.119003,
+      "meanTick": 35.423,
+      "medianTick": 32,
+      "p90Tick": 63,
+      "p95Tick": 63
+    },
+    {
+      "model": "T3",
+      "type": "spear",
+      "n": 22298,
+      "meanSec": 1.683491,
+      "medianSec": 1.975337,
+      "p90Sec": 2.957776,
+      "p95Sec": 3.053109,
+      "zeroShare": 0.135079,
+      "passesMaxShare": 0.019329,
+      "meanTick": 50.528,
+      "medianTick": 59,
+      "p90Tick": 89,
+      "p95Tick": 92
+    },
+    {
+      "model": "T3",
+      "type": "sword",
+      "n": 13877,
+      "meanSec": 1.690045,
+      "medianSec": 2.322438,
+      "p90Sec": 2.685565,
+      "p95Sec": 2.760829,
+      "zeroShare": 0.093464,
+      "passesMaxShare": 0.004684,
+      "meanTick": 50.693,
+      "medianTick": 70,
+      "p90Tick": 81,
+      "p95Tick": 83
+    },
+    {
+      "model": "T3",
+      "type": "archer",
+      "n": 8197,
+      "meanSec": 0.558692,
+      "medianSec": 0.047562,
+      "p90Sec": 2.513677,
+      "p95Sec": 2.681614,
+      "zeroShare": 0.436623,
+      "passesMaxShare": 0,
+      "meanTick": 16.751,
+      "medianTick": 1,
+      "p90Tick": 75,
+      "p95Tick": 80
+    },
+    {
+      "model": "T3",
+      "type": "lancer",
+      "n": 2466,
+      "meanSec": 1.660567,
+      "medianSec": 1.649584,
+      "p90Sec": 3.133199,
+      "p95Sec": 3.15,
+      "zeroShare": 0.021087,
+      "passesMaxShare": 0.097729,
+      "meanTick": 49.886,
+      "medianTick": 49.5,
+      "p90Tick": 94,
+      "p95Tick": 95
+    },
+    {
+      "model": "T3",
+      "type": "horsearcher",
+      "n": 4773,
+      "meanSec": 1.77134,
+      "medianSec": 1.595198,
+      "p90Sec": 3.15,
+      "p95Sec": 3.15,
+      "zeroShare": 0.044836,
+      "passesMaxShare": 0.119003,
+      "meanTick": 53.203,
+      "medianTick": 48,
+      "p90Tick": 95,
+      "p95Tick": 95
+    }
+  ],
+  "byAgent": [
+    {
+      "model": "T1",
+      "agent": "apex",
+      "n": 24012,
+      "meanSec": 0.834975,
+      "medianSec": 0.90152,
+      "p90Sec": 1.017702,
+      "p95Sec": 1.05,
+      "zeroShare": 0.025487,
+      "passesMaxShare": 0.050308,
+      "meanTick": 25.083
+    },
+    {
+      "model": "T1",
+      "agent": "minimax",
+      "n": 15190,
+      "meanSec": 0.265538,
+      "medianSec": 0.22456,
+      "p90Sec": 0.619919,
+      "p95Sec": 0.749527,
+      "zeroShare": 0.17077,
+      "passesMaxShare": 0,
+      "meanTick": 7.957
+    },
+    {
+      "model": "T1",
+      "agent": "muse",
+      "n": 12409,
+      "meanSec": 0.157723,
+      "medianSec": 0.053593,
+      "p90Sec": 0.490623,
+      "p95Sec": 0.656735,
+      "zeroShare": 0.398743,
+      "passesMaxShare": 0.007817,
+      "meanTick": 4.73
+    },
+    {
+      "model": "T2",
+      "agent": "apex",
+      "n": 24012,
+      "meanSec": 1.66995,
+      "medianSec": 1.80304,
+      "p90Sec": 2.035403,
+      "p95Sec": 2.1,
+      "zeroShare": 0.025487,
+      "passesMaxShare": 0.050308,
+      "meanTick": 50.099
+    },
+    {
+      "model": "T2",
+      "agent": "minimax",
+      "n": 15190,
+      "meanSec": 0.531076,
+      "medianSec": 0.449119,
+      "p90Sec": 1.239837,
+      "p95Sec": 1.499053,
+      "zeroShare": 0.17077,
+      "passesMaxShare": 0,
+      "meanTick": 15.929
+    },
+    {
+      "model": "T2",
+      "agent": "muse",
+      "n": 12409,
+      "meanSec": 0.315447,
+      "medianSec": 0.107186,
+      "p90Sec": 0.981247,
+      "p95Sec": 1.313471,
+      "zeroShare": 0.398743,
+      "passesMaxShare": 0.007817,
+      "meanTick": 9.457
+    },
+    {
+      "model": "T3",
+      "agent": "apex",
+      "n": 24012,
+      "meanSec": 2.504925,
+      "medianSec": 2.70456,
+      "p90Sec": 3.053105,
+      "p95Sec": 3.15,
+      "zeroShare": 0.025487,
+      "passesMaxShare": 0.050308,
+      "meanTick": 75.179
+    },
+    {
+      "model": "T3",
+      "agent": "minimax",
+      "n": 15190,
+      "meanSec": 0.796614,
+      "medianSec": 0.673679,
+      "p90Sec": 1.859755,
+      "p95Sec": 2.24858,
+      "zeroShare": 0.17077,
+      "passesMaxShare": 0,
+      "meanTick": 23.902
+    },
+    {
+      "model": "T3",
+      "agent": "muse",
+      "n": 12409,
+      "meanSec": 0.47317,
+      "medianSec": 0.160779,
+      "p90Sec": 1.47187,
+      "p95Sec": 1.970206,
+      "zeroShare": 0.398743,
+      "passesMaxShare": 0.007817,
+      "meanTick": 14.194
+    }
+  ],
+  "weighting": {
+    "T1": {
+      "commandEqual": {
+        "n": 6371,
+        "mean": 0.508996,
+        "median": 0.47492,
+        "p10": 0,
+        "p25": 0.094545,
+        "p75": 0.912422,
+        "p90": 1.015557,
+        "p95": 1.03525,
+        "min": 0,
+        "max": 1.05,
+        "sum": 3242.815797
+      },
+      "unitEventEqual": {
+        "n": 51611,
+        "mean": 0.504546,
+        "median": 0.487386,
+        "p10": 0,
+        "p25": 0.09768,
+        "p75": 0.895781,
+        "p90": 0.972267,
+        "p95": 1.01747,
+        "min": 0,
+        "max": 1.05,
+        "sum": 26040.130923
+      },
+      "matchEqualOfMatchMeansSeconds": {
+        "n": 18,
+        "mean": 0.449236,
+        "median": 0.500119,
+        "p10": 0.180679,
+        "p25": 0.322896,
+        "p75": 0.52429,
+        "p90": 0.604669,
+        "p95": 0.743538,
+        "min": 0.168699,
+        "max": 0.749955,
+        "sum": 8.086245
+      },
+      "tick": {
+        "commandEqual": {
+          "n": 6371,
+          "mean": 15.298553,
+          "median": 14.333,
+          "p10": 0,
+          "p25": 3,
+          "p75": 27.371,
+          "p90": 30.5,
+          "p95": 31.5,
+          "min": 0,
+          "max": 32,
+          "sum": 97467.082
+        },
+        "unitEventEqual": {
+          "n": 51611,
+          "mean": 15.149135,
+          "median": 15,
+          "p10": 0,
+          "p25": 3,
+          "p75": 27,
+          "p90": 29,
+          "p95": 31,
+          "min": 0,
+          "max": 32,
+          "sum": 781862
+        }
+      }
+    },
+    "T2": {
+      "commandEqual": {
+        "n": 6371,
+        "mean": 1.017993,
+        "median": 0.94984,
+        "p10": 0,
+        "p25": 0.189089,
+        "p75": 1.824845,
+        "p90": 2.031114,
+        "p95": 2.070501,
+        "min": 0,
+        "max": 2.1,
+        "sum": 6485.63161
+      },
+      "unitEventEqual": {
+        "n": 51611,
+        "mean": 1.009092,
+        "median": 0.974771,
+        "p10": 0,
+        "p25": 0.195359,
+        "p75": 1.791561,
+        "p90": 1.944534,
+        "p95": 2.034939,
+        "min": 0,
+        "max": 2.1,
+        "sum": 52080.262213
+      },
+      "matchEqualOfMatchMeansSeconds": {
+        "n": 18,
+        "mean": 0.898472,
+        "median": 1.000238,
+        "p10": 0.361358,
+        "p25": 0.645792,
+        "p75": 1.048581,
+        "p90": 1.209338,
+        "p95": 1.487075,
+        "min": 0.337397,
+        "max": 1.499909,
+        "sum": 16.17249
+      },
+      "tick": {
+        "commandEqual": {
+          "n": 6371,
+          "mean": 30.538288,
+          "median": 28.429,
+          "p10": 0,
+          "p25": 5.55,
+          "p75": 54.75,
+          "p90": 61,
+          "p95": 62,
+          "min": 0,
+          "max": 63,
+          "sum": 194559.435
+        },
+        "unitEventEqual": {
+          "n": 51611,
+          "mean": 30.270407,
+          "median": 29,
+          "p10": 0,
+          "p25": 6,
+          "p75": 54,
+          "p90": 58,
+          "p95": 61,
+          "min": 0,
+          "max": 63,
+          "sum": 1562286
+        }
+      }
+    },
+    "T3": {
+      "commandEqual": {
+        "n": 6371,
+        "mean": 1.526989,
+        "median": 1.42476,
+        "p10": 0,
+        "p25": 0.283634,
+        "p75": 2.737267,
+        "p90": 3.046671,
+        "p95": 3.105751,
+        "min": 0,
+        "max": 3.15,
+        "sum": 9728.44756
+      },
+      "unitEventEqual": {
+        "n": 51611,
+        "mean": 1.513638,
+        "median": 1.462157,
+        "p10": 0,
+        "p25": 0.293039,
+        "p75": 2.687342,
+        "p90": 2.9168,
+        "p95": 3.052409,
+        "min": 0,
+        "max": 3.15,
+        "sum": 78120.392838
+      },
+      "matchEqualOfMatchMeansSeconds": {
+        "n": 18,
+        "mean": 1.347707,
+        "median": 1.500356,
+        "p10": 0.542038,
+        "p25": 0.968687,
+        "p75": 1.572871,
+        "p90": 1.814007,
+        "p95": 2.230613,
+        "min": 0.506096,
+        "max": 2.249864,
+        "sum": 24.258735
+      },
+      "tick": {
+        "commandEqual": {
+          "n": 6371,
+          "mean": 45.840847,
+          "median": 43,
+          "p10": 0,
+          "p25": 8.5,
+          "p75": 82.067,
+          "p90": 91.5,
+          "p95": 93.5,
+          "min": 0,
+          "max": 95,
+          "sum": 292052.035
+        },
+        "unitEventEqual": {
+          "n": 51611,
+          "mean": 45.424348,
+          "median": 44,
+          "p10": 0,
+          "p25": 9,
+          "p75": 81,
+          "p90": 88,
+          "p95": 92,
+          "min": 0,
+          "max": 95,
+          "sum": 2344396
+        }
+      }
+    }
+  },
+  "specialByModel": {
+    "T1": {
+      "previousStillInTransit": {
+        "successorEvents": 49811,
+        "count": 0,
+        "share": 0,
+        "tickCount": 0,
+        "tickShare": 0,
+        "pendingDepthStats": {
+          "n": 49811,
+          "mean": 0,
+          "median": 0,
+          "p10": 0,
+          "p25": 0,
+          "p75": 0,
+          "p90": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
+          "sum": 0
+        },
+        "maxPendingDepth": 0,
+        "multipleEarlierOutstandingEvents": 0
+      },
+      "newArrivalEarlierThanOld": {
+        "successorEvents": 49811,
+        "count": 0,
+        "share": 0,
+        "tickCount": 0,
+        "tickShare": 0,
+        "shareOfPendingSuccessors": null
+      },
+      "targetDeadBeforeArrival": {
+        "unitTargetedRecipientEvents": 243,
+        "unitTargetedCommands": 43,
+        "count": 8,
+        "share": 0.032922,
+        "shareOfAllRecipientEvents": 0.000155,
+        "tickCount": 8,
+        "areaTargetEventsNotApplicable": 51368,
+        "note": "null/not applicable for area targets; only orders carrying target.unitId"
+      },
+      "recipientDeadBeforeArrival": {
+        "events": 51611,
+        "count": 225,
+        "share": 0.00436,
+        "tickCount": 223,
+        "tickShare": 0.004321,
+        "byType": {
+          "spear": {
+            "events": 22298,
+            "count": 61,
+            "share": 0.002736
+          },
+          "sword": {
+            "events": 13877,
+            "count": 23,
+            "share": 0.001657
+          },
+          "archer": {
+            "events": 8197,
+            "count": 13,
+            "share": 0.001586
+          },
+          "lancer": {
+            "events": 2466,
+            "count": 77,
+            "share": 0.031225
+          },
+          "horsearcher": {
+            "events": 4773,
+            "count": 51,
+            "share": 0.010685
+          }
+        }
+      },
+      "arrivalAfterTerminal": {
+        "events": 51611,
+        "count": 132,
+        "share": 0.002558,
+        "tickCount": 129,
+        "tickShare": 0.002499,
+        "byAction": {
+          "defendArea": {
+            "events": 17936,
+            "count": 20,
+            "share": 0.001115
+          },
+          "volley": {
+            "events": 8082,
+            "count": 0,
+            "share": 0
+          },
+          "move": {
+            "events": 820,
+            "count": 1,
+            "share": 0.00122
+          },
+          "retreat": {
+            "events": 19791,
+            "count": 102,
+            "share": 0.005154
+          },
+          "flank": {
+            "events": 1024,
+            "count": 0,
+            "share": 0
+          },
+          "charge": {
+            "events": 1391,
+            "count": 8,
+            "share": 0.005751
+          },
+          "holdPosition": {
+            "events": 647,
+            "count": 0,
+            "share": 0
+          },
+          "attackMove": {
+            "events": 1677,
+            "count": 1,
+            "share": 0.000596
+          },
+          "focus": {
+            "events": 243,
+            "count": 0,
+            "share": 0
+          }
+        }
+      },
+      "withinCommandArrivalSpread": {
+        "multiRecipientCommands": 6055,
+        "singleRecipientCommands": 316,
+        "continuousSeconds": {
+          "n": 6055,
+          "mean": 0.067838,
+          "median": 0.070572,
+          "p10": 0,
+          "p25": 0.0293,
+          "p75": 0.106598,
+          "p90": 0.131607,
+          "p95": 0.139457,
+          "min": 0,
+          "max": 0.444337,
+          "sum": 410.760416
+        },
+        "tickSpread": {
+          "n": 6055,
+          "mean": 2.044756,
+          "median": 2,
+          "p10": 0,
+          "p25": 1,
+          "p75": 3,
+          "p90": 4,
+          "p95": 4,
+          "min": 0,
+          "max": 13,
+          "sum": 12381
+        },
+        "zeroSpreadShare": 0.1564,
+        "positiveTickSpreadShare": 0.795871,
+        "tickSpreadIsZero": 1236
+      },
+      "mixedTypeWithinOneCommand": {
+        "commands": 0,
+        "note": "no mixed-type commands in the 18-match dataset; all 6,371 unit orders target a single recipient type. Cross-type differences below are between separate commands, not within one command."
+      },
+      "unitIndependentVsGroupCenterUniform": {
+        "pairedCommands": 6371,
+        "meanIndividualT": {
+          "n": 6371,
+          "mean": 0.508996,
+          "median": 0.47492,
+          "p10": 0,
+          "p25": 0.094545,
+          "p75": 0.912422,
+          "p90": 1.015557,
+          "p95": 1.03525,
+          "min": 0,
+          "max": 1.05,
+          "sum": 3242.815797
+        },
+        "centerT": {
+          "n": 6371,
+          "mean": 0.508358,
+          "median": 0.474583,
+          "p10": 0,
+          "p25": 0.09196,
+          "p75": 0.912259,
+          "p90": 1.016406,
+          "p95": 1.05,
+          "min": 0,
+          "max": 1.05,
+          "sum": 3238.747914
+        },
+        "differenceCenterMinusIndividualMeanT": {
+          "n": 6371,
+          "mean": -0.000638,
+          "median": -0.000189,
+          "p10": -0.002353,
+          "p25": -0.000936,
+          "p75": -0.000007,
+          "p90": 0,
+          "p95": 0,
+          "min": -0.071727,
+          "max": 0.038728,
+          "sum": -4.067837
+        },
+        "centerSlowerCommands": 308,
+        "centerFasterCommands": 4794,
+        "equalWithinTolerance": 1269,
+        "pairedTick": {
+          "meanOfRoundedIndividualTicks": {
+            "n": 6371,
+            "mean": 15.298553,
+            "median": 14.333,
+            "p10": 0,
+            "p25": 3,
+            "p75": 27.371,
+            "p90": 30.5,
+            "p95": 31.5,
+            "min": 0,
+            "max": 32,
+            "sum": 97467.082
+          },
+          "centerRoundedTick": {
+            "n": 6371,
+            "mean": 15.257416,
+            "median": 14,
+            "p10": 0,
+            "p25": 3,
+            "p75": 27,
+            "p90": 30,
+            "p95": 32,
+            "min": 0,
+            "max": 32,
+            "sum": 97205
+          },
+          "difference": {
+            "n": 6371,
+            "mean": -0.041137,
+            "median": 0,
+            "p10": -0.5,
+            "p25": -0.25,
+            "p75": 0.167,
+            "p90": 0.4,
+            "p95": 0.5,
+            "min": -2,
+            "max": 1,
+            "sum": -262.082
+          }
+        },
+        "synchronizationIndividualSpreadTicks": {
+          "n": 6055,
+          "mean": 2.044756,
+          "median": 2,
+          "p10": 0,
+          "p25": 1,
+          "p75": 3,
+          "p90": 4,
+          "p95": 4,
+          "min": 0,
+          "max": 13,
+          "sum": 12381
+        },
+        "synchronizationUniformCenterSpreadTicks": {
+          "constant": 0,
+          "note": "by construction identical for every recipient of a command"
+        },
+        "absolutePerRecipientDepartureFromCenterSec": {
+          "n": 51611,
+          "mean": 0.020425,
+          "median": 0.014966,
+          "p10": 0,
+          "p25": 0.004169,
+          "p75": 0.031466,
+          "p90": 0.047165,
+          "p95": 0.05669,
+          "min": 0,
+          "max": 0.26788,
+          "sum": 1054.170341
+        },
+        "centerSlowerThanRecipientShare": 0.403054
+      },
+      "packagingArbitrage": {
+        "actualMultiRecipientCommands": 6055,
+        "actualSingleRecipientCommands": 316,
+        "specifiedPerRecipientModelSplittingDelta": 0,
+        "note": "Under the specified d=commander-to-actual-recipient formula, splitting a group into singleton orders leaves each recipient d and T unchanged. Only dispatch/decision overhead rises. A hypothetical group-centroid timer would differ; its per-command difference and recipient deviation are reported in unitIndependentVsGroupCenterUniform.",
+        "recipientEventsIfMultiCommandsSplitToSingletons": 51611,
+        "extraCommandsIfSplit": 45240
+      }
+    },
+    "T2": {
+      "previousStillInTransit": {
+        "successorEvents": 49811,
+        "count": 21186,
+        "share": 0.425328,
+        "tickCount": 21133,
+        "tickShare": 0.424264,
+        "pendingDepthStats": {
+          "n": 49811,
+          "mean": 0.425328,
+          "median": 0,
+          "p10": 0,
+          "p25": 0,
+          "p75": 1,
+          "p90": 1,
+          "p95": 1,
+          "min": 0,
+          "max": 1,
+          "sum": 21186
+        },
+        "maxPendingDepth": 1,
+        "multipleEarlierOutstandingEvents": 0
+      },
+      "newArrivalEarlierThanOld": {
+        "successorEvents": 49811,
+        "count": 0,
+        "share": 0,
+        "tickCount": 0,
+        "tickShare": 0,
+        "shareOfPendingSuccessors": 0
+      },
+      "targetDeadBeforeArrival": {
+        "unitTargetedRecipientEvents": 243,
+        "unitTargetedCommands": 43,
+        "count": 8,
+        "share": 0.032922,
+        "shareOfAllRecipientEvents": 0.000155,
+        "tickCount": 8,
+        "areaTargetEventsNotApplicable": 51368,
+        "note": "null/not applicable for area targets; only orders carrying target.unitId"
+      },
+      "recipientDeadBeforeArrival": {
+        "events": 51611,
+        "count": 434,
+        "share": 0.008409,
+        "tickCount": 434,
+        "tickShare": 0.008409,
+        "byType": {
+          "spear": {
+            "events": 22298,
+            "count": 124,
+            "share": 0.005561
+          },
+          "sword": {
+            "events": 13877,
+            "count": 43,
+            "share": 0.003099
+          },
+          "archer": {
+            "events": 8197,
+            "count": 23,
+            "share": 0.002806
+          },
+          "lancer": {
+            "events": 2466,
+            "count": 137,
+            "share": 0.055556
+          },
+          "horsearcher": {
+            "events": 4773,
+            "count": 107,
+            "share": 0.022418
+          }
+        }
+      },
+      "arrivalAfterTerminal": {
+        "events": 51611,
+        "count": 307,
+        "share": 0.005948,
+        "tickCount": 306,
+        "tickShare": 0.005929,
+        "byAction": {
+          "defendArea": {
+            "events": 17936,
+            "count": 29,
+            "share": 0.001617
+          },
+          "volley": {
+            "events": 8082,
+            "count": 0,
+            "share": 0
+          },
+          "move": {
+            "events": 820,
+            "count": 2,
+            "share": 0.002439
+          },
+          "retreat": {
+            "events": 19791,
+            "count": 265,
+            "share": 0.01339
+          },
+          "flank": {
+            "events": 1024,
+            "count": 0,
+            "share": 0
+          },
+          "charge": {
+            "events": 1391,
+            "count": 9,
+            "share": 0.00647
+          },
+          "holdPosition": {
+            "events": 647,
+            "count": 0,
+            "share": 0
+          },
+          "attackMove": {
+            "events": 1677,
+            "count": 2,
+            "share": 0.001193
+          },
+          "focus": {
+            "events": 243,
+            "count": 0,
+            "share": 0
+          }
+        }
+      },
+      "withinCommandArrivalSpread": {
+        "multiRecipientCommands": 6055,
+        "singleRecipientCommands": 316,
+        "continuousSeconds": {
+          "n": 6055,
+          "mean": 0.135676,
+          "median": 0.141145,
+          "p10": 0,
+          "p25": 0.058601,
+          "p75": 0.213197,
+          "p90": 0.263213,
+          "p95": 0.278913,
+          "min": 0,
+          "max": 0.888675,
+          "sum": 821.520933
+        },
+        "tickSpread": {
+          "n": 6055,
+          "mean": 4.071016,
+          "median": 4,
+          "p10": 0,
+          "p25": 2,
+          "p75": 6,
+          "p90": 8,
+          "p95": 8,
+          "min": 0,
+          "max": 27,
+          "sum": 24650
+        },
+        "zeroSpreadShare": 0.1564,
+        "positiveTickSpreadShare": 0.82114,
+        "tickSpreadIsZero": 1083
+      },
+      "mixedTypeWithinOneCommand": {
+        "commands": 0,
+        "note": "no mixed-type commands in the 18-match dataset; all 6,371 unit orders target a single recipient type. Cross-type differences below are between separate commands, not within one command."
+      },
+      "unitIndependentVsGroupCenterUniform": {
+        "pairedCommands": 6371,
+        "meanIndividualT": {
+          "n": 6371,
+          "mean": 1.017993,
+          "median": 0.94984,
+          "p10": 0,
+          "p25": 0.189089,
+          "p75": 1.824845,
+          "p90": 2.031114,
+          "p95": 2.070501,
+          "min": 0,
+          "max": 2.1,
+          "sum": 6485.63161
+        },
+        "centerT": {
+          "n": 6371,
+          "mean": 1.016716,
+          "median": 0.949167,
+          "p10": 0,
+          "p25": 0.18392,
+          "p75": 1.824517,
+          "p90": 2.032812,
+          "p95": 2.1,
+          "min": 0,
+          "max": 2.1,
+          "sum": 6477.495962
+        },
+        "differenceCenterMinusIndividualMeanT": {
+          "n": 6371,
+          "mean": -0.001277,
+          "median": -0.000379,
+          "p10": -0.004705,
+          "p25": -0.001874,
+          "p75": -0.000014,
+          "p90": 0,
+          "p95": 0,
+          "min": -0.143454,
+          "max": 0.077456,
+          "sum": -8.135804
+        },
+        "centerSlowerCommands": 308,
+        "centerFasterCommands": 4795,
+        "equalWithinTolerance": 1268,
+        "pairedTick": {
+          "meanOfRoundedIndividualTicks": {
+            "n": 6371,
+            "mean": 30.538288,
+            "median": 28.429,
+            "p10": 0,
+            "p25": 5.55,
+            "p75": 54.75,
+            "p90": 61,
+            "p95": 62,
+            "min": 0,
+            "max": 63,
+            "sum": 194559.435
+          },
+          "centerRoundedTick": {
+            "n": 6371,
+            "mean": 30.504316,
+            "median": 28,
+            "p10": 0,
+            "p25": 5.5,
+            "p75": 55,
+            "p90": 61,
+            "p95": 63,
+            "min": 0,
+            "max": 63,
+            "sum": 194343
+          },
+          "difference": {
+            "n": 6371,
+            "mean": -0.033972,
+            "median": 0,
+            "p10": -0.429,
+            "p25": -0.2,
+            "p75": 0.143,
+            "p90": 0.333,
+            "p95": 0.429,
+            "min": -4,
+            "max": 2.333,
+            "sum": -216.435
+          }
+        },
+        "synchronizationIndividualSpreadTicks": {
+          "n": 6055,
+          "mean": 4.071016,
+          "median": 4,
+          "p10": 0,
+          "p25": 2,
+          "p75": 6,
+          "p90": 8,
+          "p95": 8,
+          "min": 0,
+          "max": 27,
+          "sum": 24650
+        },
+        "synchronizationUniformCenterSpreadTicks": {
+          "constant": 0,
+          "note": "by construction identical for every recipient of a command"
+        },
+        "absolutePerRecipientDepartureFromCenterSec": {
+          "n": 51611,
+          "mean": 0.040851,
+          "median": 0.029932,
+          "p10": 0,
+          "p25": 0.008339,
+          "p75": 0.06293,
+          "p90": 0.094329,
+          "p95": 0.11338,
+          "min": 0,
+          "max": 0.53576,
+          "sum": 2108.340035
+        },
+        "centerSlowerThanRecipientShare": 0.403054
+      },
+      "packagingArbitrage": {
+        "actualMultiRecipientCommands": 6055,
+        "actualSingleRecipientCommands": 316,
+        "specifiedPerRecipientModelSplittingDelta": 0,
+        "note": "Under the specified d=commander-to-actual-recipient formula, splitting a group into singleton orders leaves each recipient d and T unchanged. Only dispatch/decision overhead rises. A hypothetical group-centroid timer would differ; its per-command difference and recipient deviation are reported in unitIndependentVsGroupCenterUniform.",
+        "recipientEventsIfMultiCommandsSplitToSingletons": 51611,
+        "extraCommandsIfSplit": 45240
+      }
+    },
+    "T3": {
+      "previousStillInTransit": {
+        "successorEvents": 49811,
+        "count": 24275,
+        "share": 0.487342,
+        "tickCount": 24175,
+        "tickShare": 0.485335,
+        "pendingDepthStats": {
+          "n": 49811,
+          "mean": 0.840417,
+          "median": 0,
+          "p10": 0,
+          "p25": 0,
+          "p75": 2,
+          "p90": 2,
+          "p95": 2,
+          "min": 0,
+          "max": 2,
+          "sum": 41862
+        },
+        "maxPendingDepth": 2,
+        "multipleEarlierOutstandingEvents": 17587
+      },
+      "newArrivalEarlierThanOld": {
+        "successorEvents": 49811,
+        "count": 0,
+        "share": 0,
+        "tickCount": 0,
+        "tickShare": 0,
+        "shareOfPendingSuccessors": 0
+      },
+      "targetDeadBeforeArrival": {
+        "unitTargetedRecipientEvents": 243,
+        "unitTargetedCommands": 43,
+        "count": 12,
+        "share": 0.049383,
+        "shareOfAllRecipientEvents": 0.000233,
+        "tickCount": 12,
+        "areaTargetEventsNotApplicable": 51368,
+        "note": "null/not applicable for area targets; only orders carrying target.unitId"
+      },
+      "recipientDeadBeforeArrival": {
+        "events": 51611,
+        "count": 628,
+        "share": 0.012168,
+        "tickCount": 622,
+        "tickShare": 0.012052,
+        "byType": {
+          "spear": {
+            "events": 22298,
+            "count": 186,
+            "share": 0.008342
+          },
+          "sword": {
+            "events": 13877,
+            "count": 56,
+            "share": 0.004035
+          },
+          "archer": {
+            "events": 8197,
+            "count": 34,
+            "share": 0.004148
+          },
+          "lancer": {
+            "events": 2466,
+            "count": 182,
+            "share": 0.073804
+          },
+          "horsearcher": {
+            "events": 4773,
+            "count": 170,
+            "share": 0.035617
+          }
+        }
+      },
+      "arrivalAfterTerminal": {
+        "events": 51611,
+        "count": 486,
+        "share": 0.009417,
+        "tickCount": 479,
+        "tickShare": 0.009281,
+        "byAction": {
+          "defendArea": {
+            "events": 17936,
+            "count": 41,
+            "share": 0.002286
+          },
+          "volley": {
+            "events": 8082,
+            "count": 2,
+            "share": 0.000247
+          },
+          "move": {
+            "events": 820,
+            "count": 2,
+            "share": 0.002439
+          },
+          "retreat": {
+            "events": 19791,
+            "count": 427,
+            "share": 0.021575
+          },
+          "flank": {
+            "events": 1024,
+            "count": 0,
+            "share": 0
+          },
+          "charge": {
+            "events": 1391,
+            "count": 10,
+            "share": 0.007189
+          },
+          "holdPosition": {
+            "events": 647,
+            "count": 0,
+            "share": 0
+          },
+          "attackMove": {
+            "events": 1677,
+            "count": 4,
+            "share": 0.002385
+          },
+          "focus": {
+            "events": 243,
+            "count": 0,
+            "share": 0
+          }
+        }
+      },
+      "withinCommandArrivalSpread": {
+        "multiRecipientCommands": 6055,
+        "singleRecipientCommands": 316,
+        "continuousSeconds": {
+          "n": 6055,
+          "mean": 0.203515,
+          "median": 0.211717,
+          "p10": 0,
+          "p25": 0.0879,
+          "p75": 0.319795,
+          "p90": 0.39482,
+          "p95": 0.41837,
+          "min": 0,
+          "max": 1.333012,
+          "sum": 1232.281408
+        },
+        "tickSpread": {
+          "n": 6055,
+          "mean": 6.125681,
+          "median": 6,
+          "p10": 0,
+          "p25": 3,
+          "p75": 9,
+          "p90": 12,
+          "p95": 13,
+          "min": 0,
+          "max": 40,
+          "sum": 37091
+        },
+        "zeroSpreadShare": 0.1564,
+        "positiveTickSpreadShare": 0.831379,
+        "tickSpreadIsZero": 1021
+      },
+      "mixedTypeWithinOneCommand": {
+        "commands": 0,
+        "note": "no mixed-type commands in the 18-match dataset; all 6,371 unit orders target a single recipient type. Cross-type differences below are between separate commands, not within one command."
+      },
+      "unitIndependentVsGroupCenterUniform": {
+        "pairedCommands": 6371,
+        "meanIndividualT": {
+          "n": 6371,
+          "mean": 1.526989,
+          "median": 1.42476,
+          "p10": 0,
+          "p25": 0.283634,
+          "p75": 2.737267,
+          "p90": 3.046671,
+          "p95": 3.105751,
+          "min": 0,
+          "max": 3.15,
+          "sum": 9728.44756
+        },
+        "centerT": {
+          "n": 6371,
+          "mean": 1.525074,
+          "median": 1.42375,
+          "p10": 0,
+          "p25": 0.27588,
+          "p75": 2.736775,
+          "p90": 3.049218,
+          "p95": 3.15,
+          "min": 0,
+          "max": 3.15,
+          "sum": 9716.243859
+        },
+        "differenceCenterMinusIndividualMeanT": {
+          "n": 6371,
+          "mean": -0.001915,
+          "median": -0.000568,
+          "p10": -0.007058,
+          "p25": -0.002809,
+          "p75": -0.000021,
+          "p90": 0,
+          "p95": 0,
+          "min": -0.215181,
+          "max": 0.116184,
+          "sum": -12.20358
+        },
+        "centerSlowerCommands": 308,
+        "centerFasterCommands": 4795,
+        "equalWithinTolerance": 1268,
+        "pairedTick": {
+          "meanOfRoundedIndividualTicks": {
+            "n": 6371,
+            "mean": 45.840847,
+            "median": 43,
+            "p10": 0,
+            "p25": 8.5,
+            "p75": 82.067,
+            "p90": 91.5,
+            "p95": 93.5,
+            "min": 0,
+            "max": 95,
+            "sum": 292052.035
+          },
+          "centerRoundedTick": {
+            "n": 6371,
+            "mean": 45.761262,
+            "median": 43,
+            "p10": 0,
+            "p25": 8,
+            "p75": 82,
+            "p90": 91,
+            "p95": 95,
+            "min": 0,
+            "max": 95,
+            "sum": 291545
+          },
+          "difference": {
+            "n": 6371,
+            "mean": -0.079585,
+            "median": 0,
+            "p10": -0.5,
+            "p25": -0.3,
+            "p75": 0.1,
+            "p90": 0.333,
+            "p95": 0.467,
+            "min": -7,
+            "max": 3,
+            "sum": -507.035
+          }
+        },
+        "synchronizationIndividualSpreadTicks": {
+          "n": 6055,
+          "mean": 6.125681,
+          "median": 6,
+          "p10": 0,
+          "p25": 3,
+          "p75": 9,
+          "p90": 12,
+          "p95": 13,
+          "min": 0,
+          "max": 40,
+          "sum": 37091
+        },
+        "synchronizationUniformCenterSpreadTicks": {
+          "constant": 0,
+          "note": "by construction identical for every recipient of a command"
+        },
+        "absolutePerRecipientDepartureFromCenterSec": {
+          "n": 51611,
+          "mean": 0.061276,
+          "median": 0.044897,
+          "p10": 0,
+          "p25": 0.012508,
+          "p75": 0.094396,
+          "p90": 0.141494,
+          "p95": 0.170071,
+          "min": 0,
+          "max": 0.803639,
+          "sum": 3162.510695
+        },
+        "centerSlowerThanRecipientShare": 0.403054
+      },
+      "packagingArbitrage": {
+        "actualMultiRecipientCommands": 6055,
+        "actualSingleRecipientCommands": 316,
+        "specifiedPerRecipientModelSplittingDelta": 0,
+        "note": "Under the specified d=commander-to-actual-recipient formula, splitting a group into singleton orders leaves each recipient d and T unchanged. Only dispatch/decision overhead rises. A hypothetical group-centroid timer would differ; its per-command difference and recipient deviation are reported in unitIndependentVsGroupCenterUniform.",
+        "recipientEventsIfMultiCommandsSplitToSingletons": 51611,
+        "extraCommandsIfSplit": 45240
+      }
+    }
+  },
+  "actionImpact": [
+    {
+      "action": "attackMove",
+      "acceptedRecipientEvents": 1677,
+      "commands": 215,
+      "meanDistance": 26.423663,
+      "updateIntervalSec": {
+        "n": 1526,
+        "mean": 3.218611,
+        "median": 2.4,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 4.8,
+        "p90": 7.2,
+        "p95": 8.4,
+        "min": 0,
+        "max": 21.6,
+        "sum": 4911.6
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 151,
+      "meanT1": 0.217059,
+      "p90T1": 0.529742,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 0.434118,
+      "p90T2": 1.059484,
+      "previousPendingShareT2": 0.03404,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 0.651176,
+      "p90T3": 1.589226,
+      "previousPendingShareT3": 0.160565,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "charge",
+      "acceptedRecipientEvents": 1391,
+      "commands": 202,
+      "meanDistance": 47.484763,
+      "updateIntervalSec": {
+        "n": 1132,
+        "mean": 6.553357,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 10.8,
+        "p90": 26.04,
+        "p95": 32.4,
+        "min": 1.2,
+        "max": 33.6,
+        "sum": 7418.4
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 259,
+      "meanT1": 0.493621,
+      "p90T1": 0.945968,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 0.987242,
+      "p90T2": 1.891936,
+      "previousPendingShareT2": 0.233645,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 1.480863,
+      "p90T3": 2.837904,
+      "previousPendingShareT3": 0.320633,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "defendArea",
+      "acceptedRecipientEvents": 17936,
+      "commands": 2527,
+      "meanDistance": 35.169263,
+      "updateIntervalSec": {
+        "n": 17560,
+        "mean": 1.556378,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 3.6,
+        "min": 0,
+        "max": 18,
+        "sum": 27330
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 376,
+      "meanT1": 0.31431,
+      "p90T1": 0.969174,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 0.628621,
+      "p90T2": 1.938348,
+      "previousPendingShareT2": 0.190087,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 0.942931,
+      "p90T3": 2.907522,
+      "previousPendingShareT3": 0.257599,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "flank",
+      "acceptedRecipientEvents": 1024,
+      "commands": 217,
+      "meanDistance": 56.981582,
+      "updateIntervalSec": {
+        "n": 900,
+        "mean": 2.269333,
+        "median": 1.2,
+        "p10": 0,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 4.8,
+        "p95": 8.4,
+        "min": 0,
+        "max": 9.6,
+        "sum": 2042.4
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 124,
+      "meanT1": 0.617547,
+      "p90T1": 1.02407,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 1.235094,
+      "p90T2": 2.04814,
+      "previousPendingShareT2": 0.327586,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 1.852641,
+      "p90T3": 3.07221,
+      "previousPendingShareT3": 0.455819,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "focus",
+      "acceptedRecipientEvents": 243,
+      "commands": 43,
+      "meanDistance": 21.798835,
+      "updateIntervalSec": {
+        "n": 203,
+        "mean": 1.696552,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 2.4,
+        "p95": 3.6,
+        "min": 1.2,
+        "max": 6,
+        "sum": 344.4
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 40,
+      "meanT1": 0.108384,
+      "p90T1": 0.307983,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 0.216768,
+      "p90T2": 0.615965,
+      "previousPendingShareT2": 0.028807,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 0.325152,
+      "p90T3": 0.923947,
+      "previousPendingShareT3": 0.032922,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "holdPosition",
+      "acceptedRecipientEvents": 647,
+      "commands": 57,
+      "meanDistance": 38.663947,
+      "updateIntervalSec": {
+        "n": 493,
+        "mean": 2.042191,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 9.6,
+        "min": 1.2,
+        "max": 13.2,
+        "sum": 1006.8
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 154,
+      "meanT1": 0.356659,
+      "p90T1": 0.588544,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 0.713318,
+      "p90T2": 1.177089,
+      "previousPendingShareT2": 0.040185,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 1.069978,
+      "p90T3": 1.765633,
+      "previousPendingShareT3": 0.38949,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "move",
+      "acceptedRecipientEvents": 820,
+      "commands": 135,
+      "meanDistance": 34.688981,
+      "updateIntervalSec": {
+        "n": 776,
+        "mean": 2.802062,
+        "median": 2.4,
+        "p10": 0,
+        "p25": 1.2,
+        "p75": 4.8,
+        "p90": 4.8,
+        "p95": 4.8,
+        "min": 0,
+        "max": 10.8,
+        "sum": 2174.4
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 44,
+      "meanT1": 0.295176,
+      "p90T1": 0.642364,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 0.590353,
+      "p90T2": 1.284728,
+      "previousPendingShareT2": 0.117403,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 0.885529,
+      "p90T3": 1.927093,
+      "previousPendingShareT3": 0.196133,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "retreat",
+      "acceptedRecipientEvents": 19791,
+      "commands": 1721,
+      "meanDistance": 70.337992,
+      "updateIntervalSec": {
+        "n": 19520,
+        "mean": 1.413135,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 1.2,
+        "p95": 1.2,
+        "min": 0,
+        "max": 48,
+        "sum": 27584.4
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 271,
+      "meanT1": 0.828738,
+      "p90T1": 0.998275,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 1.657477,
+      "p90T2": 1.996551,
+      "previousPendingShareT2": 0.858933,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 2.486215,
+      "p90T3": 2.994826,
+      "previousPendingShareT3": 0.88497,
+      "newArrivalEarlierShareT3": 0
+    },
+    {
+      "action": "volley",
+      "acceptedRecipientEvents": 8082,
+      "commands": 1254,
+      "meanDistance": 28.277218,
+      "updateIntervalSec": {
+        "n": 7701,
+        "mean": 2.475107,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 3.6,
+        "p95": 8.4,
+        "min": 0,
+        "max": 32.4,
+        "sum": 19060.8
+      },
+      "sameTickSuccessorShare": 0,
+      "noNextObserved": 381,
+      "meanT1": 0.225063,
+      "p90T1": 0.822899,
+      "previousPendingShareT1": 0,
+      "newArrivalEarlierShareT1": 0,
+      "meanT2": 0.450125,
+      "p90T2": 1.645797,
+      "previousPendingShareT2": 0.060757,
+      "newArrivalEarlierShareT2": 0,
+      "meanT3": 0.675188,
+      "p90T3": 2.468696,
+      "previousPendingShareT3": 0.151317,
+      "newArrivalEarlierShareT3": 0
+    }
+  ],
+  "warnings": [
+    "Static replay of original immediate execution traces only.",
+    "Do not interpret projected delay as actual win/loss change, actual failure rate, real casualties, or strategy-strength change.",
+    "No delayed commands were queued, dropped, cancelled, or simulated. Death and terminal comparisons use observed immediate-run event timestamps purely as static counterfactuals."
+  ]
+}

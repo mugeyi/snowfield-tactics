@@ -1,0 +1,1569 @@
+{
+  "schema": "d011-command-analysis/1",
+  "generatedAt": "2026-12-15T05:14:25.385Z",
+  "counts": {
+    "acceptedCommands": 7728,
+    "unitCommandsLatencyEligible": 6371,
+    "commanderSelfOrders": 1357,
+    "allRecipientRowsIncludingCommanderSelf": 52968,
+    "actualUnitRecipientEvents": 51611,
+    "byCommandType": {
+      "unit_order": 6371,
+      "commander_order": 1357
+    },
+    "byAction": {
+      "defendArea": 2527,
+      "volley": 1254,
+      "move": 1492,
+      "retreat": 1721,
+      "flank": 217,
+      "charge": 202,
+      "holdPosition": 57,
+      "attackMove": 215,
+      "focus": 43
+    },
+    "rejectedBatches": 0,
+    "rejectedCommands": 0,
+    "runtimeErrors": 0,
+    "commandsWithAnyRecipient": 6371,
+    "appliedCommands": 6371
+  },
+  "classificationRules": {
+    "compared": "previousEffectiveOrder[unit] immediately before apply versus newEffectiveOrder[unit] immediately after apply (orderFor resolution); bookkeeping fields version/issuedAt/source/agentId/unitIds ignored as semantically derived/not intent.",
+    "order": [
+      "initial_order(no previous)",
+      "action_changed",
+      "target_unit_changed",
+      "tracking_same_unit_moved(same unitId, x/z changed)",
+      "target_selector_changed(same x/z, priority/type/radius changed)",
+      "target_point_changed(x/z changed)",
+      "formation_context_changed(order.formation changed)",
+      "direction_context_changed(order.direction changed)",
+      "other_parameter_changed",
+      "repeat_same_intent(all compared fields equal)"
+    ],
+    "publicIntentRepeat": "same action and exact same target payload as previous effective order, regardless of derived direction/formation context; includes repeat_same_intent and derived-context-only changes",
+    "warning": "A repeat is semantically identical at issue time, not behavior-neutral: every accepted unit order gets a fresh orderVersion and several actions rewrite homes immediately."
+  },
+  "commandClassCounts": {
+    "recipientEventEqual": {
+      "total": 51611,
+      "counts": {
+        "action_changed": 6164,
+        "target_point_changed": 43033,
+        "target_selector_changed": 875,
+        "direction_context_changed": 844,
+        "repeat_same_intent": 635,
+        "tracking_same_unit_moved": 4,
+        "target_unit_changed": 56
+      },
+      "shares": {
+        "action_changed": 0.119432,
+        "target_point_changed": 0.833795,
+        "target_selector_changed": 0.016954,
+        "direction_context_changed": 0.016353,
+        "repeat_same_intent": 0.012304,
+        "tracking_same_unit_moved": 0.000078,
+        "target_unit_changed": 0.001085
+      },
+      "publicIntentRepeat": 1479,
+      "publicIntentRepeatShare": 0.028657,
+      "strictRepeat": 635,
+      "strictRepeatShare": 0.012304
+    },
+    "commandEqual": {
+      "total": 6371,
+      "counts": {
+        "action_changed": 743,
+        "target_point_changed": 5185,
+        "target_selector_changed": 153,
+        "mixed": 19,
+        "repeat_same_intent": 104,
+        "direction_context_changed": 158,
+        "tracking_same_unit_moved": 2,
+        "target_unit_changed": 7
+      },
+      "shares": {
+        "action_changed": 0.116622,
+        "target_point_changed": 0.813844,
+        "target_selector_changed": 0.024015,
+        "mixed": 0.002982,
+        "repeat_same_intent": 0.016324,
+        "direction_context_changed": 0.0248,
+        "tracking_same_unit_moved": 0.000314,
+        "target_unit_changed": 0.001099
+      },
+      "publicIntentRepeat": 262,
+      "publicIntentRepeatShare": 0.041124,
+      "strictRepeat": 104,
+      "strictRepeatShare": 0.016324
+    },
+    "mixedCommands": 19,
+    "commandCountsRaw": {
+      "action_changed": 743,
+      "target_point_changed": 5185,
+      "target_selector_changed": 153,
+      "mixed": 19,
+      "repeat_same_intent": 104,
+      "direction_context_changed": 158,
+      "tracking_same_unit_moved": 2,
+      "target_unit_changed": 7
+    }
+  },
+  "commanderSelfOrders": {
+    "count": 1357,
+    "byAction": {
+      "move": 1357
+    },
+    "note": "kept separate from unit-order delay statistics; no commanderToRecipient latency is defined for this row class"
+  },
+  "overwrittenSameTick": {
+    "recipientEvents": 0,
+    "recipientEventsDenominator": 51611,
+    "recipientEventShare": 0,
+    "commandsAnyRecipient": 0,
+    "commandsDenominator": 6371,
+    "commandShare": 0,
+    "recipientEventsNotEffectiveAtUpdate": 0,
+    "byAction": {
+      "defendArea": {
+        "events": 17936,
+        "overwritten": 0,
+        "share": 0
+      },
+      "volley": {
+        "events": 8082,
+        "overwritten": 0,
+        "share": 0
+      },
+      "move": {
+        "events": 820,
+        "overwritten": 0,
+        "share": 0
+      },
+      "retreat": {
+        "events": 19791,
+        "overwritten": 0,
+        "share": 0
+      },
+      "flank": {
+        "events": 1024,
+        "overwritten": 0,
+        "share": 0
+      },
+      "charge": {
+        "events": 1391,
+        "overwritten": 0,
+        "share": 0
+      },
+      "holdPosition": {
+        "events": 647,
+        "overwritten": 0,
+        "share": 0
+      },
+      "attackMove": {
+        "events": 1677,
+        "overwritten": 0,
+        "share": 0
+      },
+      "focus": {
+        "events": 243,
+        "overwritten": 0,
+        "share": 0
+      }
+    }
+  },
+  "stateEffectsByAction": {
+    "defendArea": {
+      "commands": 2527,
+      "recipientEvents": 17936,
+      "commandsWithAnyHomeChange": 2509,
+      "commandsWithAnyFormationTargetChange": 2509,
+      "commandsWithAnyFormationOffsetChange": 257,
+      "recipientHomeChanged": 17712,
+      "recipientFormationTargetChanged": 17712,
+      "recipientFormationOffsetChanged": 1619,
+      "recipientFormationChanged": 0
+    },
+    "volley": {
+      "commands": 1254,
+      "recipientEvents": 8082,
+      "commandsWithAnyHomeChange": 0,
+      "commandsWithAnyFormationTargetChange": 0,
+      "commandsWithAnyFormationOffsetChange": 0,
+      "recipientHomeChanged": 0,
+      "recipientFormationTargetChanged": 0,
+      "recipientFormationOffsetChanged": 0,
+      "recipientFormationChanged": 0
+    },
+    "move": {
+      "commands": 135,
+      "recipientEvents": 820,
+      "commandsWithAnyHomeChange": 130,
+      "commandsWithAnyFormationTargetChange": 130,
+      "commandsWithAnyFormationOffsetChange": 39,
+      "recipientHomeChanged": 793,
+      "recipientFormationTargetChanged": 793,
+      "recipientFormationOffsetChanged": 170,
+      "recipientFormationChanged": 0
+    },
+    "retreat": {
+      "commands": 1721,
+      "recipientEvents": 19791,
+      "commandsWithAnyHomeChange": 1696,
+      "commandsWithAnyFormationTargetChange": 1696,
+      "commandsWithAnyFormationOffsetChange": 91,
+      "recipientHomeChanged": 19585,
+      "recipientFormationTargetChanged": 19585,
+      "recipientFormationOffsetChanged": 589,
+      "recipientFormationChanged": 0
+    },
+    "flank": {
+      "commands": 217,
+      "recipientEvents": 1024,
+      "commandsWithAnyHomeChange": 0,
+      "commandsWithAnyFormationTargetChange": 0,
+      "commandsWithAnyFormationOffsetChange": 0,
+      "recipientHomeChanged": 0,
+      "recipientFormationTargetChanged": 0,
+      "recipientFormationOffsetChanged": 0,
+      "recipientFormationChanged": 0
+    },
+    "charge": {
+      "commands": 202,
+      "recipientEvents": 1391,
+      "commandsWithAnyHomeChange": 0,
+      "commandsWithAnyFormationTargetChange": 0,
+      "commandsWithAnyFormationOffsetChange": 0,
+      "recipientHomeChanged": 0,
+      "recipientFormationTargetChanged": 0,
+      "recipientFormationOffsetChanged": 0,
+      "recipientFormationChanged": 0
+    },
+    "holdPosition": {
+      "commands": 57,
+      "recipientEvents": 647,
+      "commandsWithAnyHomeChange": 57,
+      "commandsWithAnyFormationTargetChange": 57,
+      "commandsWithAnyFormationOffsetChange": 54,
+      "recipientHomeChanged": 647,
+      "recipientFormationTargetChanged": 647,
+      "recipientFormationOffsetChanged": 580,
+      "recipientFormationChanged": 0
+    },
+    "attackMove": {
+      "commands": 215,
+      "recipientEvents": 1677,
+      "commandsWithAnyHomeChange": 211,
+      "commandsWithAnyFormationTargetChange": 211,
+      "commandsWithAnyFormationOffsetChange": 47,
+      "recipientHomeChanged": 1652,
+      "recipientFormationTargetChanged": 1652,
+      "recipientFormationOffsetChanged": 222,
+      "recipientFormationChanged": 0
+    },
+    "focus": {
+      "commands": 43,
+      "recipientEvents": 243,
+      "commandsWithAnyHomeChange": 0,
+      "commandsWithAnyFormationTargetChange": 0,
+      "commandsWithAnyFormationOffsetChange": 0,
+      "recipientHomeChanged": 0,
+      "recipientFormationTargetChanged": 0,
+      "recipientFormationOffsetChanged": 0,
+      "recipientFormationChanged": 0
+    }
+  },
+  "intervals": {
+    "adjacentAcceptedCommandIntervalSec": {
+      "n": 49811,
+      "mean": 1.967156,
+      "median": 1.2,
+      "p10": 1.2,
+      "p25": 1.2,
+      "p75": 1.2,
+      "p90": 3.6,
+      "p95": 4.8,
+      "min": 1.2,
+      "max": 49.2,
+      "sum": 97986
+    },
+    "sameTickIntervalEvents": 0,
+    "gapsDenominator": 49811,
+    "byType": [
+      {
+        "type": "spear",
+        "n": 21758,
+        "mean": 1.583969,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 3.6,
+        "min": 1.2,
+        "max": 24,
+        "sum": 34464
+      },
+      {
+        "type": "sword",
+        "n": 13517,
+        "mean": 1.895924,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 4.8,
+        "min": 1.2,
+        "max": 31.2,
+        "sum": 25627.2
+      },
+      {
+        "type": "archer",
+        "n": 7765,
+        "mean": 2.530741,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 3.6,
+        "p95": 7.2,
+        "min": 1.2,
+        "max": 49.2,
+        "sum": 19651.2
+      },
+      {
+        "type": "lancer",
+        "n": 2178,
+        "mean": 4.897521,
+        "median": 2.4,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 4.8,
+        "p90": 10.8,
+        "p95": 22.68,
+        "min": 1.2,
+        "max": 34.8,
+        "sum": 10666.8
+      },
+      {
+        "type": "horsearcher",
+        "n": 4593,
+        "mean": 1.649641,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 3.6,
+        "min": 1.2,
+        "max": 32.4,
+        "sum": 7576.8
+      }
+    ],
+    "byAgent": [
+      {
+        "agent": "apex",
+        "n": 23412,
+        "mean": 1.819016,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 1.2,
+        "p95": 2.4,
+        "min": 1.2,
+        "max": 49.2,
+        "sum": 42586.8
+      },
+      {
+        "agent": "minimax",
+        "n": 14590,
+        "mean": 1.830021,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 3.6,
+        "p95": 4.8,
+        "min": 1.2,
+        "max": 18,
+        "sum": 26700
+      },
+      {
+        "agent": "muse",
+        "n": 11809,
+        "mean": 2.430282,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 4.8,
+        "p95": 7.2,
+        "min": 1.2,
+        "max": 32.4,
+        "sum": 28699.2
+      }
+    ],
+    "rightCensoredEventsWithoutNextEffectiveChange": 1800
+  },
+  "durationToNextEffectiveChangeSec": {
+    "completed": {
+      "n": 49811,
+      "mean": 1.967156,
+      "median": 1.2,
+      "p10": 1.2,
+      "p25": 1.2,
+      "p75": 1.2,
+      "p90": 3.6,
+      "p95": 4.8,
+      "min": 1.2,
+      "max": 49.2,
+      "sum": 97986
+    },
+    "censoredCount": 1800,
+    "completedCount": 49811,
+    "note": "completed gaps only: accepted event that became effective at that tick, to the next effective-order change for the same unit; right-censored at death/terminal excluded from quantiles and reported separately.",
+    "byType": [
+      {
+        "type": "spear",
+        "n": 21758,
+        "mean": 1.583969,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 3.6,
+        "min": 1.2,
+        "max": 24,
+        "sum": 34464
+      },
+      {
+        "type": "sword",
+        "n": 13517,
+        "mean": 1.895924,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 4.8,
+        "min": 1.2,
+        "max": 31.2,
+        "sum": 25627.2
+      },
+      {
+        "type": "archer",
+        "n": 7765,
+        "mean": 2.530741,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 3.6,
+        "p95": 7.2,
+        "min": 1.2,
+        "max": 49.2,
+        "sum": 19651.2
+      },
+      {
+        "type": "lancer",
+        "n": 2178,
+        "mean": 4.897521,
+        "median": 2.4,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 4.8,
+        "p90": 10.8,
+        "p95": 22.68,
+        "min": 1.2,
+        "max": 34.8,
+        "sum": 10666.8
+      },
+      {
+        "type": "horsearcher",
+        "n": 4593,
+        "mean": 1.649641,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 3.6,
+        "min": 1.2,
+        "max": 32.4,
+        "sum": 7576.8
+      }
+    ],
+    "byAction": [
+      {
+        "action": "attackMove",
+        "n": 1526,
+        "mean": 3.546527,
+        "median": 2.4,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 4.8,
+        "p90": 8.4,
+        "p95": 8.4,
+        "min": 1.2,
+        "max": 15.6,
+        "sum": 5412,
+        "censored": 151
+      },
+      {
+        "action": "charge",
+        "n": 1132,
+        "mean": 7.407774,
+        "median": 3.6,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 12,
+        "p90": 20.4,
+        "p95": 26.4,
+        "min": 1.2,
+        "max": 31.2,
+        "sum": 8385.6,
+        "censored": 259
+      },
+      {
+        "action": "defendArea",
+        "n": 17560,
+        "mean": 1.854806,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 2.4,
+        "p95": 3.6,
+        "min": 1.2,
+        "max": 49.2,
+        "sum": 32570.4,
+        "censored": 376
+      },
+      {
+        "action": "flank",
+        "n": 900,
+        "mean": 2.230667,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 4.8,
+        "p95": 4.8,
+        "min": 1.2,
+        "max": 13.2,
+        "sum": 2007.6,
+        "censored": 124
+      },
+      {
+        "action": "focus",
+        "n": 203,
+        "mean": 1.55468,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 2.4,
+        "p95": 2.4,
+        "min": 1.2,
+        "max": 3.6,
+        "sum": 315.6,
+        "censored": 40
+      },
+      {
+        "action": "holdPosition",
+        "n": 493,
+        "mean": 3.892089,
+        "median": 2.4,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 4.8,
+        "p90": 8.4,
+        "p95": 10.8,
+        "min": 1.2,
+        "max": 18,
+        "sum": 1918.8,
+        "censored": 154
+      },
+      {
+        "action": "move",
+        "n": 776,
+        "mean": 3.702062,
+        "median": 3.6,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 4.8,
+        "p90": 8.4,
+        "p95": 8.4,
+        "min": 1.2,
+        "max": 10.8,
+        "sum": 2872.8,
+        "censored": 44
+      },
+      {
+        "action": "retreat",
+        "n": 19520,
+        "mean": 1.38959,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 1.2,
+        "p90": 1.2,
+        "p95": 1.2,
+        "min": 1.2,
+        "max": 34.8,
+        "sum": 27124.8,
+        "censored": 271
+      },
+      {
+        "action": "volley",
+        "n": 7701,
+        "mean": 2.256642,
+        "median": 1.2,
+        "p10": 1.2,
+        "p25": 1.2,
+        "p75": 2.4,
+        "p90": 3.6,
+        "p95": 6,
+        "min": 1.2,
+        "max": 32.4,
+        "sum": 17378.4,
+        "censored": 381
+      }
+    ]
+  },
+  "farDistanceExposureByType": [
+    {
+      "type": "spear",
+      "events": 22298,
+      "commands": 1953,
+      "distance": {
+        "n": 22298,
+        "mean": 51.917782,
+        "median": 58.896375,
+        "p10": 12.929158,
+        "p25": 25.08562,
+        "p75": 77.649795,
+        "p90": 80.728366,
+        "p95": 82.846856,
+        "min": 0.9879,
+        "max": 97.286282,
+        "sum": 1157662.695504
+      },
+      "shareGe45m": 0.559557,
+      "shareGe65m": 0.489102,
+      "shareGe85m": 0.019329,
+      "bins": {
+        "n": 22298,
+        "bins": [
+          {
+            "label": "0–15m",
+            "lo": 0,
+            "hi": 15,
+            "upperInclusive": true,
+            "count": 3012,
+            "share": 0.135079
+          },
+          {
+            "label": "15–25m",
+            "lo": 15,
+            "hi": 25,
+            "upperInclusive": true,
+            "count": 2527,
+            "share": 0.113329
+          },
+          {
+            "label": "25–35m",
+            "lo": 25,
+            "hi": 35,
+            "upperInclusive": true,
+            "count": 2701,
+            "share": 0.121132
+          },
+          {
+            "label": "35–45m",
+            "lo": 35,
+            "hi": 45,
+            "upperInclusive": true,
+            "count": 1581,
+            "share": 0.070903
+          },
+          {
+            "label": "45–55m",
+            "lo": 45,
+            "hi": 55,
+            "upperInclusive": true,
+            "count": 1107,
+            "share": 0.049646
+          },
+          {
+            "label": "55–65m",
+            "lo": 55,
+            "hi": 65,
+            "upperInclusive": true,
+            "count": 464,
+            "share": 0.020809
+          },
+          {
+            "label": "65–75m",
+            "lo": 65,
+            "hi": 75,
+            "upperInclusive": true,
+            "count": 2656,
+            "share": 0.119114
+          },
+          {
+            "label": "75–85m",
+            "lo": 75,
+            "hi": 85,
+            "upperInclusive": true,
+            "count": 7819,
+            "share": 0.350659
+          },
+          {
+            "label": "85m以上",
+            "lo": 85,
+            "hi": null,
+            "upperInclusive": false,
+            "count": 431,
+            "share": 0.019329
+          }
+        ]
+      }
+    },
+    {
+      "type": "sword",
+      "events": 13877,
+      "commands": 1492,
+      "distance": {
+        "n": 13877,
+        "mean": 52.054868,
+        "median": 66.609735,
+        "p10": 15.822164,
+        "p25": 29.39638,
+        "p75": 71.928408,
+        "p90": 74.679222,
+        "p95": 76.351762,
+        "min": 1.017235,
+        "max": 102.2954,
+        "sum": 722365.405203
+      },
+      "shareGe45m": 0.616127,
+      "shareGe65m": 0.519709,
+      "shareGe85m": 0.004684,
+      "bins": {
+        "n": 13877,
+        "bins": [
+          {
+            "label": "0–15m",
+            "lo": 0,
+            "hi": 15,
+            "upperInclusive": true,
+            "count": 1297,
+            "share": 0.093464
+          },
+          {
+            "label": "15–25m",
+            "lo": 15,
+            "hi": 25,
+            "upperInclusive": true,
+            "count": 1072,
+            "share": 0.07725
+          },
+          {
+            "label": "25–35m",
+            "lo": 25,
+            "hi": 35,
+            "upperInclusive": true,
+            "count": 1887,
+            "share": 0.13598
+          },
+          {
+            "label": "35–45m",
+            "lo": 35,
+            "hi": 45,
+            "upperInclusive": true,
+            "count": 1071,
+            "share": 0.077178
+          },
+          {
+            "label": "45–55m",
+            "lo": 45,
+            "hi": 55,
+            "upperInclusive": true,
+            "count": 885,
+            "share": 0.063775
+          },
+          {
+            "label": "55–65m",
+            "lo": 55,
+            "hi": 65,
+            "upperInclusive": true,
+            "count": 453,
+            "share": 0.032644
+          },
+          {
+            "label": "65–75m",
+            "lo": 65,
+            "hi": 75,
+            "upperInclusive": true,
+            "count": 5965,
+            "share": 0.429848
+          },
+          {
+            "label": "75–85m",
+            "lo": 75,
+            "hi": 85,
+            "upperInclusive": true,
+            "count": 1182,
+            "share": 0.085177
+          },
+          {
+            "label": "85m以上",
+            "lo": 85,
+            "hi": null,
+            "upperInclusive": false,
+            "count": 65,
+            "share": 0.004684
+          }
+        ]
+      }
+    },
+    {
+      "type": "archer",
+      "events": 8197,
+      "commands": 878,
+      "distance": {
+        "n": 8197,
+        "mean": 25.345024,
+        "median": 16.056942,
+        "p10": 8.129559,
+        "p25": 11.223285,
+        "p75": 26.94669,
+        "p90": 70.859481,
+        "p95": 74.591405,
+        "min": 1.012991,
+        "max": 80.241493,
+        "sum": 207753.159183
+      },
+      "shareGe45m": 0.17726,
+      "shareGe65m": 0.141637,
+      "shareGe85m": 0,
+      "bins": {
+        "n": 8197,
+        "bins": [
+          {
+            "label": "0–15m",
+            "lo": 0,
+            "hi": 15,
+            "upperInclusive": true,
+            "count": 3579,
+            "share": 0.436623
+          },
+          {
+            "label": "15–25m",
+            "lo": 15,
+            "hi": 25,
+            "upperInclusive": true,
+            "count": 2330,
+            "share": 0.28425
+          },
+          {
+            "label": "25–35m",
+            "lo": 25,
+            "hi": 35,
+            "upperInclusive": true,
+            "count": 650,
+            "share": 0.079297
+          },
+          {
+            "label": "35–45m",
+            "lo": 35,
+            "hi": 45,
+            "upperInclusive": true,
+            "count": 185,
+            "share": 0.022569
+          },
+          {
+            "label": "45–55m",
+            "lo": 45,
+            "hi": 55,
+            "upperInclusive": true,
+            "count": 86,
+            "share": 0.010492
+          },
+          {
+            "label": "55–65m",
+            "lo": 55,
+            "hi": 65,
+            "upperInclusive": true,
+            "count": 206,
+            "share": 0.025131
+          },
+          {
+            "label": "65–75m",
+            "lo": 65,
+            "hi": 75,
+            "upperInclusive": true,
+            "count": 787,
+            "share": 0.096011
+          },
+          {
+            "label": "75–85m",
+            "lo": 75,
+            "hi": 85,
+            "upperInclusive": true,
+            "count": 374,
+            "share": 0.045626
+          },
+          {
+            "label": "85m以上",
+            "lo": 85,
+            "hi": null,
+            "upperInclusive": false,
+            "count": 0,
+            "share": 0
+          }
+        ]
+      }
+    },
+    {
+      "type": "lancer",
+      "events": 2466,
+      "commands": 464,
+      "distance": {
+        "n": 2466,
+        "mean": 53.34503,
+        "median": 51.657431,
+        "p10": 25.145716,
+        "p25": 30.27102,
+        "p75": 75.148118,
+        "p90": 84.626635,
+        "p95": 99.791309,
+        "min": 9.808468,
+        "max": 122.183698,
+        "sum": 131548.843738
+      },
+      "shareGe45m": 0.562855,
+      "shareGe65m": 0.334955,
+      "shareGe85m": 0.097729,
+      "bins": {
+        "n": 2466,
+        "bins": [
+          {
+            "label": "0–15m",
+            "lo": 0,
+            "hi": 15,
+            "upperInclusive": true,
+            "count": 52,
+            "share": 0.021087
+          },
+          {
+            "label": "15–25m",
+            "lo": 15,
+            "hi": 25,
+            "upperInclusive": true,
+            "count": 184,
+            "share": 0.074615
+          },
+          {
+            "label": "25–35m",
+            "lo": 25,
+            "hi": 35,
+            "upperInclusive": true,
+            "count": 585,
+            "share": 0.237226
+          },
+          {
+            "label": "35–45m",
+            "lo": 35,
+            "hi": 45,
+            "upperInclusive": true,
+            "count": 257,
+            "share": 0.104217
+          },
+          {
+            "label": "45–55m",
+            "lo": 45,
+            "hi": 55,
+            "upperInclusive": true,
+            "count": 250,
+            "share": 0.101379
+          },
+          {
+            "label": "55–65m",
+            "lo": 55,
+            "hi": 65,
+            "upperInclusive": true,
+            "count": 312,
+            "share": 0.126521
+          },
+          {
+            "label": "65–75m",
+            "lo": 65,
+            "hi": 75,
+            "upperInclusive": true,
+            "count": 201,
+            "share": 0.081509
+          },
+          {
+            "label": "75–85m",
+            "lo": 75,
+            "hi": 85,
+            "upperInclusive": true,
+            "count": 384,
+            "share": 0.155718
+          },
+          {
+            "label": "85m以上",
+            "lo": 85,
+            "hi": null,
+            "upperInclusive": false,
+            "count": 241,
+            "share": 0.097729
+          }
+        ]
+      }
+    },
+    {
+      "type": "horsearcher",
+      "events": 4773,
+      "commands": 1584,
+      "distance": {
+        "n": 4773,
+        "mean": 54.375038,
+        "median": 50.448855,
+        "p10": 20.542564,
+        "p25": 30.610456,
+        "p75": 81.952488,
+        "p90": 85.464154,
+        "p95": 88.005232,
+        "min": 1.177975,
+        "max": 98.720481,
+        "sum": 259532.057937
+      },
+      "shareGe45m": 0.561073,
+      "shareGe65m": 0.428033,
+      "shareGe85m": 0.119003,
+      "bins": {
+        "n": 4773,
+        "bins": [
+          {
+            "label": "0–15m",
+            "lo": 0,
+            "hi": 15,
+            "upperInclusive": true,
+            "count": 214,
+            "share": 0.044836
+          },
+          {
+            "label": "15–25m",
+            "lo": 15,
+            "hi": 25,
+            "upperInclusive": true,
+            "count": 533,
+            "share": 0.11167
+          },
+          {
+            "label": "25–35m",
+            "lo": 25,
+            "hi": 35,
+            "upperInclusive": true,
+            "count": 835,
+            "share": 0.174942
+          },
+          {
+            "label": "35–45m",
+            "lo": 35,
+            "hi": 45,
+            "upperInclusive": true,
+            "count": 513,
+            "share": 0.10748
+          },
+          {
+            "label": "45–55m",
+            "lo": 45,
+            "hi": 55,
+            "upperInclusive": true,
+            "count": 482,
+            "share": 0.100985
+          },
+          {
+            "label": "55–65m",
+            "lo": 55,
+            "hi": 65,
+            "upperInclusive": true,
+            "count": 153,
+            "share": 0.032055
+          },
+          {
+            "label": "65–75m",
+            "lo": 65,
+            "hi": 75,
+            "upperInclusive": true,
+            "count": 111,
+            "share": 0.023256
+          },
+          {
+            "label": "75–85m",
+            "lo": 75,
+            "hi": 85,
+            "upperInclusive": true,
+            "count": 1364,
+            "share": 0.285774
+          },
+          {
+            "label": "85m以上",
+            "lo": 85,
+            "hi": null,
+            "upperInclusive": false,
+            "count": 568,
+            "share": 0.119003
+          }
+        ]
+      }
+    }
+  ],
+  "byAgent": [
+    {
+      "agent": "apex",
+      "acceptedCommands": 2808,
+      "unitOrders": 2786,
+      "recipientEvents": 24012,
+      "distance": {
+        "n": 24012,
+        "mean": 70.770012,
+        "median": 75.101331,
+        "p10": 50.589747,
+        "p25": 70.578871,
+        "p75": 78.984401,
+        "p90": 82.846775,
+        "p95": 85.063465,
+        "min": 1.012991,
+        "max": 122.183698,
+        "sum": 1699329.537324
+      },
+      "commandClasses": {
+        "total": 24012,
+        "counts": {
+          "action_changed": 2278,
+          "target_point_changed": 21716,
+          "direction_context_changed": 18
+        },
+        "shares": {
+          "action_changed": 0.094869,
+          "target_point_changed": 0.904381,
+          "direction_context_changed": 0.00075
+        },
+        "publicIntentRepeat": 18,
+        "publicIntentRepeatShare": 0.00075,
+        "strictRepeat": 0,
+        "strictRepeatShare": 0
+      }
+    },
+    {
+      "agent": "minimax",
+      "acceptedCommands": 2460,
+      "unitOrders": 1702,
+      "recipientEvents": 15190,
+      "distance": {
+        "n": 15190,
+        "mean": 32.020874,
+        "median": 29.970638,
+        "p10": 11.728099,
+        "p25": 18.298981,
+        "p75": 42.526009,
+        "p90": 56.327898,
+        "p95": 64.968442,
+        "min": 1.602135,
+        "max": 83.359672,
+        "sum": 486397.068488
+      },
+      "commandClasses": {
+        "total": 15190,
+        "counts": {
+          "action_changed": 2327,
+          "target_point_changed": 12071,
+          "target_selector_changed": 750,
+          "repeat_same_intent": 42
+        },
+        "shares": {
+          "action_changed": 0.153193,
+          "target_point_changed": 0.794668,
+          "target_selector_changed": 0.049375,
+          "repeat_same_intent": 0.002765
+        },
+        "publicIntentRepeat": 42,
+        "publicIntentRepeatShare": 0.002765,
+        "strictRepeat": 42,
+        "strictRepeatShare": 0.002765
+      }
+    },
+    {
+      "agent": "muse",
+      "acceptedCommands": 2460,
+      "unitOrders": 1883,
+      "recipientEvents": 12409,
+      "distance": {
+        "n": 12409,
+        "mean": 23.622819,
+        "median": 18.572873,
+        "p10": 7.830372,
+        "p25": 11.759718,
+        "p75": 30.337274,
+        "p90": 47.70823,
+        "p95": 58.782351,
+        "min": 0.9879,
+        "max": 106.422211,
+        "sum": 293135.555753
+      },
+      "commandClasses": {
+        "total": 12409,
+        "counts": {
+          "action_changed": 1559,
+          "target_point_changed": 9246,
+          "direction_context_changed": 826,
+          "target_selector_changed": 125,
+          "repeat_same_intent": 593,
+          "tracking_same_unit_moved": 4,
+          "target_unit_changed": 56
+        },
+        "shares": {
+          "action_changed": 0.125635,
+          "target_point_changed": 0.745104,
+          "direction_context_changed": 0.066565,
+          "target_selector_changed": 0.010073,
+          "repeat_same_intent": 0.047788,
+          "tracking_same_unit_moved": 0.000322,
+          "target_unit_changed": 0.004513
+        },
+        "publicIntentRepeat": 1419,
+        "publicIntentRepeatShare": 0.114352,
+        "strictRepeat": 593,
+        "strictRepeatShare": 0.047788
+      }
+    }
+  ],
+  "weighting": {
+    "definitions": {
+      "commandEqual": "each accepted unit-order command has equal weight; rates weight each match by its command count",
+      "unitEventEqual": "each actual recipient-event has equal weight; rates weight each match by its recipient-event count",
+      "matchEqual": "compute the statistic per match, then take the arithmetic mean of the 18 match values",
+      "sizeBiasedCoverage": "unitEventEqual coverage is the mean command recipient count experienced by a randomly selected recipient-event"
+    },
+    "acceptedCommands": {
+      "commandEqual": 7728,
+      "unitEventEqual": 52968,
+      "matchEqual": 18
+    },
+    "ratesPerSecond": {
+      "allAccepted": {
+        "matchEqual": 4.377067,
+        "commandEqual": 4.303491,
+        "unitEventEqual": 4.290067,
+        "pooled": 4.24561
+      },
+      "combatOrders": {
+        "matchEqual": 3.653029,
+        "commandEqual": 3.603517,
+        "unitEventEqual": 3.579483,
+        "pooled": 3.500101
+      },
+      "commanderSelfOrders": {
+        "matchEqual": 0.724038,
+        "commandEqual": 0.813864,
+        "unitEventEqual": null,
+        "pooled": 0.745509
+      },
+      "actualRecipientEvents": {
+        "matchEqual": 29.266122,
+        "commandEqual": 28.997123,
+        "unitEventEqual": 29.221013,
+        "pooled": 28.354057
+      }
+    },
+    "commandsPerDecision": {
+      "allAcceptedPerDecision": {
+        "commandEqual": 2.567537,
+        "unitEventEqual": 2.559264,
+        "matchEqual": 2.610789,
+        "pooled": 2.53377
+      },
+      "unitOrdersPerDecision": {
+        "commandEqual": 2.127126,
+        "unitEventEqual": 2.13518,
+        "matchEqual": 2.17871,
+        "pooled": 2.088852
+      },
+      "note": "For this per-match ratio, commandEqual weights each match by all accepted commands; unitEventEqual weights by actual unit recipient-events; matchEqual is unweighted across the 18 matches; pooled is sum(nominator)/sum(decisions)."
+    },
+    "coverage": {
+      "commandEqual": {
+        "n": 6371,
+        "mean": 8.100926,
+        "median": 9,
+        "p10": 2,
+        "p25": 4,
+        "p75": 11,
+        "p90": 15,
+        "p95": 15,
+        "min": 1,
+        "max": 15,
+        "sum": 51611
+      },
+      "unitEventEqualSizeBiased": {
+        "n": 51611,
+        "mean": 10.460696,
+        "median": 10,
+        "p10": 5,
+        "p25": 8,
+        "p75": 14,
+        "p90": 15,
+        "p95": 15,
+        "min": 1,
+        "max": 15,
+        "sum": 539887
+      },
+      "matchEqual": {
+        "n": 18,
+        "mean": 8.04222,
+        "perMatchMean": [
+          10,
+          9,
+          9.73,
+          9.228,
+          9.4835,
+          9.04494,
+          7.70405,
+          8.3601399,
+          7.09803922,
+          7.279661017,
+          7.0767195767,
+          7.38356164384,
+          7.359060402685,
+          7.4290540540541,
+          7.13694267515924,
+          6.783132530120482,
+          7.852941176470587,
+          7.212014134275619
+        ]
+      }
+    },
+    "recipientDistanceMeters": {
+      "commandEqual": {
+        "n": 6371,
+        "mean": 48.401818,
+        "median": 46.661342,
+        "p10": 11.678548,
+        "p25": 21.242337,
+        "p75": 75.828155,
+        "p90": 82.76269,
+        "p95": 85.819658,
+        "min": 1.645485,
+        "max": 118.603399,
+        "sum": 308367.983812
+      },
+      "unitEventEqual": {
+        "n": 51611,
+        "mean": 48.029725,
+        "median": 47.49237,
+        "p10": 11.986899,
+        "p25": 21.511962,
+        "p75": 74.718706,
+        "p90": 79.817786,
+        "p95": 82.831296,
+        "min": 0.9879,
+        "max": 122.183698,
+        "sum": 2478862.161565
+      },
+      "matchEqual": {
+        "eventMeanOfMatchMeans": {
+          "n": 18,
+          "mean": 44.206903,
+          "median": 47.228175,
+          "p10": 25.640392,
+          "p25": 35.468953,
+          "p75": 49.932837,
+          "p90": 55.498131,
+          "p95": 64.560947,
+          "min": 24.733195,
+          "max": 64.992658,
+          "sum": 795.724249
+        },
+        "commandMeanOfMatchMeans": {
+          "n": 18,
+          "mean": 45.416945,
+          "median": 46.842564,
+          "p10": 27.542541,
+          "p25": 36.879877,
+          "p75": 53.562758,
+          "p90": 59.023915,
+          "p95": 67.699351,
+          "min": 26.164381,
+          "max": 68.054026,
+          "sum": 817.505009
+        },
+        "note": "n=18 match means; percentiles are across match means"
+      },
+      "distribution": {
+        "unitEventEqual": {
+          "n": 51611,
+          "bins": [
+            {
+              "label": "0–15m",
+              "lo": 0,
+              "hi": 15,
+              "upperInclusive": true,
+              "count": 8154,
+              "share": 0.15799
+            },
+            {
+              "label": "15–25m",
+              "lo": 15,
+              "hi": 25,
+              "upperInclusive": true,
+              "count": 6646,
+              "share": 0.128771
+            },
+            {
+              "label": "25–35m",
+              "lo": 25,
+              "hi": 35,
+              "upperInclusive": true,
+              "count": 6658,
+              "share": 0.129004
+            },
+            {
+              "label": "35–45m",
+              "lo": 35,
+              "hi": 45,
+              "upperInclusive": true,
+              "count": 3607,
+              "share": 0.069888
+            },
+            {
+              "label": "45–55m",
+              "lo": 45,
+              "hi": 55,
+              "upperInclusive": true,
+              "count": 2810,
+              "share": 0.054446
+            },
+            {
+              "label": "55–65m",
+              "lo": 55,
+              "hi": 65,
+              "upperInclusive": true,
+              "count": 1588,
+              "share": 0.030769
+            },
+            {
+              "label": "65–75m",
+              "lo": 65,
+              "hi": 75,
+              "upperInclusive": true,
+              "count": 9720,
+              "share": 0.188332
+            },
+            {
+              "label": "75–85m",
+              "lo": 75,
+              "hi": 85,
+              "upperInclusive": true,
+              "count": 11123,
+              "share": 0.215516
+            },
+            {
+              "label": "85m以上",
+              "lo": 85,
+              "hi": null,
+              "upperInclusive": false,
+              "count": 1305,
+              "share": 0.025285
+            }
+          ]
+        },
+        "commandMean": {
+          "n": 6371,
+          "bins": [
+            {
+              "label": "0–15m",
+              "lo": 0,
+              "hi": 15,
+              "upperInclusive": true,
+              "count": 1006,
+              "share": 0.157903
+            },
+            {
+              "label": "15–25m",
+              "lo": 15,
+              "hi": 25,
+              "upperInclusive": true,
+              "count": 859,
+              "share": 0.13483
+            },
+            {
+              "label": "25–35m",
+              "lo": 25,
+              "hi": 35,
+              "upperInclusive": true,
+              "count": 790,
+              "share": 0.123999
+            },
+            {
+              "label": "35–45m",
+              "lo": 35,
+              "hi": 45,
+              "upperInclusive": true,
+              "count": 445,
+              "share": 0.069848
+            },
+            {
+              "label": "45–55m",
+              "lo": 45,
+              "hi": 55,
+              "upperInclusive": true,
+              "count": 387,
+              "share": 0.060744
+            },
+            {
+              "label": "55–65m",
+              "lo": 55,
+              "hi": 65,
+              "upperInclusive": true,
+              "count": 219,
+              "share": 0.034375
+            },
+            {
+              "label": "65–75m",
+              "lo": 65,
+              "hi": 75,
+              "upperInclusive": true,
+              "count": 1021,
+              "share": 0.160257
+            },
+            {
+              "label": "75–85m",
+              "lo": 75,
+              "hi": 85,
+              "upperInclusive": true,
+              "count": 1278,
+              "share": 0.200596
+            },
+            {
+              "label": "85m以上",
+              "lo": 85,
+              "hi": null,
+              "upperInclusive": false,
+              "count": 366,
+              "share": 0.057448
+            }
+          ]
+        }
+      }
+    }
+  }
+}

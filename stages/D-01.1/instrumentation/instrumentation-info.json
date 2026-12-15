@@ -1,0 +1,19 @@
+{
+  "schema": "d01-diagnostic-instrumentation/1",
+  "officialEngineRawSha256": "f1386e2c824ff64a856ad317983826b3125bd737f619b51942b42b08643901eb",
+  "officialEngineCanonicalSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+  "instrumentedEngineRawSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+  "instrumentedEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+  "evaluatorSourceSha256": "ebe4f3aff02bf5ed5c3a24cad7e485a28f3ce336ed01925a1c53231d2b81ad65",
+  "loaderSourceSha256": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc",
+  "hooksSha256": "ac0cece86f66a1df5d0302b491384f97e610dd4f40c7df670c98f70032e940cf",
+  "officialEngineBytes": 248488,
+  "instrumentedEngineBytes": 256202,
+  "method": "temporary source copy; passive JSON-clone telemetry and read-only hooks; no RNG or game-state write",
+  "hooks": [
+    "finishAgentDecision: record validation summary and wrap already-accepted apply for before/after snapshots",
+    "updateUnits: read effective orders at start of phase, accumulate commander displacement start/end",
+    "resolveAttack: renamed core plus passive pre/post HP snapshot wrapper for commander damage",
+    "killUnit: record all-unit death (and the commander-death subset) after the existing dead flag is set"
+  ]
+}

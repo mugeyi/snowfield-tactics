@@ -1,0 +1,1490 @@
+{
+  "schema": "d011-behavior-parity/1",
+  "generatedAt": "2026-12-15T05:10:54.511Z",
+  "officialEvaluatorIdentity": {
+    "rulesId": "snowfield-tactics-headless",
+    "rulesVersion": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "evaluator": "snowfield-tick-exact",
+    "evaluatorVersion": "1.2.0",
+    "resultSchema": "snowfield-eval-result/1",
+    "baselineTag": "stable-2026-12-15-d2.1",
+    "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
+    "engineCanonicalLfSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+    "evaluatorCanonicalLfSha256": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd",
+    "loaderCanonicalLfSha256": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+  },
+  "instrumentation": {
+    "schema": "d01-diagnostic-instrumentation/1",
+    "officialEngineRawSha256": "f1386e2c824ff64a856ad317983826b3125bd737f619b51942b42b08643901eb",
+    "officialEngineCanonicalSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+    "instrumentedEngineRawSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+    "instrumentedEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+    "evaluatorSourceSha256": "ebe4f3aff02bf5ed5c3a24cad7e485a28f3ce336ed01925a1c53231d2b81ad65",
+    "loaderSourceSha256": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc",
+    "hooksSha256": "ac0cece86f66a1df5d0302b491384f97e610dd4f40c7df670c98f70032e940cf",
+    "officialEngineBytes": 248488,
+    "instrumentedEngineBytes": 256202,
+    "method": "temporary source copy; passive JSON-clone telemetry and read-only hooks; no RNG or game-state write",
+    "hooks": [
+      "finishAgentDecision: record validation summary and wrap already-accepted apply for before/after snapshots",
+      "updateUnits: read effective orders at start of phase, accumulate commander displacement start/end",
+      "resolveAttack: renamed core plus passive pre/post HP snapshot wrapper for commander damage",
+      "killUnit: record all-unit death (and the commander-death subset) after the existing dead flag is set"
+    ]
+  },
+  "counts": {
+    "controlRuns": 18,
+    "diagnosticRuns": 18,
+    "pairedMatches": 18,
+    "controlValid": 18,
+    "diagnosticValid": 18,
+    "rawResultDigestEqual": 0,
+    "normalizedResultDigestEqual": 18,
+    "fieldEqualCounts": {
+      "config": 18,
+      "protocol": 18,
+      "termination": 18,
+      "engineResult": 18,
+      "evaluatorResult": 18,
+      "outcome": 18,
+      "finalState": 18,
+      "combatStats": 18,
+      "runtime": 18
+    },
+    "deterministicDiffExcludingIdentityAndMeta": 0,
+    "rejectedBatches": 0,
+    "rejectedCommands": 0,
+    "runtimeErrors": 0
+  },
+  "normalizedDigestRule": "Take diagnostic deterministic result, replace ONLY rules.engineSha256 with official canonical-LF engine hash, hash with official canonicalJson; equals official control resultDigest iff only that declared identity digest differs.",
+  "perMatch": [
+    {
+      "matchId": "apex-vs-minimax__993100__player-apex",
+      "pairId": "apex-vs-minimax",
+      "seed": 993100,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "minimax",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2146,
+        "elapsedSeconds": 71.53333333333184,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2146,
+        "elapsedSeconds": 71.53333333333184,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "dcac66f6d23978d7ff6b570095f09110296a20df69c9f339411a059b4560b5e1",
+      "controlDigest": "50405a07bbf1b2f597447ecebed406cb2988f5274641fd7955576ea67ac35f31",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "50405a07bbf1b2f597447ecebed406cb2988f5274641fd7955576ea67ac35f31",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 60,
+          "acceptedCommands": 148,
+          "commanderOrders": 3,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 60,
+          "acceptedCommands": 147,
+          "commanderOrders": 34,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2146,
+      "elapsedSeconds": 71.533333
+    },
+    {
+      "matchId": "apex-vs-minimax__993100__player-minimax",
+      "pairId": "apex-vs-minimax",
+      "seed": 993100,
+      "orientation": 1,
+      "playerKey": "minimax",
+      "enemyKey": "apex",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "hp-threshold",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "1169463352e5dfe26a8b555cc4d22c067d95352226ef164030fb895231d6cbd2",
+      "controlDigest": "fcdaf108ce06622d26b4c3d822f5048c811159c1631b572aadf7c926eaeb6098",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "fcdaf108ce06622d26b4c3d822f5048c811159c1631b572aadf7c926eaeb6098",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 201,
+          "acceptedCommands": 312,
+          "commanderOrders": 169,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 201,
+          "acceptedCommands": 612,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 7201,
+      "elapsedSeconds": 240.033333
+    },
+    {
+      "matchId": "apex-vs-minimax__993101__player-apex",
+      "pairId": "apex-vs-minimax",
+      "seed": 993101,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "minimax",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2108,
+        "elapsedSeconds": 70.26666666666524,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2108,
+        "elapsedSeconds": 70.26666666666524,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "fd5a9416d9e4cb7e537de5df99302d01fb3af830982152823092545cbc2d1bc6",
+      "controlDigest": "a77d36b53d312c3df3b1658cc3e892c1c783ef075f02168ee6b348f5834853ec",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "a77d36b53d312c3df3b1658cc3e892c1c783ef075f02168ee6b348f5834853ec",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 59,
+          "acceptedCommands": 131,
+          "commanderOrders": 3,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 59,
+          "acceptedCommands": 156,
+          "commanderOrders": 33,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2108,
+      "elapsedSeconds": 70.266667
+    },
+    {
+      "matchId": "apex-vs-minimax__993101__player-minimax",
+      "pairId": "apex-vs-minimax",
+      "seed": 993101,
+      "orientation": 1,
+      "playerKey": "minimax",
+      "enemyKey": "apex",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2231,
+        "elapsedSeconds": 74.36666666666501,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2231,
+        "elapsedSeconds": 74.36666666666501,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "ce53c44e3ef03117c5798fd71442bd93ad0175f0c7409e01233f2c5c65eea58f",
+      "controlDigest": "8cb42ff00d90a48cf2dfaab62d2b58c93ea4c9555ad97434a22e5d0030393e5c",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "8cb42ff00d90a48cf2dfaab62d2b58c93ea4c9555ad97434a22e5d0030393e5c",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 62,
+          "acceptedCommands": 149,
+          "commanderOrders": 34,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 62,
+          "acceptedCommands": 153,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2231,
+      "elapsedSeconds": 74.366667
+    },
+    {
+      "matchId": "apex-vs-minimax__993102__player-apex",
+      "pairId": "apex-vs-minimax",
+      "seed": 993102,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "minimax",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2106,
+        "elapsedSeconds": 70.19999999999858,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2106,
+        "elapsedSeconds": 70.19999999999858,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "e5e78afd2069db81ccae5aba5f525013634430ac40d90d4620fa0b4b063c23d3",
+      "controlDigest": "039ca374b3e154d01c4ec227469dd654dbcc9fea1c781077af4550821bb530f2",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "039ca374b3e154d01c4ec227469dd654dbcc9fea1c781077af4550821bb530f2",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 59,
+          "acceptedCommands": 162,
+          "commanderOrders": 7,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 59,
+          "acceptedCommands": 152,
+          "commanderOrders": 34,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2106,
+      "elapsedSeconds": 70.2
+    },
+    {
+      "matchId": "apex-vs-minimax__993102__player-minimax",
+      "pairId": "apex-vs-minimax",
+      "seed": 993102,
+      "orientation": 1,
+      "playerKey": "minimax",
+      "enemyKey": "apex",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 7201,
+        "elapsedSeconds": 240.03333333332228,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "hp-threshold",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "5d88faf693dd5e67a68d423a75273fc5b9cf3cd141fd3455a808db289fd26498",
+      "controlDigest": "5469015986c2be3ebe60638d3bb0f9e6fe61bedce60eaf8f6d94755786eb0653",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "5469015986c2be3ebe60638d3bb0f9e6fe61bedce60eaf8f6d94755786eb0653",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 201,
+          "acceptedCommands": 295,
+          "commanderOrders": 175,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 201,
+          "acceptedCommands": 593,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 7201,
+      "elapsedSeconds": 240.033333
+    },
+    {
+      "matchId": "apex-vs-muse__993100__player-apex",
+      "pairId": "apex-vs-muse",
+      "seed": 993100,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "muse",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2155,
+        "elapsedSeconds": 71.83333333333182,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2155,
+        "elapsedSeconds": 71.83333333333182,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "fb23f9fee4ca329dcba9da69cfc8bed1d255c5d342ce1c745e43a5e5dbc9ebbd",
+      "controlDigest": "0126da689b665876f97420adda1b5af12274b0b23d9f28dc215ba1b68d25a704",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "0126da689b665876f97420adda1b5af12274b0b23d9f28dc215ba1b68d25a704",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 60,
+          "acceptedCommands": 139,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 60,
+          "acceptedCommands": 223,
+          "commanderOrders": 40,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2155,
+      "elapsedSeconds": 71.833333
+    },
+    {
+      "matchId": "apex-vs-muse__993100__player-muse",
+      "pairId": "apex-vs-muse",
+      "seed": 993100,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "apex",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2311,
+        "elapsedSeconds": 77.03333333333153,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2311,
+        "elapsedSeconds": 77.03333333333153,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "245380f1bc0fe22a23a8f90d613da66b440d4a5ae1ad52a923bd78820c2bdf1f",
+      "controlDigest": "2833b53832d6b24abd96c3ba4640766d27f15bc8724a73419e94da82ed4cee54",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "2833b53832d6b24abd96c3ba4640766d27f15bc8724a73419e94da82ed4cee54",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 65,
+          "acceptedCommands": 187,
+          "commanderOrders": 39,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 65,
+          "acceptedCommands": 139,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2311,
+      "elapsedSeconds": 77.033333
+    },
+    {
+      "matchId": "apex-vs-muse__993101__player-apex",
+      "pairId": "apex-vs-muse",
+      "seed": 993101,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "muse",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2379,
+        "elapsedSeconds": 79.29999999999806,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2379,
+        "elapsedSeconds": 79.29999999999806,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "5e4250e5278087c6d61d1eaf113fea5c519920d76ee1685450324cd073cae0bb",
+      "controlDigest": "5eabc307089428003bfa52a3320d6b427ec3bbd460d1b98219b277f4280ac03f",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "5eabc307089428003bfa52a3320d6b427ec3bbd460d1b98219b277f4280ac03f",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 67,
+          "acceptedCommands": 178,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 67,
+          "acceptedCommands": 223,
+          "commanderOrders": 43,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2379,
+      "elapsedSeconds": 79.3
+    },
+    {
+      "matchId": "apex-vs-muse__993101__player-muse",
+      "pairId": "apex-vs-muse",
+      "seed": 993101,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "apex",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2384,
+        "elapsedSeconds": 79.46666666666472,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2384,
+        "elapsedSeconds": 79.46666666666472,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "3ea8ef4075b31ea2ecd35b036875247635ffc021c17376a602979d54faa41bad",
+      "controlDigest": "391eeed0f60f615bebb0948d7d08027b9860d3bc74d17e77e2179b707d401d72",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "391eeed0f60f615bebb0948d7d08027b9860d3bc74d17e77e2179b707d401d72",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 67,
+          "acceptedCommands": 215,
+          "commanderOrders": 41,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 67,
+          "acceptedCommands": 181,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2384,
+      "elapsedSeconds": 79.466667
+    },
+    {
+      "matchId": "apex-vs-muse__993102__player-apex",
+      "pairId": "apex-vs-muse",
+      "seed": 993102,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "muse",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2478,
+        "elapsedSeconds": 82.59999999999788,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2478,
+        "elapsedSeconds": 82.59999999999788,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "b71c0a5f4e50a975846b82c87266544e1370579528f6601b0bfe55240cfcc6ef",
+      "controlDigest": "a4761f0653f48dfb83375e294f991ecceb9aab2e04d1f39db5ea92cb9baa19be",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "a4761f0653f48dfb83375e294f991ecceb9aab2e04d1f39db5ea92cb9baa19be",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 69,
+          "acceptedCommands": 181,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 69,
+          "acceptedCommands": 239,
+          "commanderOrders": 41,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2478,
+      "elapsedSeconds": 82.6
+    },
+    {
+      "matchId": "apex-vs-muse__993102__player-muse",
+      "pairId": "apex-vs-muse",
+      "seed": 993102,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "apex",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2622,
+        "elapsedSeconds": 87.3999999999976,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2622,
+        "elapsedSeconds": 87.3999999999976,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-commander-dead",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "0b326f47da2be4e3f25702028e2f273cd7559fe885f2340bab748980537fa933",
+      "controlDigest": "0c469263e88b935c31f39a469365c28b6ee201d1f1bca8e79194812e076bb476",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "0c469263e88b935c31f39a469365c28b6ee201d1f1bca8e79194812e076bb476",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 73,
+          "acceptedCommands": 223,
+          "commanderOrders": 48,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 73,
+          "acceptedCommands": 191,
+          "commanderOrders": 1,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2622,
+      "elapsedSeconds": 87.4
+    },
+    {
+      "matchId": "minimax-vs-muse__993100__player-minimax",
+      "pairId": "minimax-vs-muse",
+      "seed": 993100,
+      "orientation": 0,
+      "playerKey": "minimax",
+      "enemyKey": "muse",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 3195,
+        "elapsedSeconds": 106.49999999999652,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 3195,
+        "elapsedSeconds": 106.49999999999652,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "016fe951d72382fbadc81ca5a47f35ba65759bfc2281eec58e7f92b676d2f7aa",
+      "controlDigest": "e17164b90b206b9ddf8df3136ad50b606bbc3e0bd07790badda0383573070e4c",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "e17164b90b206b9ddf8df3136ad50b606bbc3e0bd07790badda0383573070e4c",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 89,
+          "acceptedCommands": 200,
+          "commanderOrders": 49,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 89,
+          "acceptedCommands": 210,
+          "commanderOrders": 63,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 3195,
+      "elapsedSeconds": 106.5
+    },
+    {
+      "matchId": "minimax-vs-muse__993100__player-muse",
+      "pairId": "minimax-vs-muse",
+      "seed": 993100,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "minimax",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2771,
+        "elapsedSeconds": 92.36666666666399,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2771,
+        "elapsedSeconds": 92.36666666666399,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "player",
+        "endReason": "enemy-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "6b49ed26d5557b446f531b9fb16be588c0e30d82a60806d2c15f0ee1528eb2ce",
+      "controlDigest": "432e87f2fbda557912f8f6bd815665e9335bf01ffdc3a6975e2074f37c43f15d",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "432e87f2fbda557912f8f6bd815665e9335bf01ffdc3a6975e2074f37c43f15d",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 77,
+          "acceptedCommands": 186,
+          "commanderOrders": 47,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 77,
+          "acceptedCommands": 194,
+          "commanderOrders": 37,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2771,
+      "elapsedSeconds": 92.366667
+    },
+    {
+      "matchId": "minimax-vs-muse__993101__player-minimax",
+      "pairId": "minimax-vs-muse",
+      "seed": 993101,
+      "orientation": 0,
+      "playerKey": "minimax",
+      "enemyKey": "muse",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 3522,
+        "elapsedSeconds": 117.3999999999959,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 3522,
+        "elapsedSeconds": 117.3999999999959,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "ad66d0fb010255c0c613f42eff82288cfbb1ecf562e757b798035381249e481e",
+      "controlDigest": "020c370b8c5a496ef4f83f0dbb5cfcb97c93830db1fe5a2280c798d402bd6a4c",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "020c370b8c5a496ef4f83f0dbb5cfcb97c93830db1fe5a2280c798d402bd6a4c",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 98,
+          "acceptedCommands": 235,
+          "commanderOrders": 60,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 98,
+          "acceptedCommands": 211,
+          "commanderOrders": 72,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 3522,
+      "elapsedSeconds": 117.4
+    },
+    {
+      "matchId": "minimax-vs-muse__993101__player-muse",
+      "pairId": "minimax-vs-muse",
+      "seed": 993101,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "minimax",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 3087,
+        "elapsedSeconds": 102.89999999999672,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 3087,
+        "elapsedSeconds": 102.89999999999672,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "78eafef818e31aeddbaf8661933c3992dec16cc667c82ebcc49fde172d1339e9",
+      "controlDigest": "76c654b51442dfd3dadc290b28d07c38d56b7ed3e4779f1ec6f5d419bba8bd83",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "76c654b51442dfd3dadc290b28d07c38d56b7ed3e4779f1ec6f5d419bba8bd83",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 86,
+          "acceptedCommands": 210,
+          "commanderOrders": 61,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 86,
+          "acceptedCommands": 239,
+          "commanderOrders": 56,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 3087,
+      "elapsedSeconds": 102.9
+    },
+    {
+      "matchId": "minimax-vs-muse__993102__player-minimax",
+      "pairId": "minimax-vs-muse",
+      "seed": 993102,
+      "orientation": 0,
+      "playerKey": "minimax",
+      "enemyKey": "muse",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2643,
+        "elapsedSeconds": 88.09999999999756,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2643,
+        "elapsedSeconds": 88.09999999999756,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "301e2c3616eac945fd54553529790de3787fb034c4d49f6e373e6612c9415a1b",
+      "controlDigest": "3b68b3589e527a2fa65fd414c204926445490b151e58b22848ce518dc07a7916",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "3b68b3589e527a2fa65fd414c204926445490b151e58b22848ce518dc07a7916",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 74,
+          "acceptedCommands": 178,
+          "commanderOrders": 39,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 74,
+          "acceptedCommands": 178,
+          "commanderOrders": 45,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2643,
+      "elapsedSeconds": 88.1
+    },
+    {
+      "matchId": "minimax-vs-muse__993102__player-muse",
+      "pairId": "minimax-vs-muse",
+      "seed": 993102,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "minimax",
+      "diagnosticTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2067,
+        "elapsedSeconds": 68.89999999999866,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "controlTermination": {
+        "mode": "native",
+        "source": "engine",
+        "reason": "engine-ended",
+        "actualTick": 2067,
+        "elapsedSeconds": 68.89999999999866,
+        "engineEnded": true,
+        "completed": true,
+        "eligibleForStrength": true
+      },
+      "outcome": {
+        "winner": "enemy",
+        "endReason": "player-army-wiped",
+        "primarySource": "engine",
+        "conflict": false,
+        "specialCases": []
+      },
+      "diagnosticDigest": "3e5c38340a527543b918befd0e99cc8bfb858585e6a9edd1fcfa39e602fc1710",
+      "controlDigest": "c39bb0d4d930e9cda7dff7e5a4b1cc44399d83e044048195d5331f7ebed8db60",
+      "diagnosticRulesEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+      "controlRulesEngineSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+      "rawResultDigestEqual": false,
+      "normalizedResultDigest": "c39bb0d4d930e9cda7dff7e5a4b1cc44399d83e044048195d5331f7ebed8db60",
+      "normalizedResultDigestEqual": true,
+      "fieldEquals": {
+        "config": true,
+        "protocol": true,
+        "termination": true,
+        "engineResult": true,
+        "evaluatorResult": true,
+        "outcome": true,
+        "finalState": true,
+        "combatStats": true,
+        "runtime": true
+      },
+      "deterministicDiffExcludingIdentityAndMeta": [],
+      "runtime": {
+        "player": {
+          "decisions": 58,
+          "acceptedCommands": 155,
+          "commanderOrders": 37,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        },
+        "enemy": {
+          "decisions": 58,
+          "acceptedCommands": 203,
+          "commanderOrders": 38,
+          "rejectedBatches": 0,
+          "rejectedCommands": 0,
+          "errors": 0,
+          "lastError": null
+        }
+      },
+      "tick": 2067,
+      "elapsedSeconds": 68.9
+    }
+  ],
+  "trajectories": [
+    {
+      "matchId": "apex-vs-minimax__993100__player-apex",
+      "fixedStates": 11,
+      "fixedTicks": [
+        1,
+        36,
+        72,
+        180,
+        360,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2146
+      ],
+      "orderStateTrajectoryRecords": 60,
+      "fixedStatesEqual": true,
+      "orderStateTrajectoryEqual": true,
+      "fixedStatesSha256": "166d7dd710e822870c8858f8b06527550754e4263ec248ef89bb14e860432173",
+      "orderStateTrajectorySha256": "0dcec1f1da0d89698415fc60521419fbdd933efe63a038f1786ea81dd9f4a418",
+      "mismatchCount": 0,
+      "mismatches": []
+    },
+    {
+      "matchId": "apex-vs-minimax__993100__player-minimax",
+      "fixedStates": 20,
+      "fixedTicks": [
+        1,
+        36,
+        72,
+        180,
+        360,
+        600,
+        900,
+        1200,
+        1500,
+        1800,
+        2400,
+        3000,
+        3600,
+        4200,
+        4800,
+        5400,
+        6000,
+        6600,
+        7200,
+        7201
+      ],
+      "orderStateTrajectoryRecords": 201,
+      "fixedStatesEqual": true,
+      "orderStateTrajectoryEqual": true,
+      "fixedStatesSha256": "5a06d6e84196b28ff29cf5f92c3a7a169bde4c2076f91e2472ca488e0413b215",
+      "orderStateTrajectorySha256": "7aca5cfd6b3143afa3d7c16fea7507aedba93ca9c9037f2c707a61c441a42c91",
+      "mismatchCount": 0,
+      "mismatches": []
+    }
+  ]
+}

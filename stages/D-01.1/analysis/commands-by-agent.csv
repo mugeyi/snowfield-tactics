@@ -1,0 +1,4 @@
+agent,acceptedCommands,unitOrders,recipientEvents,distanceMean,distanceMedian,distanceP90,distanceP95,publicIntentRepeatShare,strictRepeatShare
+apex,2808,2786,24012,70.770012,75.101331,82.846775,85.063465,0.00075,0
+minimax,2460,1702,15190,32.020874,29.970638,56.327898,64.968442,0.002765,0.002765
+muse,2460,1883,12409,23.622819,18.572873,47.70823,58.782351,0.114352,0.047788

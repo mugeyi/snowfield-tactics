@@ -1,0 +1,57 @@
+
+> test
+> node --test --test-concurrency=1 test/evaluator-contract.test.mjs test/evaluator-isolation.test.mjs test/evaluator-parity.test.mjs test/lancer-charge-cooldown.test.mjs test/web-engine-rules-parity.test.mjs test/review-rules-compat.test.mjs test/m02-mutual-elimination.test.mjs test/d2.1-m02-history.test.mjs
+
+✔ D2.1 M-02 conflict evidence is frozen historical evidence, not current behavior (2.3374ms)
+✔ D2.1 golden rule reference and trace were preserved rather than overwritten (2.7112ms)
+✔ 60 s cutoff is exactly 1800 ticks and 50 synchronous decisions per side (2024.3301ms)
+✔ engine termination before the cutoff keeps its actual tick and is not padded (1942.9583ms)
+✔ native mode runs to the engine end and records a stable observed tick (2851.52ms)
+ℹ native engine endpoint observed at tick 7201
+✔ safety limit is abnormal and is not counted in strength statistics (11.9747ms)
+✔ Promise-returning strategies are marked unsupported and excluded (401.8321ms)
+✔ result schema, hashes, deterministic digest, and run metadata are separated (530.5583ms)
+✔ HP draw adjudication uses raw HP, not rounded display HP (12.8994ms)
+✔ D2.2 simultaneous non-commander wipe is a consistent both-armies-wiped draw (10.6146ms)
+✔ an engine exception is classified as abnormal and does not produce a winner (9.7443ms)
+✔ runMirrored counts both sides from the candidate perspective (355.3624ms)
+✔ legacy frame evaluator identity stays pinned to the baseline commit (4.8901ms)
+✔ first decision is at tick 1; later decisions are 36 ticks apart (336.6476ms)
+✔ same-file self-play gives each side its own strategy module and context.memory (315.5876ms)
+✔ strategy module state and context.memory reset for each new match (617.2819ms)
+✔ results are independent of match order and batch position (5126.3633ms)
+✔ representative D2.2 matches agree with the frozen D2.2 rule reference (0.7309ms)
+✔ D2.2 fixed-tick health, positions, orders, and decision states match the new baseline trace (2.9383ms)
+✔ the seed 357108 Muse 0.7.0 vs Apex 4.0.0 case is repeatable (0.2698ms)
+✔ M-01: initial charge cooldown is zero and first charge accelerates immediately (29.4812ms)
+✔ M-01: impact sets 5.5s, each later tick decrements once, zero is reached at exactly 165 ticks, then recharge works (106.9379ms)
+✔ M-01: while cooldown is positive, charge order with ready phase and distant target cannot re-accelerate (13.9739ms)
+✔ M-01: braced/blocked impact still sets 5.5s exactly once and extends recovery to 2.2s unchanged (74.015ms)
+✔ M-01: interrupting a charging lancer enters 0.7s recovery without setting a cooldown (73.1737ms)
+✔ M-01: dead lancer no longer advances its cooldown or starts another charge (90.0441ms)
+✔ D2.2 rules, evaluator, schema and protocol identities are exact (136.693ms)
+✔ D2.2 real arrows from both last archers kill both inside one complete tick and end immediately (11.8003ms)
+✔ D2.2 tick-exact evaluator records the actual mutual-arrow wipe as both-armies-wiped without conflict (34.1263ms)
+✔ D2.2 same-rule mirrored strategies are both draw, not blue-biased (35.6981ms)
+✔ D2.2 controlled terminal-state matrix keeps commander priority and single-army outcomes (78.1428ms)
+✔ D2.2 adjacent-tick possible wipe does not wait for a later arrow (12.7963ms)
+✔ D2.2 cutoff at the mutual-wipe tick preserves engine termination (19.7996ms)
+✔ D2.2 native mode normally ends on the same mutual-wipe tick (19.2326ms)
+✔ D2.2 HP cutoff threshold is unchanged at below, equal and above 80 raw HP (52.8797ms)
+✔ D2.2 ordinary HP cutoff result does not trigger both-armies-wiped (186.4581ms)
+✔ war-record rules identity matches the D2.2 evaluator rules identity (0.8246ms)
+✔ war-record identity classifier distinguishes current, unknown and incompatible (0.2297ms)
+✔ web review code stamps new records/exports and blocks replay for unknown/incompatible identity (0.524ms)
+✔ D2.1 web and headless charge state machine functions are identical (2.1079ms)
+✔ D2.1 both rule copies have exactly one cooldown decrement and no legacy duplicate line (0.5905ms)
+✔ D2.2 web and headless checkBattleEnd functions are identical (0.3616ms)
+✔ D2.2 both terminal functions add the neutral mutual-wipe draw before single-army outcomes (0.3847ms)
+✔ D2.2 English translation dictionary covers the mutual-wipe terminal reason verbatim (0.2721ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29806.164

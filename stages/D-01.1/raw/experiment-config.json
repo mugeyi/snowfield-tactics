@@ -1,0 +1,371 @@
+{
+  "study": "D-01.1",
+  "schema": "d011-experiment-config/1",
+  "generatedAt": "2026-12-15T04:48:18.239Z",
+  "repo": "mugeyi/snowfield-tactics",
+  "branch": "research/d01-commander-diagnostics",
+  "baselineMain": "8d404b942477f92b743a185b03ffa3c9c7413387",
+  "officialReleaseTag": "stable-2026-12-15-d2.2",
+  "officialReleaseCommit": "586348ff5d105048881c709946f7a8c392dfdcb7",
+  "officialEvaluator": {
+    "id": "snowfield-tick-exact",
+    "version": "1.2.0",
+    "rulesVersion": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "resultSchema": "snowfield-eval-result/1",
+    "canonicalLfSha256": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd"
+  },
+  "officialIdentity": {
+    "rulesId": "snowfield-tactics-headless",
+    "rulesVersion": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "evaluator": "snowfield-tick-exact",
+    "evaluatorVersion": "1.2.0",
+    "resultSchema": "snowfield-eval-result/1",
+    "baselineTag": "stable-2026-12-15-d2.1",
+    "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
+    "engineCanonicalLfSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+    "evaluatorCanonicalLfSha256": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd",
+    "loaderCanonicalLfSha256": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+  },
+  "strategyFiles": [
+    {
+      "file": "chatgpt-apex-4.0.0.mjs",
+      "path": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+      "bytes": 5546,
+      "rawSha256": "11dc9ea2bd1a23a50f2e28696c0176ea6954ee719af72c62cf1c4fcd42d86f36",
+      "canonicalLfSha256": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+      "sha256": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+      "id": "chatgpt-apex-agent-v40",
+      "name": "ChatGPT Apex",
+      "version": "4.0.0",
+      "protocolVersion": 2
+    },
+    {
+      "file": "minimax-v2-agent-2.0.0.mjs",
+      "path": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+      "bytes": 23356,
+      "rawSha256": "c9dbfa384ad5d3de75ccf768b0ef615a84bcdd3321e987ae5bba6f391966b6b2",
+      "canonicalLfSha256": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+      "sha256": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+      "id": "minimax-v2-agent",
+      "name": "MiniMax V2 Agent",
+      "version": "2.0.0",
+      "protocolVersion": 2
+    },
+    {
+      "file": "muse-v2-agent-0.7.1.mjs",
+      "path": "agent-kit/strategies/muse-v2-agent-0.7.1.mjs",
+      "bytes": 30407,
+      "rawSha256": "d500d993de2085470519b70b4fbcdc5e917f0fc4eb188eb1200b0b7b092d1e20",
+      "canonicalLfSha256": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab",
+      "sha256": "dae511c854715ece8cec781c02ef6971db74b0b3f9284b84964a5effa759eaab",
+      "id": "muse-v2-agent",
+      "name": "Muse V2 Agent",
+      "version": "0.7.1",
+      "protocolVersion": 2
+    }
+  ],
+  "roster": {
+    "spear": 15,
+    "sword": 10,
+    "archer": 12,
+    "lancer": 8,
+    "horsearcher": 5
+  },
+  "formations": {
+    "spear": "line",
+    "sword": "line",
+    "archer": "line",
+    "lancer": "wedge",
+    "horsearcher": "loose"
+  },
+  "seeds": [
+    993100,
+    993101,
+    993102
+  ],
+  "pairs": [
+    {
+      "pairId": "apex-vs-minimax",
+      "left": "apex",
+      "right": "minimax"
+    },
+    {
+      "pairId": "apex-vs-muse",
+      "left": "apex",
+      "right": "muse"
+    },
+    {
+      "pairId": "minimax-vs-muse",
+      "left": "minimax",
+      "right": "muse"
+    }
+  ],
+  "orientations": [
+    {
+      "index": 0,
+      "player": "pairLeft",
+      "enemy": "pairRight"
+    },
+    {
+      "index": 1,
+      "player": "pairRight",
+      "enemy": "pairLeft"
+    }
+  ],
+  "mode": "native",
+  "ticksPerSecond": 30,
+  "safetyTicks": 9000,
+  "statisticsWindowA": {
+    "kind": "behavioral observation window only",
+    "ticks": 1800,
+    "seconds": 60,
+    "terminalIfEarlier": true
+  },
+  "callItFormal60sCutoff": false,
+  "sampling": {
+    "everyTicks": 15,
+    "everySeconds": 0.5,
+    "startupTick": 1,
+    "terminalTickAlwaysIncluded": true
+  },
+  "matchCount": 18,
+  "matchList": [
+    {
+      "matchId": "apex-vs-minimax__993100__player-apex",
+      "pairId": "apex-vs-minimax",
+      "seed": 993100,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "minimax",
+      "pairLeftKey": "apex",
+      "pairRightKey": "minimax",
+      "playerFile": "chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "minimax-v2-agent-2.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-minimax__993100__player-minimax",
+      "pairId": "apex-vs-minimax",
+      "seed": 993100,
+      "orientation": 1,
+      "playerKey": "minimax",
+      "enemyKey": "apex",
+      "pairLeftKey": "apex",
+      "pairRightKey": "minimax",
+      "playerFile": "minimax-v2-agent-2.0.0.mjs",
+      "enemyFile": "chatgpt-apex-4.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-minimax__993101__player-apex",
+      "pairId": "apex-vs-minimax",
+      "seed": 993101,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "minimax",
+      "pairLeftKey": "apex",
+      "pairRightKey": "minimax",
+      "playerFile": "chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "minimax-v2-agent-2.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-minimax__993101__player-minimax",
+      "pairId": "apex-vs-minimax",
+      "seed": 993101,
+      "orientation": 1,
+      "playerKey": "minimax",
+      "enemyKey": "apex",
+      "pairLeftKey": "apex",
+      "pairRightKey": "minimax",
+      "playerFile": "minimax-v2-agent-2.0.0.mjs",
+      "enemyFile": "chatgpt-apex-4.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-minimax__993102__player-apex",
+      "pairId": "apex-vs-minimax",
+      "seed": 993102,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "minimax",
+      "pairLeftKey": "apex",
+      "pairRightKey": "minimax",
+      "playerFile": "chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "minimax-v2-agent-2.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-minimax__993102__player-minimax",
+      "pairId": "apex-vs-minimax",
+      "seed": 993102,
+      "orientation": 1,
+      "playerKey": "minimax",
+      "enemyKey": "apex",
+      "pairLeftKey": "apex",
+      "pairRightKey": "minimax",
+      "playerFile": "minimax-v2-agent-2.0.0.mjs",
+      "enemyFile": "chatgpt-apex-4.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-muse__993100__player-apex",
+      "pairId": "apex-vs-muse",
+      "seed": 993100,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "muse",
+      "pairLeftKey": "apex",
+      "pairRightKey": "muse",
+      "playerFile": "chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "muse-v2-agent-0.7.1.mjs"
+    },
+    {
+      "matchId": "apex-vs-muse__993100__player-muse",
+      "pairId": "apex-vs-muse",
+      "seed": 993100,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "apex",
+      "pairLeftKey": "apex",
+      "pairRightKey": "muse",
+      "playerFile": "muse-v2-agent-0.7.1.mjs",
+      "enemyFile": "chatgpt-apex-4.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-muse__993101__player-apex",
+      "pairId": "apex-vs-muse",
+      "seed": 993101,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "muse",
+      "pairLeftKey": "apex",
+      "pairRightKey": "muse",
+      "playerFile": "chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "muse-v2-agent-0.7.1.mjs"
+    },
+    {
+      "matchId": "apex-vs-muse__993101__player-muse",
+      "pairId": "apex-vs-muse",
+      "seed": 993101,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "apex",
+      "pairLeftKey": "apex",
+      "pairRightKey": "muse",
+      "playerFile": "muse-v2-agent-0.7.1.mjs",
+      "enemyFile": "chatgpt-apex-4.0.0.mjs"
+    },
+    {
+      "matchId": "apex-vs-muse__993102__player-apex",
+      "pairId": "apex-vs-muse",
+      "seed": 993102,
+      "orientation": 0,
+      "playerKey": "apex",
+      "enemyKey": "muse",
+      "pairLeftKey": "apex",
+      "pairRightKey": "muse",
+      "playerFile": "chatgpt-apex-4.0.0.mjs",
+      "enemyFile": "muse-v2-agent-0.7.1.mjs"
+    },
+    {
+      "matchId": "apex-vs-muse__993102__player-muse",
+      "pairId": "apex-vs-muse",
+      "seed": 993102,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "apex",
+      "pairLeftKey": "apex",
+      "pairRightKey": "muse",
+      "playerFile": "muse-v2-agent-0.7.1.mjs",
+      "enemyFile": "chatgpt-apex-4.0.0.mjs"
+    },
+    {
+      "matchId": "minimax-vs-muse__993100__player-minimax",
+      "pairId": "minimax-vs-muse",
+      "seed": 993100,
+      "orientation": 0,
+      "playerKey": "minimax",
+      "enemyKey": "muse",
+      "pairLeftKey": "minimax",
+      "pairRightKey": "muse",
+      "playerFile": "minimax-v2-agent-2.0.0.mjs",
+      "enemyFile": "muse-v2-agent-0.7.1.mjs"
+    },
+    {
+      "matchId": "minimax-vs-muse__993100__player-muse",
+      "pairId": "minimax-vs-muse",
+      "seed": 993100,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "minimax",
+      "pairLeftKey": "minimax",
+      "pairRightKey": "muse",
+      "playerFile": "muse-v2-agent-0.7.1.mjs",
+      "enemyFile": "minimax-v2-agent-2.0.0.mjs"
+    },
+    {
+      "matchId": "minimax-vs-muse__993101__player-minimax",
+      "pairId": "minimax-vs-muse",
+      "seed": 993101,
+      "orientation": 0,
+      "playerKey": "minimax",
+      "enemyKey": "muse",
+      "pairLeftKey": "minimax",
+      "pairRightKey": "muse",
+      "playerFile": "minimax-v2-agent-2.0.0.mjs",
+      "enemyFile": "muse-v2-agent-0.7.1.mjs"
+    },
+    {
+      "matchId": "minimax-vs-muse__993101__player-muse",
+      "pairId": "minimax-vs-muse",
+      "seed": 993101,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "minimax",
+      "pairLeftKey": "minimax",
+      "pairRightKey": "muse",
+      "playerFile": "muse-v2-agent-0.7.1.mjs",
+      "enemyFile": "minimax-v2-agent-2.0.0.mjs"
+    },
+    {
+      "matchId": "minimax-vs-muse__993102__player-minimax",
+      "pairId": "minimax-vs-muse",
+      "seed": 993102,
+      "orientation": 0,
+      "playerKey": "minimax",
+      "enemyKey": "muse",
+      "pairLeftKey": "minimax",
+      "pairRightKey": "muse",
+      "playerFile": "minimax-v2-agent-2.0.0.mjs",
+      "enemyFile": "muse-v2-agent-0.7.1.mjs"
+    },
+    {
+      "matchId": "minimax-vs-muse__993102__player-muse",
+      "pairId": "minimax-vs-muse",
+      "seed": 993102,
+      "orientation": 1,
+      "playerKey": "muse",
+      "enemyKey": "minimax",
+      "pairLeftKey": "minimax",
+      "pairRightKey": "muse",
+      "playerFile": "muse-v2-agent-0.7.1.mjs",
+      "enemyFile": "minimax-v2-agent-2.0.0.mjs"
+    }
+  ],
+  "instrumentation": {
+    "schema": "d01-diagnostic-instrumentation/1",
+    "officialEngineRawSha256": "f1386e2c824ff64a856ad317983826b3125bd737f619b51942b42b08643901eb",
+    "officialEngineCanonicalSha256": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+    "instrumentedEngineRawSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+    "instrumentedEngineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+    "evaluatorSourceSha256": "ebe4f3aff02bf5ed5c3a24cad7e485a28f3ce336ed01925a1c53231d2b81ad65",
+    "loaderSourceSha256": "2fcc8967767f829b1098ee1ff3cf097e888f14d1008743137a21d1fb3492e8dc",
+    "hooksSha256": "ac0cece86f66a1df5d0302b491384f97e610dd4f40c7df670c98f70032e940cf",
+    "officialEngineBytes": 248488,
+    "instrumentedEngineBytes": 256202,
+    "method": "temporary source copy; passive JSON-clone telemetry and read-only hooks; no RNG or game-state write",
+    "hooks": [
+      "finishAgentDecision: record validation summary and wrap already-accepted apply for before/after snapshots",
+      "updateUnits: read effective orders at start of phase, accumulate commander displacement start/end",
+      "resolveAttack: renamed core plus passive pre/post HP snapshot wrapper for commander damage",
+      "killUnit: record all-unit death (and the commander-death subset) after the existing dead flag is set"
+    ]
+  }
+}

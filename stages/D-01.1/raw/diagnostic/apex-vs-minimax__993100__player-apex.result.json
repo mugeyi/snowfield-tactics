@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "snowfield-eval-result/1",
+  "evaluator": {
+    "id": "snowfield-tick-exact",
+    "version": "1.2.0",
+    "source": "agent-kit/sim/evaluator.mjs",
+    "sha256": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd"
+  },
+  "rules": {
+    "id": "snowfield-tactics-headless",
+    "version": "d2.2-m02",
+    "engineVersion": "d2.2",
+    "baselineTag": "stable-2026-12-15-d2.1",
+    "baselineCommit": "372464d44d79b10063b34bed84492c021f0d6bf1",
+    "engineSource": "agent-kit/sim/game.js",
+    "engineSha256": "4101fee06e486411cb9bd5a4fe82ecddf505c07f61c94fc612c40f8bb356cc88",
+    "loaderSource": "agent-kit/sim/loader.mjs",
+    "loaderSha256": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112"
+  },
+  "protocol": {
+    "name": "snowfield-agent",
+    "engineSupported": [
+      1,
+      2
+    ],
+    "player": 2,
+    "enemy": 2
+  },
+  "config": {
+    "seed": 993100,
+    "mode": "native",
+    "cutoffTicks": null,
+    "safetyTicks": 9000,
+    "roster": {
+      "player": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      },
+      "enemy": {
+        "spear": 15,
+        "sword": 10,
+        "archer": 12,
+        "lancer": 8,
+        "horsearcher": 5
+      }
+    },
+    "formations": {
+      "player": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      },
+      "enemy": {
+        "spear": "line",
+        "sword": "line",
+        "archer": "line",
+        "lancer": "wedge",
+        "horsearcher": "loose"
+      }
+    },
+    "strategies": {
+      "player": {
+        "path": "agent-kit/strategies/chatgpt-apex-4.0.0.mjs",
+        "sha256": "5799171eee633bc480d694a853c7d78f70e1ecd8343f1d343a8e56020525331f",
+        "id": "chatgpt-apex-agent-v40",
+        "name": "ChatGPT Apex",
+        "version": "4.0.0",
+        "protocolVersion": 2
+      },
+      "enemy": {
+        "path": "agent-kit/strategies/minimax-v2-agent-2.0.0.mjs",
+        "sha256": "7ae71887c98e30b3c34271b774ef17b46b7a7c0ee0aad052753827f3e9405c5f",
+        "id": "minimax-v2-agent",
+        "name": "MiniMax V2 Agent",
+        "version": "2.0.0",
+        "protocolVersion": 2
+      }
+    }
+  },
+  "termination": {
+    "mode": "native",
+    "source": "engine",
+    "reason": "engine-ended",
+    "actualTick": 2146,
+    "elapsedSeconds": 71.53333333333184,
+    "engineEnded": true,
+    "completed": true,
+    "eligibleForStrength": true
+  },
+  "engineResult": {
+    "outcome": "victory",
+    "winner": "player",
+    "reason": "赤烬军阵已空，战场只剩风雪与残旗。",
+    "tick": 2146,
+    "elapsedSeconds": 71.53333333333184
+  },
+  "evaluatorResult": {
+    "winner": "player",
+    "reason": "enemy-army-wiped"
+  },
+  "outcome": {
+    "winner": "player",
+    "endReason": "enemy-army-wiped",
+    "primarySource": "engine",
+    "conflict": false,
+    "specialCases": []
+  },
+  "finalState": {
+    "phase": "result",
+    "hpRaw": {
+      "player": 2831.7037274655413,
+      "enemy": 0
+    },
+    "hpDisplay": {
+      "player": 2832,
+      "enemy": 0
+    },
+    "survivors": {
+      "player": 35,
+      "enemy": 0
+    },
+    "aliveByType": {
+      "player": {
+        "spear": 10,
+        "sword": 8,
+        "archer": 10,
+        "lancer": 7,
+        "horsearcher": 0
+      },
+      "enemy": {
+        "spear": 0,
+        "sword": 0,
+        "archer": 0,
+        "lancer": 0,
+        "horsearcher": 0
+      }
+    },
+    "commanders": {
+      "player": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      },
+      "enemy": {
+        "dead": false,
+        "hpRaw": 210,
+        "hpDisplay": 210
+      }
+    },
+    "hpDecision": {
+      "playerRaw": 2831.7037274655413,
+      "enemyRaw": 0,
+      "diffRaw": 2831.7037274655413,
+      "threshold": 80,
+      "rule": "abs(playerRaw - enemyRaw) < 80",
+      "usedByEvaluator": false
+    }
+  },
+  "combatStats": {
+    "player": {
+      "blocks": 20,
+      "guardBreaks": 0,
+      "whiffs": 110,
+      "braces": 0,
+      "flankHits": 204,
+      "shots": 413,
+      "hits": 242,
+      "misses": 171,
+      "guardRedirects": 0,
+      "guardDamage": 0
+    },
+    "enemy": {
+      "blocks": 59,
+      "guardBreaks": 0,
+      "whiffs": 42,
+      "braces": 0,
+      "flankHits": 125,
+      "shots": 111,
+      "hits": 58,
+      "misses": 53,
+      "guardRedirects": 0,
+      "guardDamage": 0
+    }
+  },
+  "runtime": {
+    "player": {
+      "decisions": 60,
+      "acceptedCommands": 148,
+      "commanderOrders": 3,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    },
+    "enemy": {
+      "decisions": 60,
+      "acceptedCommands": 147,
+      "commanderOrders": 34,
+      "rejectedBatches": 0,
+      "rejectedCommands": 0,
+      "errors": 0,
+      "lastError": null
+    }
+  },
+  "resultDigest": {
+    "algorithm": "sha256",
+    "value": "dcac66f6d23978d7ff6b570095f09110296a20df69c9f339411a059b4560b5e1"
+  },
+  "meta": {
+    "startedAt": "2026-12-15T04:48:18.243Z",
+    "finishedAt": "2026-12-15T04:48:26.928Z",
+    "wallDurationMs": 8685.23,
+    "timings": {
+      "loadGameMs": 43.53,
+      "strategyLoadMs": 11.353,
+      "battleSetupMs": 131.301,
+      "simulationMs": 8497.728,
+      "resultAssemblyMs": 1.216
+    },
+    "environment": {
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64",
+      "pid": 24824
+    },
+    "run": {
+      "study": "D-01.1",
+      "matchId": "apex-vs-minimax__993100__player-apex",
+      "kind": "diag"
+    }
+  }
+}
