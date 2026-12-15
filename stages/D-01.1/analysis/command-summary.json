@@ -1,12 +1,14 @@
 {
-  "schema": "d011-command-analysis/1",
-  "generatedAt": "2026-12-15T05:14:25.385Z",
+  "schema": "d011-command-analysis/2-revised",
+  "generatedAt": "2026-12-15T10:32:42.258Z",
   "counts": {
     "acceptedCommands": 7728,
     "unitCommandsLatencyEligible": 6371,
     "commanderSelfOrders": 1357,
     "allRecipientRowsIncludingCommanderSelf": 52968,
     "actualUnitRecipientEvents": 51611,
+    "commandEventsCsvRowsOrdinaryUnitOnly": 51611,
+    "commanderOrderEventsCsvRows": 1357,
     "byCommandType": {
       "unit_order": 6371,
       "commander_order": 1357
@@ -29,9 +31,9 @@
     "appliedCommands": 6371
   },
   "classificationRules": {
-    "compared": "previousEffectiveOrder[unit] immediately before apply versus newEffectiveOrder[unit] immediately after apply (orderFor resolution); bookkeeping fields version/issuedAt/source/agentId/unitIds ignored as semantically derived/not intent.",
+    "compared": "previousEffectiveOrder[unit] immediately before apply versus newEffectiveOrder[unit] immediately after apply (orderFor resolution); the first accepted external unit order of each unit is first_external_order (its before-state is the default hold, not an earlier external command). All remaining comparisons are between two adjacent accepted external commands. Bookkeeping fields version/issuedAt/source/agentId/unitIds ignored as semantically derived/not intent.",
     "order": [
-      "initial_order(no previous)",
+      "first_external_order(default to first external command; excluded from adjacent-external transitions)",
       "action_changed",
       "target_unit_changed",
       "tracking_same_unit_moved(same unitId, x/z changed)",
@@ -49,18 +51,20 @@
     "recipientEventEqual": {
       "total": 51611,
       "counts": {
-        "action_changed": 6164,
+        "first_external_order": 1800,
         "target_point_changed": 43033,
         "target_selector_changed": 875,
+        "action_changed": 4364,
         "direction_context_changed": 844,
         "repeat_same_intent": 635,
         "tracking_same_unit_moved": 4,
         "target_unit_changed": 56
       },
       "shares": {
-        "action_changed": 0.119432,
+        "first_external_order": 0.034876,
         "target_point_changed": 0.833795,
         "target_selector_changed": 0.016954,
+        "action_changed": 0.084556,
         "direction_context_changed": 0.016353,
         "repeat_same_intent": 0.012304,
         "tracking_same_unit_moved": 0.000078,
@@ -74,9 +78,10 @@
     "commandEqual": {
       "total": 6371,
       "counts": {
-        "action_changed": 743,
+        "first_external_order": 192,
         "target_point_changed": 5185,
         "target_selector_changed": 153,
+        "action_changed": 551,
         "mixed": 19,
         "repeat_same_intent": 104,
         "direction_context_changed": 158,
@@ -84,9 +89,10 @@
         "target_unit_changed": 7
       },
       "shares": {
-        "action_changed": 0.116622,
+        "first_external_order": 0.030137,
         "target_point_changed": 0.813844,
         "target_selector_changed": 0.024015,
+        "action_changed": 0.086486,
         "mixed": 0.002982,
         "repeat_same_intent": 0.016324,
         "direction_context_changed": 0.0248,
@@ -100,15 +106,46 @@
     },
     "mixedCommands": 19,
     "commandCountsRaw": {
-      "action_changed": 743,
+      "first_external_order": 192,
       "target_point_changed": 5185,
       "target_selector_changed": 153,
+      "action_changed": 551,
       "mixed": 19,
       "repeat_same_intent": 104,
       "direction_context_changed": 158,
       "tracking_same_unit_moved": 2,
       "target_unit_changed": 7
     }
+  },
+  "adjacentExternalTransitions": {
+    "totalPairs": 49811,
+    "firstExternalEvents": 1800,
+    "counts": {
+      "total": 49811,
+      "counts": {
+        "target_point_changed": 43033,
+        "target_selector_changed": 875,
+        "action_changed": 4364,
+        "direction_context_changed": 844,
+        "repeat_same_intent": 635,
+        "tracking_same_unit_moved": 4,
+        "target_unit_changed": 56
+      },
+      "shares": {
+        "target_point_changed": 0.863926,
+        "target_selector_changed": 0.017566,
+        "action_changed": 0.087611,
+        "direction_context_changed": 0.016944,
+        "repeat_same_intent": 0.012748,
+        "tracking_same_unit_moved": 0.00008,
+        "target_unit_changed": 0.001124
+      },
+      "publicIntentRepeat": 1479,
+      "publicIntentRepeatShare": 0.029692,
+      "strictRepeat": 635,
+      "strictRepeatShare": 0.012748
+    },
+    "note": "TransitionClass on a recipient event B describes A→B relative to the immediately preceding accepted external unit order A. The first external order (default→external) is kept separately and is never called an action change between two external commands."
   },
   "commanderSelfOrders": {
     "count": 1357,
@@ -406,7 +443,8 @@
         "sum": 28699.2
       }
     ],
-    "rightCensoredEventsWithoutNextEffectiveChange": 1800
+    "rightCensoredEventsWithoutNextEffectiveChange": 1800,
+    "intervalConstruction": "Each row in intervalCompleted is the earlier event A with its following same-unit B; intervalSec=(B.tick-A.tick)/30. Raw recipient rows carry durationFromPreviousEffectiveSec on B and durationToNextEffectiveSec on A separately. First external event has no previous interval; last event has no next interval."
   },
   "durationToNextEffectiveChangeSec": {
     "completed": {
@@ -633,7 +671,12 @@
         "sum": 17378.4,
         "censored": 381
       }
-    ]
+    ],
+    "censoredByReason": {
+      "unit_died_before_terminal": 1306,
+      "unit_alive_at_terminal": 479,
+      "unit_died_on_terminal_tick": 15
+    }
   },
   "farDistanceExposureByType": [
     {
@@ -1149,13 +1192,15 @@
       "commandClasses": {
         "total": 24012,
         "counts": {
-          "action_changed": 2278,
+          "first_external_order": 600,
           "target_point_changed": 21716,
+          "action_changed": 1678,
           "direction_context_changed": 18
         },
         "shares": {
-          "action_changed": 0.094869,
+          "first_external_order": 0.024988,
           "target_point_changed": 0.904381,
+          "action_changed": 0.069882,
           "direction_context_changed": 0.00075
         },
         "publicIntentRepeat": 18,
@@ -1185,15 +1230,17 @@
       "commandClasses": {
         "total": 15190,
         "counts": {
-          "action_changed": 2327,
+          "first_external_order": 600,
           "target_point_changed": 12071,
           "target_selector_changed": 750,
+          "action_changed": 1727,
           "repeat_same_intent": 42
         },
         "shares": {
-          "action_changed": 0.153193,
+          "first_external_order": 0.0395,
           "target_point_changed": 0.794668,
           "target_selector_changed": 0.049375,
+          "action_changed": 0.113693,
           "repeat_same_intent": 0.002765
         },
         "publicIntentRepeat": 42,
@@ -1223,19 +1270,21 @@
       "commandClasses": {
         "total": 12409,
         "counts": {
-          "action_changed": 1559,
+          "first_external_order": 600,
           "target_point_changed": 9246,
           "direction_context_changed": 826,
           "target_selector_changed": 125,
+          "action_changed": 959,
           "repeat_same_intent": 593,
           "tracking_same_unit_moved": 4,
           "target_unit_changed": 56
         },
         "shares": {
-          "action_changed": 0.125635,
+          "first_external_order": 0.048352,
           "target_point_changed": 0.745104,
           "direction_context_changed": 0.066565,
           "target_selector_changed": 0.010073,
+          "action_changed": 0.077283,
           "repeat_same_intent": 0.047788,
           "tracking_same_unit_moved": 0.000322,
           "target_unit_changed": 0.004513

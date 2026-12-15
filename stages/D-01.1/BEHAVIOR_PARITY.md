@@ -1,5 +1,7 @@
 # D-01.1 观测行为等价性
 
+> **2026-12-15 评审批次2：** 本文件及`analysis/behavior-parity.json`为原研究提交受保护证据，本轮离线修订未改其字节、未重跑对照/轨迹/正式测试。下面结论保持：18/18九字段相同、归一digest相同、两场固定状态/军令轨迹相同。修订只改命令事件的方向统计、双窗口、决策批次分析和文字，见[REVIEW_REVISION.md](REVIEW_REVISION.md)。
+
 **结论：** 最终18场隔离诊断与18场原版无插桩 D2.2 对照全部有效；18/18按指定九字段逐值相同，除去明确声明的 instrumented `rules.engineSha256` 及 wall metadata 后无任何 deterministic 差异。18/18 normalized resultDigest与正式 control 完全一致。一组完整换边对局（两场）的全部固定 tick 状态轨迹及军令状态轨迹也逐字段一致。观测没有造成已检测的行为污染。
 
 证据：`analysis/behavior-parity.json`、`raw/run-results.json`、`raw/control/*.json`、`raw/diagnostic/*.result.json`、`raw/trajectory/*/*.json.gz`。`raw/diagnostic/*.telemetry.json.gz`和samples是本轮只读观测的原始输出。

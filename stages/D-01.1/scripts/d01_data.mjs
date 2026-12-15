@@ -54,7 +54,11 @@ export function percentile(sorted, p) {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (rank - lo);
 }
 export function summarize(values, digits = 6) {
-  const a = values.map(Number).filter((x) => Number.isFinite(x)).sort((x, y) => x - y);
+  // Missing/failed observations stay missing. In particular do not let
+  // Number(null) -> 0 manufacture a real zero observation.
+  const a = values
+    .filter((v) => v !== null && v !== undefined && !(typeof v === 'string' && v.trim() === ''))
+    .map(Number).filter((x) => Number.isFinite(x)).sort((x, y) => x - y);
   if (!a.length) return { n: 0, mean: null, median: null, p10: null, p25: null, p75: null, p90: null, p95: null, min: null, max: null };
   const sum = a.reduce((s, x) => s + x, 0);
   return {

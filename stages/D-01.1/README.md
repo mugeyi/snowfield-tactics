@@ -1,72 +1,57 @@
-# D-01.1 主帅使用现状与军令距离诊断｜交付索引
+# D-01.1 主帅使用现状与军令距离诊断｜交付索引（评审批次2）
 
-**状态：已完成，等待独立评审；停止在 D-01.1。** 仅现状诊断和静态离线投影；未实施正式/实验性延迟或任何战斗行为改动，不启动 D-01.2/D-01.3，不合并 main。研究分支 `research/d01-commander-diagnostics`，基线 `main@8d404b942477f92b743a185b03ffa3c9c7413387`，正式规则 `stable-2026-12-15-d2.2`（`586348ff5d105048881c709946f7a8c392dfdcb7`，D2.2 Identity不变）。
+**状态：首次独立评审“部分通过，修订后复核”；本轮修订已完成，等待第二次独立评审。** 原研究提交`46d06f886f5e16d002234274332a2b5a6a65903d`中的原始证据全部保留；本修订新增独立提交，仅改离线分析、派生表/图、文档、清单。没有重新运行比赛、测试、浏览器或模拟，没有改正式引擎/网页/evaluator/loader/策略/协议/测试/fixture、历史阶段证据、management、ISSUES或稳定标签；未合并main、未建标签、未启动D-01.2/D-01.3。
 
-先读 [REPORT.md](REPORT.md)。全部结论、限制与后续最小建议；DESIGN_RECOMMENDATIONS 对14问题逐条回答。
+研究分支`research/d01-commander-diagnostics`，父提交`46d06f886f5e16d002234274332a2b5a6a65903d`。正式main仍`8d404b942477f92b743a185b03ffa3c9c7413387`，D2.2仍`586348ff5d105048881c709946f7a8c392dfdcb7`。最终提交SHA、清单哈希与远程结果见提交回执及[REVIEW_REVISION.md](REVIEW_REVISION.md)。
+
+**先读修订记录 [REVIEW_REVISION.md](REVIEW_REVISION.md)**，再看 [REPORT.md](REPORT.md)、[DESIGN_RECOMMENDATIONS.md](DESIGN_RECOMMENDATIONS.md)。修订前原结论不删除历史，但在当前文档中已更正。
 
 ## 文档
 
 | 文件 | 内容 |
 |---|---|
-| [REPORT.md](REPORT.md) | 有效场次、关键结果、设计摘要、交付地图、停止位置 |
-| [METHODOLOGY.md](METHODOLOGY.md) | 预注册配置、隔离观测方案、字段/阈值/权重/端点/null、行为等价口径、复现 |
-| [COMMAND_PATH_AUDIT.md](COMMAND_PATH_AUDIT.md) | V1/V2→校验→apply→orderFor→behavior；CPU/手动/六种快捷/战录重演审阅 |
-| [BEHAVIOR_PARITY.md](BEHAVIOR_PARITY.md) | 两身份hash、18配对逐字段相等、归一digest、完整换边轨迹 |
-| [LATENCY_PROJECTION.md](LATENCY_PROJECTION.md) | T1/T2/T3连续/ticks指标、权重/兵种/Agent/特殊静态反事实 |
-| [DESIGN_RECOMMENDATIONS.md](DESIGN_RECOMMENDATIONS.md) | 14问题回答、反对/推荐理由、后续最小隔离实验建议 |
-| [MANIFEST.sha256](MANIFEST.sha256) | 本目录除自身外的逐文件 SHA-256（生成于最终文档完成后） |
+| [REVIEW_REVISION.md](REVIEW_REVISION.md) | 首次评审结论、R1–R4问题/原因/修订方式、前后关键数字、保护证据、检查结果、剩余局限 |
+| [REPORT.md](REPORT.md) | 修订后综合报告：双窗口、前/后令、重复、批次同步、策略混杂、建议摘要 |
+| [METHODOLOGY.md](METHODOLOGY.md) | 预注册/原始证据不变、双窗口整数定义、前后令/间隔、批次层级、插桩、定义、null与局限 |
+| [COMMAND_PATH_AUDIT.md](COMMAND_PATH_AUDIT.md) | V1/V2完整路径；**V2也在校验后按顶层priority稳定升序排序**；CPU/手动/快捷/重演 |
+| [BEHAVIOR_PARITY.md](BEHAVIOR_PARITY.md) | 原始行为等价性证据，本轮未改、不变；18/18及轨迹一致 |
+| [LATENCY_PROJECTION.md](LATENCY_PROJECTION.md) | 修订后延迟投影：A/B、前后令两套动作表、L1/L2/L3、中心/拆单边界 |
+| [DESIGN_RECOMMENDATIONS.md](DESIGN_RECOMMENDATIONS.md) | 修订后14问题与设计建议：绝对等待、批内时差、重叠来源分开判断 |
+| [MANIFEST.sha256](MANIFEST.sha256) | 本次修订后清单（排除自身）；原147项哈希可从父提交/原提交取得 |
 
-## 实验矩阵与身份
+## 必须先知道的三项更正
 
-- `3 pairs × 3 seeds {993100,993101,993102} × 2 orientations = 18` 诊断 + 对应 **18原版无插桩 control**。全部 native/30Hz/`safetyTicks9000`、标准阵容15/10/12/8/5、阵型line/line/line/wedge/loose。
-- 正式策略按原文件：`chatgpt-apex-4.0.0.mjs`、`minimax-v2-agent-2.0.0.mjs`、`muse-v2-agent-0.7.1.mjs`；三者V2。文件raw/canonical SHA256在`raw/experiment-config.json`与[METHODOLOGY.md](METHODOLOGY.md)。
-- 18场诊断全部engine终局，0 safety_limit、0 engine_error、0 rejected/error/conflict。无下阶段的样本扩张或历史联赛重跑。
-- A窗口=tick1–1800仅行为观察（全部到1800）；B=完整native；不将A伪称60秒独立正式比赛。
+1. **前令A vs 后令B：**49,811个同单位相邻对，`A.arrivalTime>B.issueTime`。按前令A分组（哪类命令还在途中又被重发）：retreat19,520对，T2未达17,281=88.53%、T3未达17,771=91.04%；flank900对33.56%/44.89%；charge1,132对3.18%/13.16%。按后令B分组（发该动作时上一条未到）：charge1,391条中325=23.35%在T2未达，其中300条前令是Apex retreat。旧表误把B当A，已由`latency-impact-by-preceding-action.csv`、`...following-action.csv`分别替换。
+2. **首次外部命令/真正改令：**1,800条是默认→首条外部，单列`first_external_order`；相邻两次外部命令`action_changed`是4,364（不是6,164）。公开完全重复1,479中312条仍改home；严格重复635中58条仍改home。
+3. **窗口：**A=整数`1≤tick≤min(1800,terminalTick)`，含tick1800；旧P1–P3右开合计4,320漏了tick1800的36条。正确A活主帅4,356、普通军令4,740、接令40,219、配对38,419；B仍7,333/6,371/51,611/49,811。A/B都只是同18场的窗口，不是额外对局。
 
-## 直接读数
+**另：** V2在整批原子校验后也`accepted.sort((a,b)=>a.priority-b.priority)`稳定升序；本轮7,728 raw均无顶层priority，排序无操作、统计不受旧文档错误影响。D-01.2是设计/传令语义，D-01.3是隔离原型与实战验证；均未启动。
 
-- **Apex vs其余不是同一种主帅用法：** Apex 4.0.0的`escapePoint`主动把主帅驻到边角；无亲卫时间95.69%、边缘带91.38%、角落89.95%，主帅无伤/无输出却在本组12/12胜。MiniMax/Muse无亲卫36.26%/27.55%，边角主阈值0%；最近友军中位10.77/6.18m（Apex67.32m）。不能以全体均值声称强策略普遍远置。
-- **请求距离延迟的主要代价几乎落在Apex：** 51,611次实际单位接令（6,371条unit_order；另有1,357条commander自身命令排除延迟）。按单位事件T1/T2/T3平均延迟：Apex .835/1.670/2.505s；MiniMax .266/.531/.797s；Muse .158/.315/.473s。全体均值.505/1.009/1.514s是事件等权；权重敏感性在latency-summary。
-- **T1无跨决策重叠；T2/T3经常追尾：** 决策周期1.2s，T1 cap1.05s → pending0。T2相邻重发中上一令尚未理论到达42.53%（21,186/49,811），T3 48.73%（24,275）；T3还有17,587事件（35.3%）发令时已有≥2条旧令pending。overtake三模型均0。全为静态投影，不是实际失败/胜负。
-- **即时状态并不只在order对象里：** 实测retreat/defendArea/attackMove/move/hold等大量立即重写home/formationTarget/formationOffset；另有formation、quick、attackTimer、manual锁、commander orders路径。详情与源码行见COMMAND_PATH_AUDIT。
-- **最重延迟不建议直接用：** T2/T3静态负担高且主要作用在Apex；建议不直接采用线性距离延迟，保留T1为后续最小、可回退隔离试验候选，并与更简单的固定一周期等替代比较。未授权不启动。
+## 修订后的主要结果
 
-## 证据目录
+- A/B核心：T1/T2/T3单位事件均值 A=.439401/.878803/1.318204s，B=.504546/1.009092/1.513638s；平均发令距离43.6273/48.0297m。B T2/T3前令未达21,186(42.53%)/24,275(48.73%)，A 12,577(32.74%)/15,510(40.37%)。T3 ≥2旧令B17,587、A9,527。三模型overtakes均0。
+- 批次L3 B：Apex868批T1均值.236526/P95.298759、≥0.6s为0批；MiniMax537批.354465/.713004、62批；Muse496批.390415/1.050、97批。最大绝对等待为Apex（T1/T2/T3 .835/1.670/2.505s），最大批内跨兵种时差是Muse/MiniMax，必须分开。A窗L3=1418批，T1 P95为.861291s。样例Muse tick361决定11命令80–84跨4兵种理论时差1.05s已复核。
+- 策略混杂：B T2/T3重叠Apex19,609/20,407（贡献92.56%/84.07%），MiniMax1169/2817，Muse408/1051。Apex的retreat19,613/19,791；T2重叠中16,574（78.23%）是Apex长枪/刀盾连续retreat目标x±20m,z不变；源码交替横移。排除Apex后T2/T3 5.97%/14.65%；仅MiniMax–Muse12,462对10.03%/18.39%；每场等权34.68%/41.61%；>120s的5,252接令全Apex且全target_point_changed。
+- 原“3场hp-threshold长局”笔误：归档原始结果只有**2场**（均apex-vs-minimax seed993100/993102, player-minimax, tick7201）。排除这2场T2/T3为30.6485%/38.0014%；未虚构第三场。报告不再称“3场”。
+- 活跃交战代理：首tick1800名普通单位中1660被原代理标active，其中1564仅因目标在+随机初值attackTimer>0；保留指标但只作弱代理，不能证明实际接战/伤害/协同。15m连续无跳变（到15线性从0起）；只有tick舍入台阶。拆单数学不改T但109/2955非空批超40条上限且阵位变，不能只说调度成本。
 
-### `raw/`
+## 证据与可复现索引
 
-- `experiment-config.json`：冻结配置、18 matchId、策略raw/canonical哈希、instrumentation真实hash。
-- `control/<matchId>.json`：18正式原版结果（official `rules.engineSha256=2e9d…`）。
-- `diagnostic/<matchId>.result.json`：18隔离诊断完整结果（真实instrumented engine hash `4101…`）。
-- `diagnostic/<matchId>.telemetry.json.gz`：每场decision摘要（非空commands共2,955条）、7,728 accepted commands、52,355 effective变化、主帅/全unit死亡和伤害事件、每tick主帅位移累计。原始events包装含matchId/seed，逐event字段与派生CSV见METHODOLOGY。
-- `diagnostic/<matchId>.samples.jsonl.gz`：每0.5s（+首tick1、精确终局）原始世界坐标/HP/目标/attack cadence/charge状态等。全3,667对局采样侧行7,334，其中7,333活主帅。
-- `trajectory/<pair-seed993100>/<diag|control>.json.gz`：完整换边对局固定tick `captureState` 与orderStateTrajectory。
-- `run-results.json`：36个最终执行回执（18 diag+18 control）；`analysis/behavior-parity.json`：逐场等价性。
+### 不变原始（父提交哈希受保护）
 
-### `analysis/`
+- `raw/**`：18诊断.result +18 control、18 telemetry+18 samples、4条轨迹、config/run-results。原字节未改。
+- `instrumentation/**`：原观测钩子/ patch/hash，未改。
+- `scripts/run_experiments.mjs`、`scripts/build_instrumentation.mjs`未改；未运行。
+- `analysis/behavior-parity.json`原sha256仍等于父提交；18/18九字段、归一digest、轨迹hash不变；`analysis/formal-npm-test.log`44/44原日志未改、本轮未重跑正式套件。
+- 仅派生输出改/新增：`analysis/command-summary.json`、`latency-summary.json`、`position-summary.json`、修改的CSV/gz等；schema版本标`2-revised`。原始数据未重写。
 
-- `behavior-parity.json`：18/18九字段、归一digest、确定差异0、两场轨迹hash。
-- `formal-npm-test.log`：研究分支上运行原正式 `agent-kit` 测试套件：44/44 pass、0 fail；证明本轮未破坏既有formal测试。
-- `command-summary.json`：计数、公开分类规则、重复、覆盖、状态改写、间隔/时长、按动作/兵种/Agent/阶段的军令与距离、三种权重。
-- `latency-summary.json`：每模型连续/tick全分位数、阈值/零/max、按兵种/Agent、权重、全部静态特殊分析。
-- `position-summary.json`：存活主帅的距离指标（均值/median/P10/25/75/90/95/min/max）、按Agent/对手/orientation/phase、guard/边角、每tick位移、实伤/击杀/cross-check。
-- 派生CSV：`command-events.csv.gz`（51,611 recipient rows）、`commands.csv.gz`（7,728 accepted commands）、`latency-by-recipient.csv.gz`（T1/T2/T3、arrival、待命、死亡/终局比对、pendingDepth）、`latency-by-command.csv.gz`（center及spread）；`position-samples.csv.gz`（每live sample派生距离）；`commander-combat.csv`、`commander-movement.csv`、`latency-by-type/agent.csv`、`latency-impact-by-action.csv`、`commands-by-action/type/agent/phase.csv`、`position-by-agent*.csv/phase.csv`、`position-time-bins-5s.csv`、`match-command-summary.csv`、`duration-by-*.csv`。
-- CSV缺失值空白（null），不是0；对象/数组列在CSV里为JSON字符串。`.gz`无损。
+### 修订派生入口
 
-### `figures/`
+- `analysis/window-summary.json`、`window-core-summary.csv`、`window-latency-summary.csv`：A/B全量位置、亲卫、移动近似、伤害、军令、延迟、pending/overtake、transition、intervals、L1/L2/L3及按Agent。
+- `analysis/batch-synchronization.json`/`.csv`：L1/L2/L3×T1/T2/T3×连续/tick×A/B×Agent，0/0.3/0.6/1.2阈值及重点样例。
+- `analysis/confounding-sensitivity.json`、`confounding-by-agent.csv`：分策略、每场等权、去Apex、仅MiniMax-Muse、去长局、晚段、Apex横移。
+- `analysis/command-summary.json`、`command-events.csv.gz`（仅51,611普通单位事件）、`commander-order-events.csv.gz`（单拆1,357主帅自身行）、`commands.csv.gz`（7,728 accepted）、`match-command-summary.csv`（intervalsCompleted和49,811）、`commands-by-*.csv`、`duration-by-action.csv`9行/`duration-by-type.csv`5行。
+- `analysis/latency-summary.json`（schema2-revised；actionImpact前后两套）、`latency-by-recipient.csv.gz`、`latency-by-command.csv.gz`、`latency-impact-by-preceding-action.csv`/`...following...`、`latency-by-type.csv`/`agent.csv`。`targetUnitId`只当前令；旧目标在`previousTargetUnitId`，不再回填volley。
+- `analysis/revision-consistency-checks.json`：本轮独立离线一致性检查结果（见REVIEW_REVISION）；`scripts/analyze_revision.mjs`、`scripts/verify_revision.mjs`新增，旧分析脚本/filter责任修正。`scripts/build_charts.mjs`新增`figures/batch-synchronization.svg`，原图按修订数据重绘；18轨迹/热力图原始输入未变。
 
-- `heatmap-commander-by-agent.svg`：按Agent的Apex边角 vs 贴身主帅位置热图（己方视角；世界原始坐标仍保留在raw/CSV）。
-- `trajectories/<matchId>.svg`：18场每场双方主帅轨迹（player原始；enemy绕原点180°转己方视角，定义见METHODOLOGY）。
-- `command-distance-distribution.svg`、`commands-by-action.svg`、`latency-model-curves.svg`、`latency-model-metrics.svg`：军令距离直方图/兵种远距、动作分布、三模型曲线及分位柱图。图形为确定性SVG，数据来自上面JSON/raw，未使用外部图表库。
-
-### `instrumentation/` 与 `scripts/`
-
-- `instrumentation/d01-hooks.js`：隔离副本的只读/被动遥测钩子（最终hooks SHA-256 `ac0cece8…`）。
-- `instrumentation/d01-instrumentation.patch`、`instrumentation-info.json`：相对正式源码的审阅diff及真实hash；formal game.js未改。
-- `scripts/build_instrumentation.mjs`：读取正式sim，建临时runtime（evaluator/loader同字节、game.js patch、三策略复制）。
-- `scripts/run_experiments.mjs`：36正式运行、0.5s采样、diag telemetry、固定轨迹；临时runtime默认删除。
-- `scripts/analyze_parity.mjs`、`analyze_commands.mjs`、`analyze_positions.mjs`、`analyze_latency.mjs`、`build_charts.mjs`、`d01_data.mjs`、`make_manifest.mjs`：离线分析/图表/manifest。详细复现命令见METHODOLOGY §9。
-
-## 停止与保护
-
-**停止：D-01.1研究完成，等独立评审。** 未合并main、无稳定标签、无正式/实验性规则实施、未改正式策略/协议/网页/测试/fixtures/旧records或身份、未改ISSUES/STABLE_BASELINES/management/original/历史阶段manifest。正式验收入口/证据保持D2.2字节不变。工作区在提交推送后应干净；最终提交/远程回执见交付消息。任何后续工作必须先获得独立评审与负责人明确授权。
+**停止位置：修订完成，等第二次独立评审。** 未运行新比赛/联赛/模拟、未运行正式测试、未修改正式游戏或延迟实现、未启动后续阶段。

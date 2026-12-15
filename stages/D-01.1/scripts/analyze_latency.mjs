@@ -97,7 +97,10 @@ for (const m of config.matchList) {
       e.nextAction = e.hasNext ? list[i + 1].action : null;
       if (i > 0) {
         const p = list[i - 1];
-        e.previousAction = p.action; e.updateIntervalSec = (e.tick - p.tick) / 30;
+        e.previousAction = p.action;
+        e.intervalFromPreviousSec = e.updateIntervalSec = (e.tick - p.tick) / 30;
+        e.previousCommandSeq = p.commandSeq;
+        p.intervalToNextSec = e.intervalFromPreviousSec;
         for (const mm of MODELS) {
           const pending = p['arrivalTime' + mm.id] > e.time;
           const pendingTick = p['arrivalTick' + mm.id] > e.tick;
@@ -105,6 +108,13 @@ for (const m of config.matchList) {
           e['previousPendingTick' + mm.id] = pendingTick;
           e['overtake' + mm.id] = e['arrivalTime' + mm.id] < p['arrivalTime' + mm.id];
           e['overtakeTick' + mm.id] = e['arrivalTick' + mm.id] < p['arrivalTick' + mm.id];
+          // The earlier event A carries the result of checking whether A is
+          // still in transit when its following command B is issued.
+          p['pendingAtNext' + mm.id] = pending;
+          p['pendingAtNextTick' + mm.id] = pendingTick;
+          p['nextOvertakesPrevious' + mm.id] = e['overtake' + mm.id];
+          p['nextOvertakesPreviousTick' + mm.id] = e['overtakeTick' + mm.id];
+          p['intervalToNext' + mm.id] = e.intervalFromPreviousSec;
         }
       }
       for (const mm of MODELS) {
@@ -219,27 +229,53 @@ for (const mm of MODELS) {
     packagingArbitrage: {
       actualMultiRecipientCommands: multi.length, actualSingleRecipientCommands: commandRows.length - multi.length,
       specifiedPerRecipientModelSplittingDelta: 0,
-      note: 'Under the specified d=commander-to-actual-recipient formula, splitting a group into singleton orders leaves each recipient d and T unchanged. Only dispatch/decision overhead rises. A hypothetical group-centroid timer would differ; its per-command difference and recipient deviation are reported in unitIndependentVsGroupCenterUniform.',
+      note: 'Under the specified d=commander-to-actual-recipient formula and fixed issue times/positions, mathematically splitting a group into singleton orders leaves each recipient d and T unchanged. This is not implementation-free: 109 of 2,955 non-empty V2 decision batches would exceed the 40-command batch cap, and changing grouping can alter centroid-derived order.formation/home/offset writes. A hypothetical group-centroid timer would also differ; see unitIndependentVsGroupCenterUniform.',
       recipientEventsIfMultiCommandsSplitToSingletons: recipientRows.length, extraCommandsIfSplit: recipientRows.length - commandRows.length,
     },
   };
 }
-// Action impact and update intervals (unit orders only; all formal diagnostic pending edges have commandType unit_order).
-const impactByAction = [];
+// Action impact and update intervals. Direction is explicit:
+// byPrecedingCommandAction groups the earlier event A of an A->B pair;
+// byFollowingCommandAction groups the later event B of that same pair.
+// Both partitions cover all 49,811 completed adjacent pairs exactly once.
+const byPrecedingCommandAction = [], byFollowingCommandAction = [];
 for (const action of [...new Set(recipientRows.map((e) => e.action))].sort()) {
   const ee = recipientRows.filter((e) => e.action === action);
-  const succ = ee.filter((e) => e.previousAction !== null);
-  const withNext = ee.filter((e) => e.hasNext === true);
-  const row = { action, acceptedRecipientEvents: ee.length, commands: new Set(ee.map((e) => e.matchId + ':' + e.commandSeq)).size, meanDistance: r(mean(ee.map((e) => e.distance))), updateIntervalSec: summarize(withNext.map((e) => e.updateIntervalSec)), sameTickSuccessorShare: ratio(withNext.filter((e) => e.updateIntervalSec === 0).length, withNext.length), noNextObserved: ee.length - withNext.length };
+  const asPredecessor = ee.filter((e) => e.hasNext === true);
+  const asSuccessor = ee.filter((e) => e.previousAction !== null);
+  const pre = { action, acceptedRecipientEvents: ee.length, completedOutgoingPairs: asPredecessor.length,
+    commandsWithAnyOutgoingPair: new Set(asPredecessor.map((e) => e.matchId + ':' + e.commandSeq)).size,
+    meanDistance: r(mean(ee.map((e) => e.distance))),
+    intervalToNextSec: summarize(asPredecessor.map((e) => e.intervalToNextSec)),
+    noNextWithinWholeMatch: ee.length - asPredecessor.length };
+  const follow = { action, acceptedRecipientEvents: ee.length, completedIncomingPairs: asSuccessor.length,
+    commandsWithAnyIncomingPair: new Set(asSuccessor.map((e) => e.matchId + ':' + e.commandSeq)).size,
+    meanDistance: r(mean(ee.map((e) => e.distance))),
+    intervalFromPreviousSec: summarize(asSuccessor.map((e) => e.intervalFromPreviousSec)),
+    firstExternalOrNoPrevious: ee.length - asSuccessor.length };
   for (const mm of MODELS) {
-    row['mean' + mm.id] = r(mean(ee.map((e) => e['T' + mm.id])));
-    row['p90' + mm.id] = summarize(ee.map((e) => e['T' + mm.id])).p90;
-    row['previousPendingShare' + mm.id] = ratio(succ.filter((e) => e['previousPending' + mm.id]).length, succ.length);
-    row['newArrivalEarlierShare' + mm.id] = ratio(succ.filter((e) => e['overtake' + mm.id]).length, succ.length);
+    pre['meanInterpolated' + mm.id] = r(mean(ee.map((e) => e['T' + mm.id])));
+    pre['p90Interpolated' + mm.id] = summarize(ee.map((e) => e['T' + mm.id])).p90;
+    pre['pendingAtNext' + mm.id] = asPredecessor.filter((e) => e['pendingAtNext' + mm.id]).length;
+    pre['pendingAtNextShare' + mm.id] = ratio(pre['pendingAtNext' + mm.id], asPredecessor.length);
+    pre['pendingAtNextTick' + mm.id] = asPredecessor.filter((e) => e['pendingAtNextTick' + mm.id]).length;
+    pre['pendingAtNextTickShare' + mm.id] = ratio(pre['pendingAtNextTick' + mm.id], asPredecessor.length);
+    pre['nextOvertakesPrevious' + mm.id] = asPredecessor.filter((e) => e['nextOvertakesPrevious' + mm.id]).length;
+    pre['nextOvertakesPreviousTick' + mm.id] = asPredecessor.filter((e) => e['nextOvertakesPreviousTick' + mm.id]).length;
+    follow['meanInterpolated' + mm.id] = r(mean(ee.map((e) => e['T' + mm.id])));
+    follow['previousPending' + mm.id] = asSuccessor.filter((e) => e['previousPending' + mm.id]).length;
+    follow['previousPendingShare' + mm.id] = ratio(follow['previousPending' + mm.id], asSuccessor.length);
+    follow['previousPendingTick' + mm.id] = asSuccessor.filter((e) => e['previousPendingTick' + mm.id]).length;
+    follow['previousPendingTickShare' + mm.id] = ratio(follow['previousPendingTick' + mm.id], asSuccessor.length);
+    follow['previousOvertaken' + mm.id] = asSuccessor.filter((e) => e['overtake' + mm.id]).length;
+    follow['previousOvertakenTick' + mm.id] = asSuccessor.filter((e) => e['overtakeTick' + mm.id]).length;
   }
-  impactByAction.push(row);
+  pre.nextActionCounts = asPredecessor.reduce((o, e) => { o[e.nextAction] = (o[e.nextAction] || 0) + 1; return o; }, {});
+  follow.previousActionCounts = asSuccessor.reduce((o, e) => { o[e.previousAction] = (o[e.previousAction] || 0) + 1; return o; }, {});
+  byPrecedingCommandAction.push(pre); byFollowingCommandAction.push(follow);
 }
-writeCsv(path.join(ANALYSIS, 'latency-impact-by-action.csv'), Object.keys(impactByAction[0]), impactByAction);
+writeCsv(path.join(ANALYSIS, 'latency-impact-by-preceding-action.csv'), Object.keys(byPrecedingCommandAction[0]), byPrecedingCommandAction);
+writeCsv(path.join(ANALYSIS, 'latency-impact-by-following-action.csv'), Object.keys(byFollowingCommandAction[0]), byFollowingCommandAction);
 // Weighting sensitivity for delays.
 const weighting = {};
 for (const mm of MODELS) {
@@ -251,7 +287,7 @@ for (const mm of MODELS) {
   weighting[mm.id] = { commandEqual: summarize(cmdMeansT), unitEventEqual: summarize(recipientRows.map((e) => e['T' + mm.id])), matchEqualOfMatchMeansSeconds: summarize(perMatch.map((x) => x.mean)), tick: { commandEqual: summarize(commandRows.map((c) => c['tick' + mm.id + 'Mean'])), unitEventEqual: summarize(recipientRows.map((e) => e['tickDelay' + mm.id])) } };
 }
 const summary = {
-  schema: 'd011-latency-projection/1', generatedAt: new Date().toISOString(),
+  schema: 'd011-latency-projection/2-revised', generatedAt: new Date().toISOString(),
   status: 'STATIC OFFLINE PROJECTION ONLY — actual simulations executed every command immediately; no latency, cancellation, retry or reordering was applied.',
   definitions: {
     d: '2D Euclidean distance (x,z) at issue moment from the commander to each actual recipient of the accepted unit_order; commander self-orders excluded.',
@@ -265,7 +301,14 @@ const summary = {
   modelMetrics: statsModel,
   byType: latencyByType, byAgent: latencyByAgent, weighting,
   specialByModel: special,
-  actionImpact: impactByAction,
+  actionImpact: {
+    definitions: {
+      precedingAction: 'Group earlier command A of each completed adjacent pair A->B; pendingAtNext is A.arrivalTime > B.issueTime (continuous) or A.arrivalTick > B.issueTick. This answers which command was still in transit when the next command was issued.',
+      followingAction: 'Group later command B of each completed adjacent pair A->B; previousPending is A.arrivalTime > B.issueTime. This answers what action B was issued while a previous command was still in transit.',
+      interval: 'intervalToNextSec on A = (B.tick-A.tick)/30; intervalFromPreviousSec on B is the same pair and is never read for a preceding-action percentile. All completed adjacent pairs are counted once per orientation; both partitions sum to 49,811.',
+    },
+    byPrecedingCommandAction, byFollowingCommandAction,
+  },
   warnings: [
     'Static replay of original immediate execution traces only.',
     'Do not interpret projected delay as actual win/loss change, actual failure rate, real casualties, or strategy-strength change.',

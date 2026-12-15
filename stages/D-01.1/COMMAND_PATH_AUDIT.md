@@ -26,8 +26,10 @@
 - `AGENT_DECISION_INTERVAL=1.2`，`freshAgentRuntime` 的 timer 初值1.2（2251–2282）。`updateAgents` [3037] 每 tick `timer+=dt`；`timer<1.2` 返回；达到则 timer=0，调用 `runAgentDecision`。初值使首个决策在 tick1；之后间隔36 tick（1.2s）。agent可见 snapshot 在本次 decide 开头构建；决策同步完成，不写回 snapshots/visible info。异步 Promise 在 evaluator 中有独立 `unsupported_async` 终止处理（本轮三策略均同步V2，无此情况）。
 - `runAgentDecision` [2997] 调 `strategy.decide(snapshot,{...})`，V2 正常进入 `finishAgentDecision` [2955]。其中先给每条命令补 `side` 和缺失的 `clientOrderId`；空commands直接return。`protocolVersion` 来自 strategy meta；全部三份正式策略为V2。
 - **V1** `validateAgentBatchV1` [2531]：检查batchId/battleId/1–40条上限/clientOrderId唯一/side/action/group/target字段。逐条接受或拒绝，`validation.rejected` 可非空而 `accepted` 仍非空；`accepted.sort(priority)` 升序（2596）。`finishAgentDecision` 对接受的命令全部apply，priority在排序后可能使同组后写者覆盖先写者。V1只接受 `formation` 与 group `order`；`group=commander`允许move/hold/follow/regroup，move需有限x/z。
-- **V2** `validateAgentCommandV2` [2723] / `validateAgentBatchV2` [2835]：1–40条，任一条非法整批拒绝（`ok:false, accepted:[]`，原子）；在副本 `workingSquads` 顺序验证squad_create/update/delete的链式变更；最多一条 `commander_order`。命令类型包括 `order`、`formation`、`unit_order`、`unit_formation`、`squad_order`、`squad_create/update/delete`（以及commander_order）。unit/squad成员验证存活、己方、非manual locked；squad_order在验证时把现存成员解析为 `unitIds`。V2按batch顺序接受，没有V1的priority排序。实际18诊断的7,728 accepted全部为 `unit_order` 6,371 + `commander_order` 1,357，没有formation/squad命令；0 rejected batch/command/error。
-- **接受与 apply**：`finishAgentDecision` 对 `validation.accepted` 逐条调用 `applyAgentCommand` [2990–2993]；accepted 是验证规整后的命令。`validation.rejected` 不apply；只更新runtime拒绝计数/日志。`applyAgentCommand` [2890] **不按priority自行仲裁**，顺序由verification输出决定（V1排序/V2 batch顺序）。
+- **V2**（无头[2835–2888]，网页内联为同源两处约[5004]/[5295]）：**①按原始提交顺序校验**；②用临时`workingSquads`副本处理squad_create/update/delete的批内链式关系；③任一非法命令→整批`{ok:false,accepted:[]}`原子拒绝；④全批合法后执行 **`accepted.sort(function(a,b){return a.priority-b.priority;});`**，即按**顶层`command.priority`**升序，JS稳定排序保证同priority保持原提交顺序（归一化base给未提供者priority=0）；⑤`finishAgentDecision`按排序后的accepted依次调用`applyAgentCommand`；⑥每次实际apply才产生`nextOrderVersion++`/orderVersion并执行即时home/formation/quick等状态变化；⑦`updateUnits`入口的`orderFor`按已有global/individual版本及manualControl规则解析最终有效命令；⑧未来若实施理论延迟，其到达顺序是另一定义的调度序，不能与上述任何顺序混同。
+  V2验证范围仍包括1–40条、battleId/batchId/clientOrderId/type/action/group/unitIds/squad成员与目标、最多一条`commander_order`等。命令类型包括`order`、`formation`、`unit_order`、`unit_formation`、`squad_order`、`squad_create/update/delete`（以及`commander_order`）。`target.priority`仅是选靶字段，不是会改变此排序的`command.priority`。本轮18场7,728 raw全部没有显式设置顶层`priority`，因此全部归0、稳定排序为原提交序，apply顺序/orderVersion/所有观测结果不变；旧稿“V2不排序”是源码审阅错误，已改正。实际18诊断accepted为unit_order6,371+commander_order1,357，无formation/squad；0 rejected batch/command/error。
+  因此必须始终区分：原始提交顺序、校验顺序、**实际应用顺序**、orderVersion产生顺序、未来理论到达顺序。前四者在本轮因全priority=0且无同单位同tick多令而相同；理论到达顺序尚未实现，一般不等同。
+- **接受与 apply**：`finishAgentDecision` 对 `validation.accepted`（V1/V2都已按各自规则完成priority排序）逐条调用`applyAgentCommand`[2990–2993]；accepted是验证规整后的命令。`validation.rejected`不apply，只更新runtime拒绝计数/日志。`applyAgentCommand`[2890]不自行仲裁priority，顺序由validation输出决定。V1 priority升序、V2也priority升序且稳定；原始提交序仅在校验和同priority tie-break保留。实际apply顺序产生版本号，`orderVersion`由`nextOrderVersion++`的apply顺序决定，不等同校验顺序或未来到达顺序。
 
 ## 3. applyAgentCommand：不同命令写入什么
 
@@ -64,7 +66,7 @@
 - 个体：`game.unitOrders[side]` 是Map，`executeUnitCommandFor`每个实际recipient一个条目；所有recipient同版本order对象。`orderFor(unit)` [1703–1707]：`resolveUnitOrder(globalOrder,individualOrder,game.manualControl[side].has(unit.id))`。
 - `resolveUnitOrder` [621–626]：manualControl且individual→individual（**无论global version是否更新**）；无individual→global；无global→individual；二者都有且非manual→`individual.version>global.version ? individual : global`。相等时取global。没有版本的可视为无candidate。
 - 因而“有效命令”不是“最后一条被接受的命令”：要按单位身份、global槽版本、unitOrder版本和manualControl一起解析。V1多组写版本会相互覆盖候选；V2 unit orders逐单位写入，同一tick同一单位多条取最后最高version。**本轮事件**最终全部51,611单位接令事件在该tick变为有效（未发现同tick覆盖/误收）；这是V2策略实际模式，不是一般保证。
-- `typed priority`（command.priority）只在V1 accepted排序；`target.priority`是选靶字段，两者不同。V2 atomic校验与批内squad副本，不表示执行时formation/home变更原子/可回滚。
+- **V1/V2都**在accepted后按顶层`command.priority`升序排序；V2整批合法后的`accepted.sort`[2887]为稳定排序，同priority保持原提交顺序。`target.priority`是选靶字段，两者不同。V2 atomic仅是对校验/临时squad状态而言，不表示后续依次apply的formation/home变更原子/可回滚。
 
 ## 6. 主帅移动、跟随、重整与亲卫
 

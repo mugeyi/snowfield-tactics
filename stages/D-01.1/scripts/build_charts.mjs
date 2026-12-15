@@ -5,6 +5,7 @@ import { FIGURES, ANALYSIS, TYPE_ORDER, DIST_BINS, loadCore, readSamples, readTe
 const { config, metaById } = loadCore();
 const commandSummary = JSON.parse(fs.readFileSync(path.join(ANALYSIS, 'command-summary.json'), 'utf8'));
 const latencySummary = JSON.parse(fs.readFileSync(path.join(ANALYSIS, 'latency-summary.json'), 'utf8'));
+const windowSummary = JSON.parse(fs.readFileSync(path.join(ANALYSIS, 'window-summary.json'), 'utf8'));
 fs.mkdirSync(FIGURES, { recursive: true });
 fs.mkdirSync(path.join(FIGURES, 'trajectories'), { recursive: true });
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -125,5 +126,23 @@ for (const m of config.matchList) {
   });
   body += text(x0 + plotW / 2, y0 + plotH + 52, '连续延迟（秒）', 'small', 'middle');
   fs.writeFileSync(path.join(FIGURES, 'latency-model-metrics.svg'), svg(W, H, body, 'Latency projection distributions'));
+}
+// --- Decision-batch synchronization (R2): L1 command, L2 multi-command batch, L3 multi-branch batch.
+{
+  const W = 1020, H = 520, x0 = 80, y0 = 82, plotW = 820, plotH = 300;
+  const B = windowSummary.windows.B.batch.layers;
+  const entries = [
+    { label: 'L1 单条多单位命令', count: B.L1.count, mean: B.L1.metrics.T1.continuousSeconds.mean, p95: B.L1.metrics.T1.continuousSeconds.p95, color: '#0f8275' },
+    { label: 'L2 同决策多条单位命令', count: B.L2.count, mean: B.L2.metrics.T1.continuousSeconds.mean, p95: B.L2.metrics.T1.continuousSeconds.p95, color: '#2463a6' },
+    { label: 'L3 同决策多个普通兵种', count: B.L3.count, mean: B.L3.metrics.T1.continuousSeconds.mean, p95: B.L3.metrics.T1.continuousSeconds.p95, color: '#c58a14' },
+  ];
+  let body = text(24, 32, 'R2 决策批次级同步性｜T1连续理论时间差（B完整原生窗口）', 'title');
+  body += text(24, 54, 'spread=max(T_i)−min(T_i)，仅静态投影；不同层级有包含关系，不可相加。批次不必然要求同步执行。', 'small');
+  for (let k = 0; k <= 4; k++) { const yy = y0 + plotH - k * plotH / 4; body += line(x0, yy, x0 + plotW, yy); body += text(x0 - 10, yy + 4, (0.4 * k).toFixed(1) + 's', 'small', 'end'); }
+  entries.forEach((e, i) => { const cx = x0 + i * plotW / 3 + 120; const w = 52; for (const [j, value, color] of [[0, e.mean, e.color], [1, e.p95, '#8fa6b8']]) { const hh = value / 1.6 * plotH; body += rect(cx + j * 70, y0 + plotH - hh, w, hh, color); body += text(cx + j * 70 + w / 2, y0 + plotH - hh - 7, value.toFixed(3) + 's', 'num', 'middle'); } body += text(cx + 45, y0 + plotH + 23, e.label, 'label', 'middle'); body += text(cx + 45, y0 + plotH + 43, `n=${e.count}`, 'small', 'middle'); });
+  body += leg(x0, 424, '#0f8275', '均值') + leg(x0 + 220, 424, '#8fa6b8', 'P95');
+  const l3 = B.L3.byAgent;
+  body += text(24, 492, `L3按策略 T1：Apex mean ${l3.apex.metrics.T1.continuousSeconds.mean.toFixed(3)}s / P95 ${l3.apex.metrics.T1.continuousSeconds.p95.toFixed(3)}s；MiniMax ${l3.minimax.metrics.T1.continuousSeconds.mean.toFixed(3)}s / ${l3.minimax.metrics.T1.continuousSeconds.p95.toFixed(3)}s；Muse ${l3.muse.metrics.T1.continuousSeconds.mean.toFixed(3)}s / ${l3.muse.metrics.T1.continuousSeconds.p95.toFixed(3)}s。≥0.6s仅作半决策周期描述。`, 'small');
+  fs.writeFileSync(path.join(FIGURES, 'batch-synchronization.svg'), svg(W, H, body, 'Decision-batch synchronization T1'));
 }
 console.log(JSON.stringify({ figures: fs.readdirSync(FIGURES).filter((f) => f.endsWith('.svg')).sort(), trajectoryCount: fs.readdirSync(path.join(FIGURES,'trajectories')).length }, null, 2));

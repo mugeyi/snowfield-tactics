@@ -1,101 +1,139 @@
-# D-01.1 主帅使用现状与军令距离诊断报告
+# D-01.1 主帅使用现状与军令距离诊断报告（评审修订版）
 
-**研究状态：已完成，等待独立评审。** 本轮仅 D-01.1 现状诊断/离线参数分析；不实施正式或实验性战斗规则修改，不启动 D-01.2/D-01.3，不合并 main，不创建稳定标签，不更新既有阶段 manifest。
+**状态：首次独立评审部分通过、修订完成，等待第二次独立评审。** 修订在 `research/d01-commander-diagnostics` 新提交；不重新运行实验、不启动 D-01.2/D-01.3、不修改正式规则或实现、不合并 main、不建标签。
 
-- 研究分支：`research/d01-commander-diagnostics`（从`main@8d404b942477f92b743a185b03ffa3c9c7413387`创建）。
-- 正式基线：`stable-2026-12-15-d2.2` → `586348ff5d105048881c709946f7a8c392dfdcb7`；Rules `d2.2-m02` / Engine `d2.2` / Evaluator `snowfield-tick-exact` 1.2.0保持。
-- 观测只存在OS临时隔离副本；正式引擎/evaluator/loader/网页/策略/测试/golden/历史均未修改。分支提交/工作区回执见交付消息与最终提交。
+修订依据和逐项变化见 [REVIEW_REVISION.md](REVIEW_REVISION.md)。原始证据基线仍是 `46d06f886f5e16d002234274332a2b5a6a65903d`：`raw/`、`instrumentation/`、原实验/插桩脚本、原行为等价性数据与正式测试日志均保持原字节。可改的只有离线分析、派生统计/图表、文档和清单。
 
-## 1. 数据有效性、配置和结果范围
+## 1. 保留的基础与新增验证
 
-- **18场正式诊断 +18场原版无插桩对照 =36个最终基础执行。** 3对局组合×3种子×2换边，全部原生 native 30Hz safetyTicks9000。全部18场 `termination.source=engine`、完整原生终局；0 safety_limit、0 engine_error、0 unsupported_async。无拒批/被拒命令/runtime error/conflict（全部结果均有独立原始JSON）。
-- 所有三份正式策略的实际路径、SHA-256与V2协议以 `raw/experiment-config.json` 冻结；未换版本。standard roster/formation、seeds、18 matchId与orientation完整保留。
-- 对照/诊断行为等价 **18/18**：九字段全部逐场相等；原始digest不同仅因真实instrumented `engineSha256`（18/18 normalized digest相同）；完整换边 pair `apex-vs-minimax seed993100` 的固定tick状态11/20个、军令状态轨迹60/201条全同。详见 [BEHAVIOR_PARITY.md](BEHAVIOR_PARITY.md)。
-- A窗口=每场tick1–1800，全部18场实际长于1800；A仅是原生对局的早段行为观察，不是独立cutoff比赛/新成绩。B=完整原生对局；终止tick范围2067–7201（68.9–240.03s）。3场hp-threshold为tick7201、1场主帅阵亡、其余普通军全灭。
-- 本组固定种子描述性结果为 Apex 6胜MiniMax、6胜Muse；Muse 4胜、2负vs MiniMax。小样本固定对照仅用于诊断，不作总体强度/平衡结论。Apex全部12场用“远置角点”打法；这本身是最重要的行为发现之一。
+- 18场诊断、18场原版无插桩对照、9组换边、36份原结果摘要、18组行为等价性、换边完整对局轨迹，全部保留。所有原始结果仍是**即时规则**轨迹，未施加任何延迟。
+- 最终18场 `termination.source=engine`；0拒批、0拒令、0运行错误、0冲突、0 safety_limit。终止tick2067–7201（68.9–240.03s）；**2场** hp-threshold（均为tick7201）、1场主帅阵亡、15场普通军覆没。原报告的“3场hp-threshold”是笔误，已核对原始结果改正；本轮指令中的“排除3场长局”因而只能按实际存在的2场执行，见§5。
+- 决策总3050次、非空批次2955；accepted命令7,728 = 普通单位6,371 + 主帅自身1,357。普通接令事件51,611；单位事件首update生效51,611/51,611，同单位同tick覆盖0。
+- 报告和脚本不再把默认hold→首条外部命令称为“改令”。`command-events.csv.gz`现只含51,611条普通单位接令；1,357条主帅自身行单独在`commander-order-events.csv.gz`。
 
-## 2. 最重要发现
+## 2. 双观察窗口（修订核心）
 
-### 2.1 “主帅远离”由一个策略主导
+**A：整数tick `1 ≤ tick ≤ min(1800,terminalTick)`；B：`1 ≤ tick ≤ terminalTick`。** 18场终局都晚于1800，因此A恰截至tick1800。A和B是同一18场的两个观察窗，不是额外36场或新的60秒正式成绩。A内相邻对必须前后两令都在窗口内。
 
-7,333个存活主帅0.5s样本（36场侧，含双方）：
+| 指标 | A窗口 | B窗口 |
+|---|---:|---:|
+| 存活主帅位置样本 | 4,356 | 7,333 |
+| 普通单位军令 / 主帅自身军令 | 4,740 / 658 | 6,371 / 1,357 |
+| 普通单位实际接令事件 | 40,219 | 51,611 |
+| 完成相邻接令对 | 38,419 | 49,811 |
+| 平均发令距离 | 43.6273m | 48.0297m |
+| T1/T2/T3连续平均延迟 | 0.4394 / 0.8788 / 1.3182s | 0.5045 / 1.0091 / 1.5136s |
+| T2前令未达（连续） | 12,577（32.74%） | 21,186（42.53%） |
+| T3前令未达（连续） | 15,510（40.37%） | 24,275（48.73%） |
+| T3发令时≥2条旧令未达 | 9,527 | 17,587 |
+| 无14m亲卫存活样本 | 2,051/4,356 = 47.08% | 3,964/7,333 = 54.06% |
 
-| 行为 | Apex | MiniMax | Muse | 全体 |
+A右删失的1,800条尾记录是：934条单位在窗内死亡且无后续、282条存活至窗尾且无后续、584条下一条外部命令在tick1800之后（窗口截止，**不是**比赛终局）。B的1,800条是1,306条终局前死亡、15条终局tick死亡、479条存活至终局。不得把无后续误写成命令一直有效至死亡/终局。完整A/B位置、亲卫、伤害、军令、延迟、批次和各策略分层在 [window-summary.json](analysis/window-summary.json)、[window-core-summary.csv](analysis/window-core-summary.csv)、`analysis/window-latency-summary.csv`。
+
+**长局权重：** tick>3600（>120s）有5,252次普通接令，全部来自Apex且全部是同动作目标点变化（retreat4,848、defendArea404）。去掉>120s段会使总体均值等下降；必须保留完整B原值并与A/每场等权/排除长局敏感性并列，不让长Apex尾部自动主导全部结论。
+
+## 3. R1：前令/后令方向、间隔、重复
+
+同一单位相邻两条A→B：第一套**按前令A动作**问“A发后在其到达前又有B的比例”；第二套**按后令B动作**问“发B时上一条A仍未到的比例”。两套各有49,811对，不能混称。连续判据 `A.arrivalTime>B.issueTime`，tick判据 `A.arrivalTick>B.issueTick`；两者并存。
+
+**前令A分组（连续；tick全表见 JSON/CSV）**
+
+| 前令动作 | 有后令的A | T2前令未达 | T3前令未达 | A→B间隔中位/P90 |
 |---|---:|---:|---:|---:|
-| 无亲卫（14m内0普通友军）时间 | **95.69%** | 36.26% | 27.55% | 54.06% |
-| 边缘15m带时间 | **91.38%** | 0% | 0% | 31.24% |
-| 角落30m×30m区时间 | **89.95%** | 0% | 0% | 30.75% |
-| 最近普通友军距离中位m | 67.32 | 10.77 | 6.18 | 18.36 |
-| 到己方普通部队几何中心中位m | 75.66 | 25.28 | 18.38 | 30.91 |
+| retreat | 19,520 | 17,281 = 88.53% | 17,771 = 91.04% | 1.2 / 1.2s |
+| flank | 900 | 302 = 33.56% | 404 = 44.89% | 1.2 / 4.8s |
+| charge | 1,132 | 36 = 3.18% | 149 = 13.16% | 3.6 / 20.4s |
+| defendArea | 17,560 | 2,925 = 16.66% | 4,231 = 24.09% | 1.2 / 2.4s |
+| volley | 7,701 | 492 = 6.39% | 1,238 = 16.08% | 1.2 / 3.6s |
+| move | 776 | 66 = 8.51% | 145 = 18.69% | 3.6 / 8.4s |
+| holdPosition | 493 | 14 = 2.84% | 69 = 14.00% | 2.4 / 8.4s |
+| attackMove | 1,526 | 60 = 3.93% | 257 = 16.84% | 2.4 / 8.4s |
+| focus | 203 | 10 = 4.93% | 11 = 5.42% | 1.2 / 2.4s |
 
-Apex 4.0.0源码本身有 `escapePoint`，目标home `{x:71,z:±80}`；它在现规则下主动驻留边角且12/12赢本组，主帅没有受伤/造成伤害。MiniMax/Muse把主帅保持在阵内/阵后：无亲卫时间分别36.26%/27.55%，亲卫平均4.99/11.63人；Apex平均0.84人。因此不能用全体均值推出“强策略普遍远离”。位置自然分层是两种策略簇（远置安全挂件 vs 贴身主帅），不是单一连续倾向。
+**后令B分组**的例子：`charge`有1,391条后令，325条（23.36%）发charge时前令未到，其中300条前令是Apex的retreat；但按前令retreat分组只算retreat；按前令charge分组，charge在其到达前被重发的比例只有3.18%。三种问题（当前命令本身的T≥1.2s、按前令、按后令）不能互代。完整后令表与tick值见 [LATENCY_PROJECTION.md](LATENCY_PROJECTION.md)、`analysis/latency-impact-by-preceding-action.csv`、`...-following-action.csv`、`latency-summary.json.actionImpact`。
 
-### 2.2 延迟静态代价高度集中于Apex
+**间隔与删失：** 直接从每对A,B的tick差构造，A存`intervalToNextSec`、B存`intervalFromPreviousSec`；不再用hasNext行读“与上一令的间隔”。完成49,811对，全部≥1.2s：min1.2、P50 1.2、mean1.967156、P95 4.8、max49.2s。9动作、5兵种的时长表已完整重写（非循环覆盖）。空值不参与统计、不转0；首条没有前interval，最后一条没有后interval。A窗内完成38,419对，尾1,800条原因见§2。
 
-6,371条unit_order、51,611次实际单位接令；另有主帅自身1,357条命令不参与延迟。按实际单位事件等权的连续延迟：
+**改令/重复（B窗相邻外部命令）：**
 
-| 模型 | 全体均值s | 中位s | P90 | P95 | ≥1.2s | T1/T2/T3各Agent均值s（Apex / MiniMax / Muse） |
-|---|---:|---:|---:|---:|---:|---|
-| T1轻度 | 0.504546 | 0.487386 | 0.972267 | 1.017470 | 0% | 0.835 / 0.266 / 0.158 |
-| T2中度 | 1.009092 | 0.974771 | 1.944534 | 2.034939 | 45.990% | 1.670 / 0.531 / 0.315 |
-| T3重度 | 1.513638 | 1.462157 | 2.916800 | 3.052409 | 53.586% | 2.505 / 0.797 / 0.473 |
+| 类别 | 事件数 | 占49,811 |
+|---|---:|---:|
+| 动作改变（相邻外部A→B；不含首令） | 4,364 | 8.761% |
+| 动作同、目标点改变 | 43,033 | 86.393% |
+| 动作同、目标单位改变 | 56 | 0.112% |
+| 同一目标单位持续跟踪、坐标改变 | 4 | 0.008% |
+| 选择器/半径等非坐标字段改变 | 875 | 1.757% |
+| 公开动作+目标完全重复（含仅派生方向context变） | 1,479 | 2.969% |
+| 其中严格行为字段也全同 | 635 | 1.275% |
 
-全体均值为事件等权；军令等权/每场等权敏感性见 [LATENCY_PROJECTION.md](LATENCY_PROJECTION.md)：均值随权重变化但排序/模式不变，且每场等权会降低Apex长尾影响。Apex占全部事件24,012/51,611=46.5%，却因边角远置承受最高延迟；MiniMax/Muse均值均低于一个决策周期甚至T3下Muse也仅0.47s。任何总体“战术收益”必须先分层至Agent。
+首条外部命令（默认hold→external）1,800条单列；原action_changed6,164=1,800首令+4,364真正相邻外部改动作，不能再混用。公开重复1,479中312条仍改变home；严格重复635中58条仍改变home（均动作名可能holdPosition等），证明“参数相同≠无状态后果”。`direction_context_changed`844包含在公开重复内；旧`first_external_order`被错误混入action。A窗对应动作改3,696、目标点32,978、公开重复1,058、严格重复262等见window-summary。
 
-### 2.3 T1不与下一决策重叠，T2/T3形成普遍追尾
+## 4. R2：决策批次同步性（同令L1与同批L2/L3分开）
 
-- T1 cap1.05s<决策周期1.2s；全程同单位相邻命令最小1.2s，所以静态前令pending=0，overtakes=0。T1仍有0.50s均值/15.8%零延迟及1.05cap；均值不等于无影响，不能说它无效。
-- T2相邻reissue时上一令仍未到达 **21,186/49,811=42.53%**；T3 **24,275/49,811=48.73%**，且17,587个事件（35.3%）发令时已有≥2条旧令在外（max depth2）。三模型新令早于旧令到达均0。静态上T2/T3不是“少量边缘”，而是常态双重/三层重叠。相关数据不证明真实失效/胜负变化。
-- 52,355条effective变化中全部51,611单位recipient-event都在首update生效；同tick同单位重复命令=0、同tick覆盖=0（每单位同tick最多1条）。这与上述“跨决策pending”不同：当前即时引擎没有实际队列，pending是我们对原始即时轨迹的理论投影。
+分组键`matchId+side+decisionNumber`，保留普通单位actual recipients，主帅自身命令排除。L1=单条军令至少2 recipients；L2=同决策至少2条普通单位军令；L3=同决策至少2种普通兵种。三层不是同一单位，L2/L3有交叉不能相加。逐层`spread=max(T_i)−min(T_i)`、tick analog；主帅命令不参与。
 
-### 2.4 哪些命令在跑、什么时候可能被拖慢
+**B窗T1连续时间差**（完整T1/T2/T3、tick、零/≥0.3/≥0.6/≥1.2及按Agent在 [batch-synchronization.json](analysis/batch-synchronization.json)、[batch-synchronization.csv](analysis/batch-synchronization.csv)）：
 
-- 7,728 accepted命令行中：unit_order 6,371（all在首update有效）；commander_order 1,357（全部move）；formation/unit_formation/squad_management/V1 group order指令0。每command平均8.100926 recipients（command equal）；按recipient-event size-biased平均10.4607。每场combat orders3.50/s pooled；all accepted4.25/s pooled；约每决策2.534条all（pooled，decisions3,050）或2.178条/match equal。每秒、每决策和覆盖率三权重完整表在[command-summary.json](analysis/command-summary.json)。
-- 相邻同单位实际改令间隔（=下一次effective变更；已完成49,811事件）：中位1.2s、P95 4.8s、均值1.967s。右删失1,800条（终局仍在效）另计。中位即一个决策周期，说明当前状态更新本来就是高频、重复的；加T2/T3后多数重发在后令未达前发生。
-- 单位事件按公开规则分类：action_changed6,164(11.94%)；target_point_changed43,033(83.38%)；target_selector_changed875(1.70%)；direction_context_changed844；repeat_same_intent635(1.23%)；tracking_same_unit_moved4(0.008%)；target_unit_changed56(0.11%)。公开意图重复（action+完整target相同，包含仅direction变化）1,479=2.87%。**命令等权**重复4.11%，strict1.63%；19条mixed-recipient-class。Muse public重复11.44%远高Apex0.075%/MiniMax0.276%。不能将所有同action当重复；目标点数值改变83%应被记为重新定位，不能当无变化。
-- 距离（收件事件等权）：mean48.03m, median47.49, P90 79.82, P95 82.83；按军令均值的equal均值48.40/中位46.66/P9082.76；每场均值的均值44.21。全部9档分布、Agent/兵种/阶段/动作切片见`command-summary.json`、`commands-by-*.csv`与图。
-- 最远静态暴露：horsearcher T3均值1.771s、lancer1.661、spear1.683、sword1.690；archer0.559s、零延迟43.66%。T2/T3事件中≥1.2s占比最高retreat89.2%/91.7%、flank54.3%/72.1%、charge35.8%/61.1%；这些命令若引入T2/T3首先需要真实因果模拟，不能凭静态数值定失败。
+| 层级 | 组数 | 平均 | P50 | P90 | P95 | 最大 | 0差 | ≥0.3s | ≥0.6s | ≥1.2s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| L1 单条多单位军令 | 6,055 | 0.067838s | 0.070572 | 0.131607 | 0.139457 | 0.444337 | 15.640% | 0.165% | 0% | 0% |
+| L2 同决策多单位军令 | 1,930 | 0.306515s | 0.261473 | 0.560801 | 0.740601 | 1.050s | 1.865% | 29.171% | 8.238% | 0% |
+| L3 同决策跨兵种 | 1,901 | 0.309994s | 0.265720 | 0.566317 | 0.740993 | 1.050s | 1.526% | 29.616% | 8.364% | 0% |
 
-### 2.5 主帅保护与战斗参与是真实发生、但依赖策略
+L3 tick极差P95 22、max32。T2/T3连续spread最大L1为0.889/1.333s、L2/L3为2.10/3.15s，tick最大L1 27/40、L2/L3 63/95；完整见JSON。
 
-- **亲卫：** 全体45.94%存活主帅时间至少1名14m内亲卫；均值5.49、中位0、P90 18。Apex4.31%、MiniMax63.74%、Muse72.44%时间有亲卫。圈内平均spear1.82、sword1.55、archer1.94、lancer0.03、horse0.14人。
-- **实伤：** 36个match-side中16个主帅至少受一次直接伤（共68个攻击事件，全部非blocked），直接HP减少681.58；30个事件有亲卫分担，redirected raw183.53、亲卫实际HP减少182.76；12个side有共享、1个side主帅死亡（Muse作为player在apex-vs-muse seed993102 tick2622被敌方弓兵击杀）。36/36的HP差恒等式与combatStats guard计数/数额校验通过——观测可靠，不是用0.5s差分猜测。
-- **主帅攻击：** 主帅只记录到2次造成伤害的攻击（MiniMax），直接40.05HP、1击杀；Apex0、Muse0。此数极少，只说明本组行为（Apex刻意避战，不影响其胜果）；不能推广主帅产能/平衡。
-- **位置：** nearestOwn均值29.78、中位18.36、P90 68.98、P95 69.36；ownCentroid均值40.40、中位30.91、P95 78.72；nearestEnemy均值62.79、中位68.46；nearestEngaged n=5,444 mean36.22/median27.35，无活跃交战时为null。按兵种几何中心中位：spear40.93、sword43.10、archer28.60、lancer77.27、horse43.95。各兵种n/null详见position-summary。完整P10/25/75等及均值/median已输出。
-- **移动：** 每tick累计路径均值Apex84.36m/平均速度0.999m/s，MiniMax468.79m/3.854，Muse348.34m/3.861。Apex主要是到位后驻角，MiniMax/Muse高频随阵机动。数值来自updateUnits起止每tick位移（含击退/碰撞），不是0.5s采样折线长度。
+**B窗L3按策略 T1：** Apex868批 mean0.236526s/P950.298759s/≥0.6s 0；MiniMax537批 mean0.354465s/P950.713004s/≥0.6s62(11.5456%)；Muse496批 mean0.390415s/P951.050s/≥0.6s97(19.5565%)。所以最大**绝对等待**是Apex，最大**批内跨兵种时差**是Muse/MiniMax；两种风险不同，不能再说延迟主要影响Apex而涵盖全部同步性。
 
-### 2.6 同步、组中心与独立传令
+**A窗：** L1 4,576、L2 1,444、L3 1,418；T1 L3 mean0.339283s/P950.861291s/max1.05s；L3 byAgent Apex521 mean0.242416/P950.298764，MiniMax468 mean0.37134/P950.730916，Muse429 mean0.421951/P951.05。每窗T2/T3完整。
 
-- 6,055条multi-recipient命令（另316单人）全单一兵种；mixed-type同令0，不能估同令跨兵种差异。同令arrival spread：T1均值0.068s/P950.139/max0.444；T2 .136/.279/.889；T3 .204/.418/1.333。tick spread P95为4/8/13ticks、max13/27/40（T1/T2/T3）。即独立计时下，同队后到者可晚一个决策周期量级。
-- 组中心统一：平均相对个体均值仅约−0.0006/−0.0013/−0.0019s（中心略快），但逐recipient |中心−个体|均值0.020/0.041/0.061s，max0.268/0.536/0.804；部分命令可差−0.215~+0.116s，round后−7~+3ticks。40.31%的recipient其中心统一延迟大于自己的个体延迟。它消除spread但产生组内交叉补贴/拆并套利；不建议正式用中心统一代替实际单位公式。
-- 按题目实际单位公式，拆单对同一recipient的d/T完全不变（差0）；拆所有多单位命令为单人需要多45,240条（当前6,371→51,611，约8.1倍）命令，只是额外校验调度。**没有距离延迟套利；合并/拆单只在组中心替代或固定组延迟时才有利可图。**
+**重点样本已独立复算：** `apex-vs-muse__993100__player-apex`，side enemy（Muse），tick361，decisionNumber11，普通命令seq80–84（84flank、83/82spear defendArea、81horsearcher volley、80archer volley），覆盖archer,horsearcher,spear,lancer4种、38 recipient events。T1理论时差1.05s、T2 2.10s、T3 3.15s、tick差32。seq85是commander_order move，已排除。批次键每个仅一个tick（无multitick组）。同一批不必然被作者要求同时执行；分布只量化理论时差，不能声称协同已受损。**原D2.2即时规则未施加延迟；“即时基线已存在距离传令不同步”的说法撤回。**这些只是如果按候选公式的静态投影。
 
-### 2.7 最容易踩坑的即时状态写
+## 5. 策略混杂、长局与Apex横移专项
 
-- `executeUnitCommandFor`的 `move/advance/attackMove/retreat/regroup/defendArea` target有限x/z时立即 `reanchorUnitsAt` 重写recipients的home/formationTarget/offset；`holdPosition/stopPursuit`把home/target锁到当时pos。本轮实测 home+formationTarget跳变：defendArea17,712/17,936 recipient-events、retreat19,585/19,791、attackMove1,652/1,677、move793/820、hold647/647；formationOffset分别1,619/589/222/170/580。volley/flank/charge/focus这些字段0。
-- `formation/setFormation/executeUnitFormation`立即改formation/home/target/offset；`issueOrder move/regroup`立即reanchor group；`commander hold`设home；手动细操立即写manualControl/clear quick；六种快捷立即写quick/home/formationOffset，qVolley还写attackTimer/targetTimer。只缓存order对象不能保持发令时语义。完整流程/源码行见[COMMAND_PATH_AUDIT.md](COMMAND_PATH_AUDIT.md)。
+**B窗相邻对**（门控均事件等权；原始总体保留）：
 
-## 3. 建议摘要
+| 策略 | 相邻对 | T2前令未达 | 占全部T2重叠 | T3前令未达 | 占全部T3重叠 |
+|---|---:|---:|---:|---:|---:|
+| Apex | 23,412 | 19,609（83.756%） | 92.556% | 20,407（87.165%） | 84.066% |
+| MiniMax | 14,590 | 1,169（8.012%） | 5.518% | 2,817（19.308%） | 11.604% |
+| Muse | 11,809 | 408（3.455%） | 1.926% | 1,051（8.900%） | 4.330% |
+| 合计 | 49,811 | 21,186（42.533%） | 100% | 24,275（48.734%） | 100% |
 
-**不建议直接采用线性距离延迟（尤其T2/T3）作为下一步正式方向。** 它目前几乎只有一个明确受影响对象：Apex的极远角点保帅策略。静态上T2/T3已经产生大量双重/三层潜在积压，且实现必须重新定义即时状态写、pending可见性、同tick次序、死亡/过期、V1/V2原子性、CPU/手动/quick/战录/重演。T1（cap≈一个决策周期、每recipient）可作为最小、可回退的后续隔离实验候选，但其收益/集中风险尚未因果验证；固定一周期的更简单替代也应比较。完整14问题回答、反对理由、后续最小隔离实验建议见 [DESIGN_RECOMMENDATIONS.md](DESIGN_RECOMMENDATIONS.md)。
+**敏感性（描述性、不替代总体B）：**
 
-## 4. 交付地图
+- 每场先算再18场等权：T2 34.6768%、T3 41.6057%；事件等权B为42.5328%/48.7342%。长Apex场在事件权重下更重。A窗事件权重T2/T3 32.7364%/40.3706%。
+- 排除Apex接令事件：相邻对26,399，T2 1,577=5.9737%、T3 3,868=14.6521%。Apex移除后T3重叠仍主要来自MiniMax（2,817；占其自身19.31%）；不是“全部延迟问题只属于Apex”，但Apex贡献T2的92.56%、T3的84.07%。
+- 仅MiniMax–Muse直接交手6场：相邻对12,462，T2 1,250=10.0305%、T3 2,292=18.3919%，仍存在同单位重发追尾。
+- **长局：** 归档原始结果可识别为原生时间裁决的只有 **2场** hp-threshold、均tick7201：`apex-vs-minimax__993100__player-minimax`、`apex-vs-minimax__993102__player-minimax`。本轮指令参考说“排除3场”，但实际数据只有2场符合；不虚构第三场。排除这2场后相邻对36,775，T2 11,271=30.6485%，T3 13,975=38.0014%，原始总体不变。此差异列入REVIEW_REVISION与一致性检查。
+- >120s（tick>3600）普通接令5,252次全部来自Apex且全部`target_point_changed`：retreat4,848、defendArea404。总体均值/动作尾部受Apex长局策略影响，不能把retreat一词直接读成紧急撤退。
 
-| 文件 | 内容 |
-|---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | 预注册配置、两种执行、观测点/差异/只读性、字段定义、权重/端点/缺失、复现 |
-| [COMMAND_PATH_AUDIT.md](COMMAND_PATH_AUDIT.md) | V1/V2→校验→apply→有效命令全链及CPU/手动/quick/记录审阅 |
-| [BEHAVIOR_PARITY.md](BEHAVIOR_PARITY.md) | 两身份、36执行、digest归一与换边轨迹对照 |
-| [LATENCY_PROJECTION.md](LATENCY_PROJECTION.md) | 三模型完整指标、bin/兵种/Agent/权重、特殊静态反事实 |
-| [DESIGN_RECOMMENDATIONS.md](DESIGN_RECOMMENDATIONS.md) | 14问题、推荐/反对理由、后续最小实验 |
-| `raw/experiment-config.json` | 配置、18 matchId、策略身份、采样/插桩真实摘要 |
-| `raw/control/*.json` | 18场正式无插桩完整 evaluator 结果（原身份） |
-| `raw/diagnostic/<id>.result.json` | 18场隔离诊断完整结果（真实instrumented engine hash） |
-| `raw/diagnostic/<id>.telemetry.json.gz` | 每场decisions/commands/effective/damage/incoming/deaths/movement原始事件 |
-| `raw/diagnostic/<id>.samples.jsonl.gz` | 每0.5s及终局全部存活单位原始世界坐标、状态；`position-samples.csv.gz`派生指标 |
-| `raw/trajectory/<id>/{diag,control}.json.gz` | 一组完整换边对局的fixed captureState与order状态轨迹 |
-| `analysis/*.json`、`analysis/*.csv[.gz]` | 全量机器可读summary、逐event/命令/采样/分位数/权重/切片 |
-| `figures/*.svg`、`figures/trajectories/*.svg` | 主帅热力图、18场轨迹、距离/军令分布、三模型曲线/指标图 |
-| `figures/heatmap-commander-by-agent.svg` | Apex边角/飞地 vs MiniMax/Muse贴身热图（己方视角，raw世界坐标仍保留） |
+**Apex横移：** B中retreat接令19,791次，19,613来自Apex；T2的21,186重叠中19,609来自Apex；其中16,574（78.231%）为Apex长枪兵/刀盾兵连续两次`retreat`：目标x变化恰20m、z不变（T3该模式17,030次）。Apex源码`wave=memory.turn%2?1:-1`、`retreat post(6,wave*10)`等解释为周期性横移战术。它是真实的输入目标变化，不是无变化重复；也不是传统紧急撤退，不能据此说该动作类别天然对延迟敏感。
 
-**有效场次：** 诊断18/18、control18/18、配对18/18、换边配对完整9对（每对两个orientation）。**拒批/异常/冲突/安全上限：** 0/0/0/0；native engine终局18/18。**观测缺口：** 位置0.5s采样（终局另加）、伤害只限指挥官参与resolveAttack、事件只在Agent accepted路径；详情见METHODOLOGY/COMMAND_PATH_AUDIT。**研究停止位置：等独立评审；不合并main、不建稳定标签、不实施延迟、不启动后续阶段。**
+**解释更新：** 最大绝对等待仍为Apex（T1/T2/T3均值0.835/1.670/2.505s；单位事件）；最大批内跨兵种时差为Muse/MiniMax；最大理论重叠率/数量为Apex（其83.8%/87.2%，贡献92.6%/84.1%）。早期“距离延迟主要影响Apex”须限定为**绝对等待/重叠**，不能外推到同步性。所有结论受三策略具体写法混杂；不能从本样本证明真实协同/胜负/站位适应。设计建议见§8。
+
+## 6. 保留的主帅行为与风险发现
+
+- **位置/亲卫（B窗7,333；A窗4,356）：** Apex无14m亲卫95.69%（2,399/2,507；原文档一处96.69%是笔误已改正），MiniMax36.26%，Muse27.55%，全体54.06%。Apex源主动驻边角（x≈+70,z≈±80）；MiniMax/Muse贴身。A窗无亲卫47.08%，按Agent Apex92.56%、MiniMax32.02%、Muse16.67%。Apex每tick累计84.36m/平均0.999m/s；MiniMax468.79m/3.854；Muse348.34m/3.861（B原telem exact）。A窗精确分窗位移不可从原始全场累计还原，仅给0.5s采样折线估计（mean Apex78.65、MiniMax185.23、Muse167.79m；低估曲线，不冒充逐tick）。完整距离分位/按Agent/对手/phase在原position-summary与window-summary。
+- **伤害：** B 68 incoming、16 match-side wounded、12 shared、30 directs guard redirects、direct HP loss681.58、guard actual182.76、1 death；A 24 incoming、8 wounded、3 shared、9 redirects、direct254.71、guard56.21、outgoing0。全部36/36 HP/guard cross-check保持。主帅输出仅MiniMax2次=40.05HP、1kill，样本量小。
+- **活跃交战代理局限：** `attackTimer`含随机初值。tick1的1,800普通单位中1,660被原`nearestEngaged`代理标活跃，其中1,564仅因“有目标且timer>0”而误判，不能据此判断真实接战开始。保留指标必须标为弱代理；本轮不从它解释“实际交战单位”或伤害。未新增实验。
+- **拆单边界：** 保持发令时刻/位置时，按各recipient算延迟数学上分包不改变d/T；但全拆成单人会新增45,240条且2955非空决策有109个超V2每批40条上限，分组变化也影响centroid/阵位计算。因此不能说“只增加校验调度成本”，实际协议不可直接展开；且无距离套利不意味着实际可行。
+- **15m：** 连续公式T(15)=0，15之前恒0、之后斜率连续增加（从0起）**没有跳变**；只有`Math.round(T×30)`离散投影在阈值（如0.5tick处）有台阶。15m免延迟与14m亲卫语义不同，不应因接近当作保护科学等价；可产生集中贴圈风险，未证实。
+
+## 7. 交付与复现
+
+主入口 [README.md](README.md)、[METHODOLOGY.md](METHODOLOGY.md)、[COMMAND_PATH_AUDIT.md](COMMAND_PATH_AUDIT.md)、[BEHAVIOR_PARITY.md](BEHAVIOR_PARITY.md)、[LATENCY_PROJECTION.md](LATENCY_PROJECTION.md)、[DESIGN_RECOMMENDATIONS.md](DESIGN_RECOMMENDATIONS.md)、[REVIEW_REVISION.md](REVIEW_REVISION.md)。修订后的源数据未动：`raw/**`、`instrumentation/**`原有字节。新增派生物：`analysis/window-summary.json`、`batch-synchronization.json`、`confounding-sensitivity.json`、`revision-consistency-checks.json`及对应CSV。`scripts/analyze_revision.mjs`/`verify_revision.mjs`仅离线读原始归档。
+
+复现（仅离线，不会重跑比赛/测试，不写raw）：
+
+```powershell
+node stages/D-01.1/scripts/analyze_commands.mjs
+node stages/D-01.1/scripts/analyze_latency.mjs
+node stages/D-01.1/scripts/analyze_positions.mjs
+node stages/D-01.1/scripts/analyze_revision.mjs
+node stages/D-01.1/scripts/build_charts.mjs
+node stages/D-01.1/scripts/verify_revision.mjs
+node stages/D-01.1/scripts/make_manifest.mjs
+node stages/D-01.1/scripts/make_manifest.mjs --verify
+```
+
+**停止：修订完成、等待第二次独立评审。未重新运行18/36场、未运行正式测试、未启动后续。**

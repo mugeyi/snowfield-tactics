@@ -1,0 +1,1137 @@
+{
+  "schema": "d011-confounding-sensitivity/2-revised",
+  "generatedAt": "2026-12-15T10:32:10.650Z",
+  "note": "All figures are descriptive offline stratifications of the original immediate-run static projections. No new matches, no causal estimate, no replacement of overall event-weighted result.",
+  "overall": {
+    "A": {
+      "adjacentPairs": 38419,
+      "T2Pending": 12577,
+      "T2Share": 0.327364,
+      "T3Pending": 15510,
+      "T3Share": 0.403706,
+      "T2PendingTick": 12524,
+      "T3PendingTick": 15414
+    },
+    "B": {
+      "adjacentPairs": 49811,
+      "T2Pending": 21186,
+      "T2Share": 0.425328,
+      "T3Pending": 24275,
+      "T3Share": 0.487342,
+      "T2PendingTick": 21133,
+      "T3PendingTick": 24175
+    }
+  },
+  "byAgent": {
+    "apex": {
+      "B": {
+        "adjacentPairs": 23412,
+        "T2Pending": 19609,
+        "T2Share": 0.837562,
+        "T3Pending": 20407,
+        "T3Share": 0.871647,
+        "T2PendingTick": 19585,
+        "T3PendingTick": 20383,
+        "shareOfAllT2Overlap": 0.925564,
+        "shareOfAllT3Overlap": 0.840659
+      },
+      "A": {
+        "adjacentPairs": 14637,
+        "T2Pending": 11064,
+        "T2Share": 0.755893,
+        "T3Pending": 11847,
+        "T3Share": 0.809387,
+        "T2PendingTick": 11040,
+        "T3PendingTick": 11823,
+        "shareOfAllT2Overlap": 0.879701,
+        "shareOfAllT3Overlap": 0.76383
+      }
+    },
+    "minimax": {
+      "B": {
+        "adjacentPairs": 14590,
+        "T2Pending": 1169,
+        "T2Share": 0.080123,
+        "T3Pending": 2817,
+        "T3Share": 0.193077,
+        "T2PendingTick": 1147,
+        "T3PendingTick": 2768,
+        "shareOfAllT2Overlap": 0.055178,
+        "shareOfAllT3Overlap": 0.116045
+      },
+      "A": {
+        "adjacentPairs": 13389,
+        "T2Pending": 1169,
+        "T2Share": 0.08731,
+        "T3Pending": 2793,
+        "T3Share": 0.208604,
+        "T2PendingTick": 1147,
+        "T3PendingTick": 2746,
+        "shareOfAllT2Overlap": 0.092947,
+        "shareOfAllT3Overlap": 0.180077
+      }
+    },
+    "muse": {
+      "B": {
+        "adjacentPairs": 11809,
+        "T2Pending": 408,
+        "T2Share": 0.03455,
+        "T3Pending": 1051,
+        "T3Share": 0.089,
+        "T2PendingTick": 401,
+        "T3PendingTick": 1024,
+        "shareOfAllT2Overlap": 0.019258,
+        "shareOfAllT3Overlap": 0.043296
+      },
+      "A": {
+        "adjacentPairs": 10393,
+        "T2Pending": 344,
+        "T2Share": 0.033099,
+        "T3Pending": 870,
+        "T3Share": 0.08371,
+        "T2PendingTick": 337,
+        "T3PendingTick": 845,
+        "shareOfAllT2Overlap": 0.027352,
+        "shareOfAllT3Overlap": 0.056093
+      }
+    }
+  },
+  "perMatchEqualMeanShare": {
+    "A": {
+      "T2": 0.30892838888888885,
+      "T3": 0.3862776666666667
+    },
+    "B": {
+      "T2": 0.3467682222222222,
+      "T3": 0.4160574444444445
+    }
+  },
+  "perMatch": {
+    "A": [
+      {
+        "matchId": "apex-vs-minimax__993100__player-apex",
+        "adjacentPairs": 2254,
+        "T2Pending": 909,
+        "T2Share": 0.403283,
+        "T3Pending": 1079,
+        "T3Share": 0.478705,
+        "T2PendingTick": 906,
+        "T3PendingTick": 1071
+      },
+      {
+        "matchId": "apex-vs-minimax__993100__player-minimax",
+        "adjacentPairs": 2537,
+        "T2Pending": 1150,
+        "T2Share": 0.453291,
+        "T3Pending": 1340,
+        "T3Share": 0.528183,
+        "T2PendingTick": 1148,
+        "T3PendingTick": 1334
+      },
+      {
+        "matchId": "apex-vs-minimax__993101__player-apex",
+        "adjacentPairs": 2319,
+        "T2Pending": 831,
+        "T2Share": 0.358344,
+        "T3Pending": 1034,
+        "T3Share": 0.445882,
+        "T2PendingTick": 828,
+        "T3PendingTick": 1030
+      },
+      {
+        "matchId": "apex-vs-minimax__993101__player-minimax",
+        "adjacentPairs": 2347,
+        "T2Pending": 903,
+        "T2Share": 0.384746,
+        "T3Pending": 1136,
+        "T3Share": 0.484022,
+        "T2PendingTick": 901,
+        "T3PendingTick": 1129
+      },
+      {
+        "matchId": "apex-vs-minimax__993102__player-apex",
+        "adjacentPairs": 2466,
+        "T2Pending": 1011,
+        "T2Share": 0.409976,
+        "T3Pending": 1198,
+        "T3Share": 0.485807,
+        "T2PendingTick": 1009,
+        "T3PendingTick": 1194
+      },
+      {
+        "matchId": "apex-vs-minimax__993102__player-minimax",
+        "adjacentPairs": 2379,
+        "T2Pending": 943,
+        "T2Share": 0.396385,
+        "T3Pending": 1138,
+        "T3Share": 0.478352,
+        "T2PendingTick": 940,
+        "T3PendingTick": 1135
+      },
+      {
+        "matchId": "apex-vs-muse__993100__player-apex",
+        "adjacentPairs": 2283,
+        "T2Pending": 924,
+        "T2Share": 0.404731,
+        "T3Pending": 1087,
+        "T3Share": 0.476128,
+        "T2PendingTick": 922,
+        "T3PendingTick": 1083
+      },
+      {
+        "matchId": "apex-vs-muse__993100__player-muse",
+        "adjacentPairs": 2115,
+        "T2Pending": 885,
+        "T2Share": 0.41844,
+        "T3Pending": 1002,
+        "T3Share": 0.473759,
+        "T2PendingTick": 883,
+        "T3PendingTick": 997
+      },
+      {
+        "matchId": "apex-vs-muse__993101__player-apex",
+        "adjacentPairs": 2251,
+        "T2Pending": 944,
+        "T2Share": 0.419369,
+        "T3Pending": 1058,
+        "T3Share": 0.470013,
+        "T2PendingTick": 940,
+        "T3PendingTick": 1053
+      },
+      {
+        "matchId": "apex-vs-muse__993101__player-muse",
+        "adjacentPairs": 2256,
+        "T2Pending": 944,
+        "T2Share": 0.41844,
+        "T3Pending": 1051,
+        "T3Share": 0.465869,
+        "T2PendingTick": 942,
+        "T3PendingTick": 1046
+      },
+      {
+        "matchId": "apex-vs-muse__993102__player-apex",
+        "adjacentPairs": 2327,
+        "T2Pending": 924,
+        "T2Share": 0.397078,
+        "T3Pending": 1062,
+        "T3Share": 0.456382,
+        "T2PendingTick": 922,
+        "T3PendingTick": 1057
+      },
+      {
+        "matchId": "apex-vs-muse__993102__player-muse",
+        "adjacentPairs": 2372,
+        "T2Pending": 1023,
+        "T2Share": 0.431282,
+        "T3Pending": 1164,
+        "T3Share": 0.490725,
+        "T2PendingTick": 1019,
+        "T3PendingTick": 1157
+      },
+      {
+        "matchId": "minimax-vs-muse__993100__player-minimax",
+        "adjacentPairs": 1731,
+        "T2Pending": 13,
+        "T2Share": 0.00751,
+        "T3Pending": 134,
+        "T3Share": 0.077412,
+        "T2PendingTick": 12,
+        "T3PendingTick": 130
+      },
+      {
+        "matchId": "minimax-vs-muse__993100__player-muse",
+        "adjacentPairs": 1745,
+        "T2Pending": 15,
+        "T2Share": 0.008596,
+        "T3Pending": 151,
+        "T3Share": 0.086533,
+        "T2PendingTick": 15,
+        "T3PendingTick": 142
+      },
+      {
+        "matchId": "minimax-vs-muse__993101__player-minimax",
+        "adjacentPairs": 1806,
+        "T2Pending": 375,
+        "T2Share": 0.207641,
+        "T3Pending": 591,
+        "T3Share": 0.327243,
+        "T2PendingTick": 368,
+        "T3PendingTick": 587
+      },
+      {
+        "matchId": "minimax-vs-muse__993101__player-muse",
+        "adjacentPairs": 1764,
+        "T2Pending": 373,
+        "T2Share": 0.211451,
+        "T3Pending": 539,
+        "T3Share": 0.305556,
+        "T2PendingTick": 366,
+        "T3PendingTick": 533
+      },
+      {
+        "matchId": "minimax-vs-muse__993102__player-minimax",
+        "adjacentPairs": 1676,
+        "T2Pending": 32,
+        "T2Share": 0.019093,
+        "T3Pending": 154,
+        "T3Share": 0.091885,
+        "T2PendingTick": 31,
+        "T3PendingTick": 149
+      },
+      {
+        "matchId": "minimax-vs-muse__993102__player-muse",
+        "adjacentPairs": 1791,
+        "T2Pending": 378,
+        "T2Share": 0.211055,
+        "T3Pending": 592,
+        "T3Share": 0.330542,
+        "T2PendingTick": 372,
+        "T3PendingTick": 587
+      }
+    ],
+    "B": [
+      {
+        "matchId": "apex-vs-minimax__993100__player-apex",
+        "adjacentPairs": 2372,
+        "T2Pending": 999,
+        "T2Share": 0.421164,
+        "T3Pending": 1169,
+        "T3Share": 0.492833,
+        "T2PendingTick": 996,
+        "T3PendingTick": 1161
+      },
+      {
+        "matchId": "apex-vs-minimax__993100__player-minimax",
+        "adjacentPairs": 6696,
+        "T2Pending": 5084,
+        "T2Share": 0.759259,
+        "T3Pending": 5274,
+        "T3Share": 0.787634,
+        "T2PendingTick": 5082,
+        "T3PendingTick": 5268
+      },
+      {
+        "matchId": "apex-vs-minimax__993101__player-apex",
+        "adjacentPairs": 2343,
+        "T2Pending": 834,
+        "T2Share": 0.355954,
+        "T3Pending": 1051,
+        "T3Share": 0.44857,
+        "T2PendingTick": 831,
+        "T3PendingTick": 1045
+      },
+      {
+        "matchId": "apex-vs-minimax__993101__player-minimax",
+        "adjacentPairs": 2364,
+        "T2Pending": 915,
+        "T2Share": 0.387056,
+        "T3Pending": 1148,
+        "T3Share": 0.485618,
+        "T2PendingTick": 913,
+        "T3PendingTick": 1141
+      },
+      {
+        "matchId": "apex-vs-minimax__993102__player-apex",
+        "adjacentPairs": 2489,
+        "T2Pending": 1029,
+        "T2Share": 0.413419,
+        "T3Pending": 1216,
+        "T3Share": 0.48855,
+        "T2PendingTick": 1027,
+        "T3PendingTick": 1212
+      },
+      {
+        "matchId": "apex-vs-minimax__993102__player-minimax",
+        "adjacentPairs": 6340,
+        "T2Pending": 4831,
+        "T2Share": 0.761987,
+        "T3Pending": 5026,
+        "T3Share": 0.792744,
+        "T2PendingTick": 4828,
+        "T3PendingTick": 5023
+      },
+      {
+        "matchId": "apex-vs-muse__993100__player-apex",
+        "adjacentPairs": 2373,
+        "T2Pending": 941,
+        "T2Share": 0.396544,
+        "T3Pending": 1113,
+        "T3Share": 0.469027,
+        "T2PendingTick": 939,
+        "T3PendingTick": 1109
+      },
+      {
+        "matchId": "apex-vs-muse__993100__player-muse",
+        "adjacentPairs": 2291,
+        "T2Pending": 987,
+        "T2Share": 0.430816,
+        "T3Pending": 1111,
+        "T3Share": 0.484941,
+        "T2PendingTick": 985,
+        "T3PendingTick": 1106
+      },
+      {
+        "matchId": "apex-vs-muse__993101__player-apex",
+        "adjacentPairs": 2434,
+        "T2Pending": 1046,
+        "T2Share": 0.429745,
+        "T3Pending": 1167,
+        "T3Share": 0.479458,
+        "T2PendingTick": 1042,
+        "T3PendingTick": 1162
+      },
+      {
+        "matchId": "apex-vs-muse__993101__player-muse",
+        "adjacentPairs": 2477,
+        "T2Pending": 1057,
+        "T2Share": 0.426726,
+        "T3Pending": 1178,
+        "T3Share": 0.475575,
+        "T2PendingTick": 1055,
+        "T3PendingTick": 1173
+      },
+      {
+        "matchId": "apex-vs-muse__993102__player-apex",
+        "adjacentPairs": 2575,
+        "T2Pending": 1083,
+        "T2Share": 0.420583,
+        "T3Pending": 1235,
+        "T3Share": 0.479612,
+        "T2PendingTick": 1081,
+        "T3PendingTick": 1230
+      },
+      {
+        "matchId": "apex-vs-muse__993102__player-muse",
+        "adjacentPairs": 2595,
+        "T2Pending": 1130,
+        "T2Share": 0.435453,
+        "T3Pending": 1295,
+        "T3Share": 0.499037,
+        "T2PendingTick": 1126,
+        "T3PendingTick": 1288
+      },
+      {
+        "matchId": "minimax-vs-muse__993100__player-minimax",
+        "adjacentPairs": 2093,
+        "T2Pending": 34,
+        "T2Share": 0.016245,
+        "T3Pending": 168,
+        "T3Share": 0.080268,
+        "T2PendingTick": 33,
+        "T3PendingTick": 163
+      },
+      {
+        "matchId": "minimax-vs-muse__993100__player-muse",
+        "adjacentPairs": 2099,
+        "T2Pending": 15,
+        "T2Share": 0.007146,
+        "T3Pending": 157,
+        "T3Share": 0.074798,
+        "T2PendingTick": 15,
+        "T3PendingTick": 148
+      },
+      {
+        "matchId": "minimax-vs-muse__993101__player-minimax",
+        "adjacentPairs": 2141,
+        "T2Pending": 375,
+        "T2Share": 0.175152,
+        "T3Pending": 605,
+        "T3Share": 0.282578,
+        "T2PendingTick": 368,
+        "T3PendingTick": 600
+      },
+      {
+        "matchId": "minimax-vs-muse__993101__player-muse",
+        "adjacentPairs": 2152,
+        "T2Pending": 400,
+        "T2Share": 0.185874,
+        "T3Pending": 598,
+        "T3Share": 0.277881,
+        "T2PendingTick": 393,
+        "T3PendingTick": 592
+      },
+      {
+        "matchId": "minimax-vs-muse__993102__player-minimax",
+        "adjacentPairs": 2036,
+        "T2Pending": 32,
+        "T2Share": 0.015717,
+        "T3Pending": 154,
+        "T3Share": 0.075639,
+        "T2PendingTick": 31,
+        "T3PendingTick": 149
+      },
+      {
+        "matchId": "minimax-vs-muse__993102__player-muse",
+        "adjacentPairs": 1941,
+        "T2Pending": 394,
+        "T2Share": 0.202988,
+        "T3Pending": 610,
+        "T3Share": 0.314271,
+        "T2PendingTick": 388,
+        "T3PendingTick": 605
+      }
+    ]
+  },
+  "perMatchEqualDetails": {
+    "A": {
+      "T2": {
+        "n": 18,
+        "mean": 0.308928,
+        "median": 0.396732,
+        "p10": 0.015944,
+        "p25": 0.211154,
+        "p75": 0.416324,
+        "p90": 0.422943,
+        "p95": 0.434583,
+        "min": 0.00751,
+        "max": 0.453291,
+        "sum": 5.560711
+      },
+      "T3": {
+        "n": 18,
+        "mean": 0.386278,
+        "median": 0.467941,
+        "p10": 0.090279,
+        "p25": 0.328068,
+        "p75": 0.478617,
+        "p90": 0.487282,
+        "p95": 0.496344,
+        "min": 0.077412,
+        "max": 0.528183,
+        "sum": 6.952998
+      }
+    },
+    "B": {
+      "T2": {
+        "n": 18,
+        "mean": 0.346768,
+        "median": 0.404982,
+        "p10": 0.016087,
+        "p25": 0.190153,
+        "p75": 0.42899,
+        "p90": 0.532595,
+        "p95": 0.759668,
+        "min": 0.007146,
+        "max": 0.761987,
+        "sum": 6.241828
+      },
+      "T3": {
+        "n": 18,
+        "mean": 0.416057,
+        "median": 0.477517,
+        "p10": 0.078879,
+        "p25": 0.290501,
+        "p75": 0.487817,
+        "p90": 0.585616,
+        "p95": 0.788401,
+        "min": 0.074798,
+        "max": 0.792744,
+        "sum": 7.489034
+      }
+    }
+  },
+  "sensitivity": {
+    "excludeApex": {
+      "A": {
+        "adjacentPairs": 23782,
+        "T2Pending": 1513,
+        "T2Share": 0.06362,
+        "T3Pending": 3663,
+        "T3Share": 0.154024,
+        "T2PendingTick": 1484,
+        "T3PendingTick": 3591
+      },
+      "B": {
+        "adjacentPairs": 26399,
+        "T2Pending": 1577,
+        "T2Share": 0.059737,
+        "T3Pending": 3868,
+        "T3Share": 0.146521,
+        "T2PendingTick": 1548,
+        "T3PendingTick": 3792
+      }
+    },
+    "onlyMinimaxVsMuse": {
+      "A": {
+        "adjacentPairs": 10513,
+        "T2Pending": 1186,
+        "T2Share": 0.112813,
+        "T3Pending": 2161,
+        "T3Share": 0.205555,
+        "T2PendingTick": 1164,
+        "T3PendingTick": 2128
+      },
+      "B": {
+        "adjacentPairs": 12462,
+        "T2Pending": 1250,
+        "T2Share": 0.100305,
+        "T3Pending": 2292,
+        "T3Share": 0.183919,
+        "T2PendingTick": 1228,
+        "T3PendingTick": 2257
+      }
+    },
+    "excludeNativeTimeoutLongMatches": {
+      "excludedMatches": [
+        "apex-vs-minimax__993100__player-minimax",
+        "apex-vs-minimax__993102__player-minimax"
+      ],
+      "A": {
+        "adjacentPairs": 33503,
+        "T2Pending": 10484,
+        "T2Share": 0.312927,
+        "T3Pending": 13032,
+        "T3Share": 0.38898,
+        "T2PendingTick": 10436,
+        "T3PendingTick": 12945
+      },
+      "B": {
+        "adjacentPairs": 36775,
+        "T2Pending": 11271,
+        "T2Share": 0.306485,
+        "T3Pending": 13975,
+        "T3Share": 0.380014,
+        "T2PendingTick": 11223,
+        "T3PendingTick": 13884
+      }
+    }
+  },
+  "changeCategory": {
+    "A": {
+      "allAdjacentExternalEvents": 38419,
+      "firstExternal": 1800,
+      "actionChanged": 3696,
+      "actionUnchangedTargetPointChanged": 32978,
+      "actionUnchangedTargetUnitChanged": 56,
+      "trackingSameUnitMoved": 4,
+      "selectorOrRadiusChanged": 627,
+      "publicTargetExactRepeat": 1058,
+      "strictRepeat": 262,
+      "publicTargetExactRepeatHomeChanged": 255,
+      "strictRepeatHomeChanged": 43,
+      "pendingByChange": {
+        "T1": {
+          "pendingCount": 0,
+          "pendingShareOfAllPairs": 0,
+          "byChangeBucket": {
+            "actionSame_targetPointChanged": {
+              "allEvents": 32978,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "targetSelectorOrRadiusChanged": {
+              "allEvents": 627,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "actionChanged": {
+              "allEvents": 3696,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "publicTargetExactRepeat": {
+              "allEvents": 1058,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "sameTargetUnitTracking": {
+              "allEvents": 4,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "actionSame_targetUnitChanged": {
+              "allEvents": 56,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            }
+          },
+          "totalAllCheck": 38419,
+          "totalPendingCheck": 0,
+          "byAgent": {
+            "apex": {
+              "pendingCount": 0,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 0,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 0,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "minimax": {
+              "pendingCount": 0,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 0,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 0,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "muse": {
+              "pendingCount": 0,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 0,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 0,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            }
+          }
+        },
+        "T2": {
+          "pendingCount": 12577,
+          "pendingShareOfAllPairs": 0.327364,
+          "byChangeBucket": {
+            "actionSame_targetPointChanged": {
+              "allEvents": 32978,
+              "pendingCount": 11611,
+              "pendingShare": 0.923193,
+              "rateOfThisBucketPending": 0.352083
+            },
+            "targetSelectorOrRadiusChanged": {
+              "allEvents": 627,
+              "pendingCount": 25,
+              "pendingShare": 0.001988,
+              "rateOfThisBucketPending": 0.039872
+            },
+            "actionChanged": {
+              "allEvents": 3696,
+              "pendingCount": 869,
+              "pendingShare": 0.069094,
+              "rateOfThisBucketPending": 0.235119
+            },
+            "publicTargetExactRepeat": {
+              "allEvents": 1058,
+              "pendingCount": 72,
+              "pendingShare": 0.005725,
+              "rateOfThisBucketPending": 0.068053
+            },
+            "sameTargetUnitTracking": {
+              "allEvents": 4,
+              "pendingCount": 0,
+              "pendingShare": 0,
+              "rateOfThisBucketPending": 0
+            },
+            "actionSame_targetUnitChanged": {
+              "allEvents": 56,
+              "pendingCount": 0,
+              "pendingShare": 0,
+              "rateOfThisBucketPending": 0
+            }
+          },
+          "totalAllCheck": 38419,
+          "totalPendingCheck": 12577,
+          "byAgent": {
+            "apex": {
+              "pendingCount": 11064,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 10419,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 645,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "minimax": {
+              "pendingCount": 1169,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 969,
+                "targetSelectorOrRadiusChanged": 25,
+                "actionChanged": 175,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "muse": {
+              "pendingCount": 344,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 223,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 49,
+                "publicTargetExactRepeat": 72,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            }
+          }
+        },
+        "T3": {
+          "pendingCount": 15510,
+          "pendingShareOfAllPairs": 0.403706,
+          "byChangeBucket": {
+            "actionSame_targetPointChanged": {
+              "allEvents": 32978,
+              "pendingCount": 14019,
+              "pendingShare": 0.903868,
+              "rateOfThisBucketPending": 0.425102
+            },
+            "targetSelectorOrRadiusChanged": {
+              "allEvents": 627,
+              "pendingCount": 57,
+              "pendingShare": 0.003675,
+              "rateOfThisBucketPending": 0.090909
+            },
+            "actionChanged": {
+              "allEvents": 3696,
+              "pendingCount": 1268,
+              "pendingShare": 0.081754,
+              "rateOfThisBucketPending": 0.343074
+            },
+            "publicTargetExactRepeat": {
+              "allEvents": 1058,
+              "pendingCount": 165,
+              "pendingShare": 0.010638,
+              "rateOfThisBucketPending": 0.155955
+            },
+            "sameTargetUnitTracking": {
+              "allEvents": 4,
+              "pendingCount": 1,
+              "pendingShare": 0.000064,
+              "rateOfThisBucketPending": 0.25
+            },
+            "actionSame_targetUnitChanged": {
+              "allEvents": 56,
+              "pendingCount": 0,
+              "pendingShare": 0,
+              "rateOfThisBucketPending": 0
+            }
+          },
+          "totalAllCheck": 38419,
+          "totalPendingCheck": 15510,
+          "byAgent": {
+            "apex": {
+              "pendingCount": 11847,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 11167,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 680,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "minimax": {
+              "pendingCount": 2793,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 2233,
+                "targetSelectorOrRadiusChanged": 25,
+                "actionChanged": 523,
+                "publicTargetExactRepeat": 12,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "muse": {
+              "pendingCount": 870,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 619,
+                "targetSelectorOrRadiusChanged": 32,
+                "actionChanged": 65,
+                "publicTargetExactRepeat": 153,
+                "sameTargetUnitTracking": 1,
+                "actionSame_targetUnitChanged": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "allAdjacentExternalEvents": 49811,
+      "firstExternal": 1800,
+      "actionChanged": 4364,
+      "actionUnchangedTargetPointChanged": 43033,
+      "actionUnchangedTargetUnitChanged": 56,
+      "trackingSameUnitMoved": 4,
+      "selectorOrRadiusChanged": 875,
+      "publicTargetExactRepeat": 1479,
+      "strictRepeat": 635,
+      "publicTargetExactRepeatHomeChanged": 312,
+      "strictRepeatHomeChanged": 58,
+      "pendingByChange": {
+        "T1": {
+          "pendingCount": 0,
+          "pendingShareOfAllPairs": 0,
+          "byChangeBucket": {
+            "actionSame_targetPointChanged": {
+              "allEvents": 43033,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "targetSelectorOrRadiusChanged": {
+              "allEvents": 875,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "actionChanged": {
+              "allEvents": 4364,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "publicTargetExactRepeat": {
+              "allEvents": 1479,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "sameTargetUnitTracking": {
+              "allEvents": 4,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            },
+            "actionSame_targetUnitChanged": {
+              "allEvents": 56,
+              "pendingCount": 0,
+              "pendingShare": null,
+              "rateOfThisBucketPending": 0
+            }
+          },
+          "totalAllCheck": 49811,
+          "totalPendingCheck": 0,
+          "byAgent": {
+            "apex": {
+              "pendingCount": 0,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 0,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 0,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "minimax": {
+              "pendingCount": 0,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 0,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 0,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "muse": {
+              "pendingCount": 0,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 0,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 0,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            }
+          }
+        },
+        "T2": {
+          "pendingCount": 21186,
+          "pendingShareOfAllPairs": 0.425328,
+          "byChangeBucket": {
+            "actionSame_targetPointChanged": {
+              "allEvents": 43033,
+              "pendingCount": 20111,
+              "pendingShare": 0.949259,
+              "rateOfThisBucketPending": 0.467339
+            },
+            "targetSelectorOrRadiusChanged": {
+              "allEvents": 875,
+              "pendingCount": 25,
+              "pendingShare": 0.00118,
+              "rateOfThisBucketPending": 0.028571
+            },
+            "actionChanged": {
+              "allEvents": 4364,
+              "pendingCount": 948,
+              "pendingShare": 0.044747,
+              "rateOfThisBucketPending": 0.217232
+            },
+            "publicTargetExactRepeat": {
+              "allEvents": 1479,
+              "pendingCount": 102,
+              "pendingShare": 0.004815,
+              "rateOfThisBucketPending": 0.068966
+            },
+            "sameTargetUnitTracking": {
+              "allEvents": 4,
+              "pendingCount": 0,
+              "pendingShare": 0,
+              "rateOfThisBucketPending": 0
+            },
+            "actionSame_targetUnitChanged": {
+              "allEvents": 56,
+              "pendingCount": 0,
+              "pendingShare": 0,
+              "rateOfThisBucketPending": 0
+            }
+          },
+          "totalAllCheck": 49811,
+          "totalPendingCheck": 21186,
+          "byAgent": {
+            "apex": {
+              "pendingCount": 19609,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 18877,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 714,
+                "publicTargetExactRepeat": 18,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "minimax": {
+              "pendingCount": 1169,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 969,
+                "targetSelectorOrRadiusChanged": 25,
+                "actionChanged": 175,
+                "publicTargetExactRepeat": 0,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "muse": {
+              "pendingCount": 408,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 265,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 59,
+                "publicTargetExactRepeat": 84,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            }
+          }
+        },
+        "T3": {
+          "pendingCount": 24275,
+          "pendingShareOfAllPairs": 0.487342,
+          "byChangeBucket": {
+            "actionSame_targetPointChanged": {
+              "allEvents": 43033,
+              "pendingCount": 22557,
+              "pendingShare": 0.929228,
+              "rateOfThisBucketPending": 0.524179
+            },
+            "targetSelectorOrRadiusChanged": {
+              "allEvents": 875,
+              "pendingCount": 57,
+              "pendingShare": 0.002348,
+              "rateOfThisBucketPending": 0.065143
+            },
+            "actionChanged": {
+              "allEvents": 4364,
+              "pendingCount": 1394,
+              "pendingShare": 0.057425,
+              "rateOfThisBucketPending": 0.319432
+            },
+            "publicTargetExactRepeat": {
+              "allEvents": 1479,
+              "pendingCount": 266,
+              "pendingShare": 0.010958,
+              "rateOfThisBucketPending": 0.179851
+            },
+            "sameTargetUnitTracking": {
+              "allEvents": 4,
+              "pendingCount": 1,
+              "pendingShare": 0.000041,
+              "rateOfThisBucketPending": 0.25
+            },
+            "actionSame_targetUnitChanged": {
+              "allEvents": 56,
+              "pendingCount": 0,
+              "pendingShare": 0,
+              "rateOfThisBucketPending": 0
+            }
+          },
+          "totalAllCheck": 49811,
+          "totalPendingCheck": 24275,
+          "byAgent": {
+            "apex": {
+              "pendingCount": 20407,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 19625,
+                "targetSelectorOrRadiusChanged": 0,
+                "actionChanged": 764,
+                "publicTargetExactRepeat": 18,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "minimax": {
+              "pendingCount": 2817,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 2239,
+                "targetSelectorOrRadiusChanged": 25,
+                "actionChanged": 541,
+                "publicTargetExactRepeat": 12,
+                "sameTargetUnitTracking": 0,
+                "actionSame_targetUnitChanged": 0
+              }
+            },
+            "muse": {
+              "pendingCount": 1051,
+              "byChangeBucket": {
+                "actionSame_targetPointChanged": 693,
+                "targetSelectorOrRadiusChanged": 32,
+                "actionChanged": 89,
+                "publicTargetExactRepeat": 236,
+                "sameTargetUnitTracking": 1,
+                "actionSame_targetUnitChanged": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "retreatAndWave": {
+    "allStrategyRetreatRecipientEvents": 19791,
+    "apexRetreatRecipientEvents": 19613,
+    "allT2Pending": 21186,
+    "apexT2Pending": 19609,
+    "apexWavePattern": {
+      "count": 16574,
+      "shareOfAllT2Pending": 0.782309,
+      "description": "Apex spear/sword recipient-event B: previous accepted event A on same unit is retreat, B is retreat, B has previousPendingT2, targetX changed by exactly 20m (absolute), targetZ unchanged"
+    },
+    "apexWavePatternT3Count": 17030,
+    "sourceAnchors": [
+      "agent-kit/strategies/chatgpt-apex-4.0.0.mjs:92-104 wave=memory.turn%2?1:-1; retreat targets post(6,wave*10) etc",
+      "agent-kit/strategies/chatgpt-apex-4.0.0.mjs:25-42 escapePoint home {x:71,z:-forward*80}"
+    ]
+  },
+  "after120s": {
+    "strictlyTickGreaterThan3600": true,
+    "recipientEvents": 5252,
+    "byAgent": {
+      "apex": 5252
+    },
+    "byTransitionClass": {
+      "target_point_changed": 5252
+    },
+    "byAction": {
+      "retreat": 4848,
+      "defendArea": 404
+    },
+    "allFromApex": true,
+    "allSameActionTargetPointChanged": true
+  }
+}

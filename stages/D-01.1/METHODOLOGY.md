@@ -1,5 +1,7 @@
 # D-01.1 方法、观测定义与复现
 
+**评审修订说明（当前版）：** 原始实验/插桩/raw/行为等价性/正式测试日志未改。本轮只修离线分析脚本、派生统计、图表和文字；修订详情与检查结果见[REVIEW_REVISION.md](REVIEW_REVISION.md)。以下定义已按首次评审更正：双窗口按整数tick、前令A/后令B两套方向、首个外部命令与相邻改令分开、批次L1/L2/L3、null处理、活跃交战计时器局限、V2稳定priority排序。
+
 **性质：** 仅现状诊断与离线静态投影。正式 D2.2 引擎、evaluator、loader、网页、协议、策略、测试/fixture、原身份与历史归档均未改。所有实际模拟仍即时执行每条命令；没有施加延迟、取消、重试、重排或修改 RNG/可见信息。
 
 ## 1. 冻结基线、分支与身份
@@ -28,8 +30,8 @@
 - 每个 matchId 的命名：`<pair>__<seed>__player-<actualPlayerKey>`，如 `apex-vs-minimax__993100__player-apex`。
 - 双方固定阵容：`{spear:15,sword:10,archer:12,lancer:8,horsearcher:5}`；阵型：`{spear:"line",sword:"line",archer:"line",lancer:"wedge",horsearcher:"loose"}`。
 - `mode:"native"`、30 Hz、`safetyTicks:9000`。不设 cutoff、不使用60秒独立比赛、不改 `elapsed>240` 的原生停止判断。实际18场都 `termination.source=engine`，无 `safety_limit`、无 `engine_error`、无 `unsupported_async`。
-- **A 窗口：** 每场 tick1–1800（60秒）的行为观测，提前终局则截至终局。它只是同一个原生对局的子窗口，不是另一场60秒 cutoff 对局，也不定义新的正式胜负。
-- **B：** 完整原生对局；全部结论以完整对局为主，A 只用于分阶段，不作独立成绩。
+- **A 窗口：** 每场整数 `1 ≤ tick ≤ min(1800,terminalTick)`（本数据所有终局>1800，故A含tick1与tick1800）。它只是同一个原生对局的子窗口，不是额外对局或新的60秒胜负。
+- **B 窗口：** `1 ≤ tick ≤ terminalTick`完整原生对局。A/B都必须保留，主要总体不替换；A不能由旧P1–P3拼接代替（旧P3右开漏tick1800的36条活主帅记录）。相邻对要求前后令均在对应窗口内；A窗内最后一条可能之后在B还有命令，不能把A截止当死亡/终局。
 
 完整配置、匹配清单、原始策略哈希：`raw/experiment-config.json`。18场结果与 `run-results.json` 的 one-to-one 检查见 `BEHAVIOR_PARITY.md`。
 
@@ -68,7 +70,7 @@
 - `ownCentroid`：到己方全体存活普通单位几何均值(x,z)距离；无则 null。
 - `centroid_<type>`：到该兵种存活普通单位几何中心；该兵种全灭/无有效样本为 **null**，不填0。各类型 n 见 `position-summary.json`。
 - `nearestEnemy`：到最近存活敌方单位（含活着的敌方主帅）；无则 null。
-- `nearestEngaged`：到最近处于活跃战斗状态的己方普通单位：有存活 target 且 `pendingAttack || attackTimer>0 || chargePhase∈{accelerating,charging,impact}`。这是引擎状态的“活跃交战”代理，含远程攻击节奏，不是伤害事件证明；若没有则 null。
+- `nearestEngaged`：到最近处于活跃战斗状态的己方普通单位：有存活 target 且 `pendingAttack || attackTimer>0 || chargePhase∈{accelerating,charging,impact}`。**重大局限：**正式引擎 attackTimer 有随机初值；首tick1,800普通单位中1,660被此代理标活跃，其中1,564仅因“有活目标且正timer初值”误判。该指标只可作弱引擎状态代理，**不能用来解释真实开战时刻/实际接战单位/伤害/协同**；保留原定义，不新增战斗实验。无对象时仍null。
 - `guardCount` 和各兵种数量：同生主帅距离 `<=14.0` 的存活己方普通单位，沿用引擎 `COMMANDER_GUARD.radius=14` 的闭区间；类型计数来自 sample 坐标，容差 `1e-6`。
 - `noGuard`：存活主帅 sample 的 guardCount==0 比例；无亲卫时间比例分母仅 live-commander samples（7,333）。原始输出独立报告 dead terminal sample。
 - **边缘主定义（几何先验固定）：** 名义坐标边界±90m的向外15m：`|x|>=75 || |z|>=75`。敏感性预列外10m/20m（阈值80/70）。
@@ -79,13 +81,13 @@
 
 完整位置字段、null 计数、均值/中位数/P10/P25/P75/P90/P95/min/max、按 Agent/对手/orientation/阶段/时间的切片在 `analysis/position-summary.json` 与 `position-*.csv`。
 
-**阶段固定窗：** P1 0–15s、P2 15–30s、P3 30–60s、P4 60–120s、P5 >120s；time为 game.elapsed，30Hz整数 tick。A窗口 = P1–P3（tick1–1800，早终则截断）。分阶段时间序列 `position-time-bins-5s.csv` 与每样本CSV保留；阶段不是事后按胜负划分。
+**旧P1–P5仅供参考分阶段，不是A的定义。** P1 [0,15s)、P2 [15,30s)、P3 [30,60s)、P4 [60,120s)、P5>120s均为左闭右开；tick1800恰在P4。精确A/B由 `window-summary.json`按整数tick从原始/派生重算：A活主帅4,356、普通命令4,740、接令40,219、相邻38,419；B为7,333/6,371/51,611/49,811。分阶段时间序列仍保留但不得用来冒充A。
 
 **己方视角可视化：** 仅在作图/读图时使用：player `(ownX,ownZ)=(x,z)`；enemy `(ownX,ownZ)=(-x,-z)`（绕原点旋转180°）；图面把 +ownZ 放底部，因此双方本阵都在下方，坐标轴 `[−90,90]`。原始 CSV/JSON/sample保留未旋转世界坐标；变换定义在此固定。
 
 ## 6. 军令事件口径
 
-每个**经过校验且被接受**的 command 记一条 `commands` 事件（最终18场 7,728条）。所有实际都 `applied` 且有 recipients；0拒绝批、0被拒命令、0runtime error。事件原始 wrapper 有 matchId/seed/context，逐事件完整字段见 `raw/diagnostic/*.telemetry.json.gz` 的 `commands`。为方便分析额外产生 `analysis/command-events.csv.gz`（每条接受军令×每一实际普通接令单位一行=51,611行；主帅自身单列1,357条不并入单位接令事件）和 `analysis/commands.csv.gz`（每条接受 command 一行7,728，含1357 commander self）。原始计数字段：
+每个**经过校验且被接受**的 command 记一条 `commands` 事件（最终18场 7,728条）。所有实际都 `applied` 且有 recipients；0拒绝批、0被拒命令、0runtime error。事件原始 wrapper 有 matchId/seed/context，逐事件完整字段见 `raw/diagnostic/*.telemetry.json.gz` 的 `commands`。为方便分析额外产生 **`analysis/command-events.csv.gz`现仅普通单位actual recipient-events=51,611行**，另单拆 **`analysis/commander-order-events.csv.gz`=1,357主帅自身行**；合计52,968不再混在未注明过滤条件的表。`analysis/commands.csv.gz`=每条accepted command一行7,728（含1357主帅）。原始计数字段：
 
 - `tick,time`（对应要求 `issueTick,issueTime`），`side,agentId,decisionNumber,clientOrderId`；
 - rawCommand（decide 返回副本；仅补了 evaluator 生成的 side/clientOrderId 缺失字段）、validatorUnitIds（V2验证后）、requestedUnitIds；
@@ -101,7 +103,7 @@
 4. effective at update：`updateUnits` 开始 `orderFor(unit)` 解析的最高 version。诊断记录 `effective` 变更轨迹（18场合计52,355条变化，含首帧基线与普通单位的订单变化）；`becameEffectiveAtUpdate` 按该 tick final version==command.orderVersion。实际为51,611/51,611（100%）单位接令事件在首个 update 阶段成为有效命令。
 5. same-tick overwrite：immediate newEffective 是本命令、但该 tick effective-phase final version 更高，或是其他命令覆盖。实际0条单位事件、0条命令（每个单位同一 tick最多1条命令）；不能把此零结果解读为引擎不会允许覆盖。
 6. duplicate maintaining same intent：见§7。
-7. actual intent change：`initial_order`之外 action/target 等变化，见§7。
+7. actual intent change：仅相邻两条外部命令之间的action/target等变化（首条外部命令`first_external_order`单列），见§7。
 
 **1条军令 vs N次接令：** 6,371条 latency-eligible unit_order有51,611 actual unit recipient-events，平均8.100926 recipients/command。1,357条 commander_order（actions仅move）单独计数，不作为距离延迟的 recipient。7,728 = 6,371 + 1,357。全部 accepted 都没有 formation / unit_formation / squad_create/update/delete / general V1 `order` 命令；这些路径存在于代码、研究插桩支持记录但本18场未出现，不能声称已测其行为频率。
 
@@ -109,7 +111,7 @@
 
 **actual change/duplicate 公开分类规则（逐 recipient-event 比较 apply 前后 `orderFor`）：** 决策摘要只写“有非空commands、进入validation”的2,955次；evaluator runtime总决策数为3,050，其余95次空返回在源码早返回，不计入命令但仍计入每决策分母。
 
-- `initial_order`：该单位此前无有效命令（本数据首帧已有hold/默认等，实际上首事件也非null，因此该类0）。
+- `first_external_order`：该单位首条被接受的外部单位军令（apply前是默认hold等，**不是**另一条外部命令；本数据1,800条单列，不计入相邻外部改令/重复比例）。按同单位外部命令序列的seen集合识别；后续才比较prev/next。
 - `action_changed`：action 不同。
 - `target_unit_changed`：target.unitId不同。
 - `tracking_same_unit_moved`：target.unitId相同且非空，x/z改变（同一单位目标跟踪）。
@@ -124,7 +126,13 @@
 
 **状态即时改写：** 对每个 actual recipient，apply前后快照 `formation, home, formationTarget, formationOffset`（均2D）；`recipientStateChangeFlags`记录是否改变。`executeUnitCommandFor` 对带有限x/z的 `move/advance/attackMove/retreat/regroup/defendArea` 立即 `reanchorUnitsAt`；`holdPosition/stopPursuit`将 home/formationTarget设到当前位置、offset=(0,0)；formation整组立即重算；主帅hold立即设home；manual/quick还会写 quick/selection等非Agent快照。详见 `COMMAND_PATH_AUDIT.md`。
 
-**时间间隔：** 按 `(matchId,side,unitId)` 对实际 accepted unit recipient-events 按 `(tick,commandSeq)` 排序；`updateIntervalSec=(next.tick-tick)/30`。从成为有效到下一次effective-order变更（诊断 only changes）同值；最早事件前无前项，终局仍在效的最后1800条为右删失，不入分位数。所有完成间隔 min=1.2s，无 same-tick两次普通命令。
+**时间间隔与右删失（修订）：** 按 `(matchId,side,unitId)` 对窗口内实际accepted unit recipient-events按`(tick,commandSeq)`排序。**每个相邻A→B对只计一次**：A携带`intervalToNextSec=(B.tick−A.tick)/30`，B携带`intervalFromPreviousSec=(B.tick−A.tick)/30`为同一对值；按前令动作读A.toNext、按后令动作读B.fromPrevious，禁止hasNext行读fromPrev。首条无前interval；最后一条无后interval。B完成49,811、min1.2、中位1.2、mean1.967156、P95 4.8、max49.2s。B无后续1,800条为1,306终局前死亡、15终局tick死亡、479存活至终局；A无后续1,800条为934窗内死亡无后续、282活到窗尾无后续、584下一命令在窗口后（窗口right-censor）。**右删失只是无后续改令记录，不能解释为命令一直有效至终局。** `d01_data.summarize`先排除null/undefined/空串再转Number；空值不造0。`durationByType`全5行、`durationByAction`全9行一次写出；match `intervalsCompleted`合计49,811，不是unit命令数6,371。
+
+**前/后令动作与R2批次：**
+
+- 同单位相邻A→B：`A.arrivalTime>B.issueTime`为前令A在B发出时未达，tick analog `A.arrivalTick>B.issueTick`。按**前令A.action**分组回答“A发出后被下一令追到”；按**后令B.action**分组回答“发B时旧令未到”。两套各49,811、各动作计数之和均49,811，完整连续+tick值在`latency-summary.json.actionImpact.byPrecedingCommandAction/byFollowingCommandAction`。
+- 批次分组键`matchId+side+decisionNumber`，普通actual recipient events，排除commander自身。L1=单command≥2 recipient（B6,055）；L2=同decision≥2条普通单位命令（B1,930）；L3=同decision≥2个普通recipient兵种（B1,901）。逐层`spreadSeconds=max(T_i)−min(T_i)`、`spreadTicks=max(round(T×30))−min`；层间有包含/交叉不能相加。按A/B窗分别重算；各层按agent、连续/tick有全部统计。确认decisionNumber组内唯一tick、无跨tick组。样例具体命令在window-summary.B.batch.highlight。0.6s是半决策周期描述阈值非验收线；同批不必然表示作者要求同时行动；只量化理论时差，不能声称协同已受损。
+- **顺序口径：** V1逐条校验后按priority升序；V2按原始提交顺序校验并维护临时squad副本，任一非法整批拒绝，全部合法后执行`accepted.sort(function(a,b){return a.priority-b.priority;})`稳定升序，再依次apply。必须区分原始提交顺序、校验顺序、实际应用顺序、orderVersion与未来理论到达顺序；`target.priority`与顶层`command.priority`不同。本轮7,728条raw全无顶层priority(全0)，稳定sort不改变原顺序，故旧审阅错误不影响观测统计。
 
 **指标及权重：**
 
@@ -147,30 +155,29 @@
 
 ## 8. A窗口、原生终局与缺失
 
-- 1800 tick窗口只在分析位置时序/分阶段时截取，不生成第二条 evaluator结果、不把其当独立对局、不重新定胜负。完整评估/结果判定用原始终止。18场最短 tick2067 >1800，因此所有对局A窗口都恰好1800 tick（末样本1800），没有早终截断；A依然不是独立60秒比赛。
+- A/B均按整数tick独立筛选并重算位置、亲卫、伤害、军令、延迟、前令未达、批次等，不生成第二条evaluator结果、不当独立对局、不重新定胜负；A事件/样本不得跨窗借用B邻项。B是原始终局结果。两者都来自同一18场。18场最短 tick2067>1800，所以A均含到1800，末样本1800；A依然不是独立60秒比赛。
 - `null`：某类型全灭的 centroid=n，及确实无 corresponding 对象时保持null输出到JSON；CSV为空白（非0）。位置metrics n可能小于7333（无普通单位/无活跃交战），`position-summary.json`逐项显示n。
-- 0.5s采样可能错过两次采样之间位置/目标的瞬时变化；位置均值等依sample权重呈现。累计移动使用每tick仪表补偿。guard/engagement是采样时点，不声称事件级。
+- 0.5s采样可能错过两次采样之间位置/目标瞬时变化；位置均值等依sample权重呈现。B每tick累计位移来自原始instrumentation；A仅能用窗内0.5s采样折线chord估计（原raw只保存全场累计），低估曲线，标记非逐tick精确，不重跑补齐。guard/engagement是采样时点不声称事件级；active timer随机初值限制见上。
 - 全军只有一次主帅死亡（Muse 作为 player 的 `apex-vs-muse__993102__player-muse`），one terminal dead sample排除于存活时间比例；其它队伍主帅均存活终局。
 - 没有把safety limit当正常结束；无拒批/异常/冲突，数值/输入自原始结果。
 
 ## 9. 复现
 
-要求环境：已验证 Node v26.14.0、Windows x64；没有新增第三方库。Chrome未用于本轮离线模拟。
+要求环境：已验证 Node v26.14.0、Windows x64；无新增第三方库。修订只允许离线读已有归档；**不得运行run_experiments/build_instrumentation/analyze_parity或正式npm test**（会重跑/改保护文件）；原实验命令仅保留在前提交历史文档，不再作为本轮复现入口。
 
 从仓库根执行（普通 PowerShell 中分步）：
 
 ```powershell
-cd agent-kit; npm test; cd ..
-# 可选：正式测试只读验证研究未改规则；本轮未重跑旧80场等
-node stages/D-01.1/scripts/run_experiments.mjs --out stages/D-01.1/raw
-node stages/D-01.1/scripts/analyze_parity.mjs
 node stages/D-01.1/scripts/analyze_commands.mjs
-node stages/D-01.1/scripts/analyze_positions.mjs
 node stages/D-01.1/scripts/analyze_latency.mjs
+node stages/D-01.1/scripts/analyze_positions.mjs
+node stages/D-01.1/scripts/analyze_revision.mjs
 node stages/D-01.1/scripts/build_charts.mjs
+node stages/D-01.1/scripts/verify_revision.mjs
 node stages/D-01.1/scripts/make_manifest.mjs
+node stages/D-01.1/scripts/make_manifest.mjs --verify
 ```
 
-`run_experiments.mjs` 默认创建 OS临时 runtime并删除，可 `--out` 改目的；一次性重跑全矩阵会覆盖同路径raw证据（含wall metadata），因此复核请先复制或另给 `--out`。完整最终数据已归档，本MANIFEST固定当前字节。压缩文件均可 `gzip`/`node:zlib.gunzipSync` 无损还原；`analysis/*.csv.gz` 是派生表，`raw/*.json.gz`是原始。正式 evaluator/loader/source在脚本全程只读。
+修订复现只运行上述离线分析/检查/清单脚本；不运行原始实验脚本。`analysis/*.csv.gz/.json`可重生成；`raw/**`、`instrumentation/**`、正式文件只读。压缩均可gzip无损还原。一致性检查在`revision-consistency-checks.json`；清单生成后校验真实哈希。
 
 **观测局限：** 单次诊断运行对执行路径增加读取、复制与数组写入，可能影响wall时间/GC/内存，未用于性能结论；不改变RNG、顺序、数值、输入快照、决策频率或状态写。行为等价性由逐场结果与固定tick/命令状态轨迹验证（见 BEHAVIOR_PARITY）。Event raw记录的是accepted apply阶段，不是“未接受前校验器内部所有尝试”的完整trace；被拒命令仅最终计数/决策摘要。插桩不用于手动/CPU/quick动作的正式采集；这些路径只在源码审阅，不声称有运行样本。所有策略均为V2，因此不能用本数据比较V1实测行为；V1保留源码审阅结论。主帅造成伤害的“实际”依赖wrapper标定的HP差和死亡事件，只2次命中事件，统计功效很低。

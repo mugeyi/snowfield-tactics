@@ -37,7 +37,7 @@ const allRecipient = [], allCommands = [], matchRows = [], durationsByType = [];
 const tempRoot = path.join(ANALYSIS, '_command-events.tmp');
 fs.mkdirSync(path.dirname(tempRoot), { recursive: true });
 let eventsOut = null, headerWritten = false;
-const eventHeaders = ['matchId','pairId','seed','orientation','side','agentKey','agentStrategyId','agentId','runtimeAgentId','opponentKey','decisionNumber','commandSeq','clientOrderId','tick','time','issueTick','issueTime','phase','commandType','action','formation','targetUnitId','unitId','recipientType','distance','orderVersion','requestedUnitIds','actualRecipientIds','recipientPositions','commanderPosition','previousAction','nextAction','previousEffectiveOrder','newEffectiveOrder','transitionClass','publicIntentRepeat','strictRepeat','becameEffectiveAtUpdate','overwrittenSameTick','immediateEffective','immediateEffectiveChanged','homeChanged','formationTargetChanged','formationOffsetChanged','formationChanged','durationToNextEffectiveSec','durationRightCensored','durationCensoredAtSec'];
+const eventHeaders = ['matchId','pairId','seed','orientation','side','agentKey','agentStrategyId','agentId','runtimeAgentId','opponentKey','decisionNumber','commandSeq','clientOrderId','tick','time','issueTick','issueTime','phase','commandType','action','formation','targetUnitId','previousTargetUnitId','unitId','recipientType','distance','latencyEligible','orderVersion','requestedUnitIds','actualRecipientIds','recipientPositions','commanderPosition','previousAction','nextAction','previousEffectiveOrder','newEffectiveOrder','transitionClass','publicIntentRepeat','strictRepeat','becameEffectiveAtUpdate','overwrittenSameTick','immediateEffective','immediateEffectiveChanged','homeChanged','formationTargetChanged','formationOffsetChanged','formationChanged','hasPrevious','hasNext','durationFromPreviousEffectiveSec','durationToNextEffectiveSec','durationRightCensored','durationCensoredAtSec','censoredReason'];
 const commandRows = [];
 const telemetryBy = new Map();
 for (const m of config.matchList) {
@@ -52,6 +52,7 @@ for (const m of config.matchList) {
   const timeline = new Map();
   for (const ev of tr.effective) { if (!timeline.has(ev.unitId)) timeline.set(ev.unitId, []); timeline.get(ev.unitId).push(ev); }
   for (const a of timeline.values()) a.sort((x, y) => x.tick - y.tick || x.seq - y.seq);
+  const externalSeen = new Set();
   const deathBy = new Map(tr.unitDeaths.map((d) => [d.unitId, d]));
   const versionToSeq = new Map();
   for (const c of tr.commands) if (c.orderVersion != null) versionToSeq.set(c.orderVersion, c.seq);
@@ -69,7 +70,10 @@ for (const m of config.matchList) {
     const rows = [];
     for (const id of cmd.actualRecipientIds) {
       const prev = cmd.previousEffectiveOrder[id] || null, next = cmd.newEffectiveOrder[id] || null;
-      const cls = classify(prev, next);
+      const seenKey = cmd.side + ':' + id;
+      const isFirstExternal = cmd.latencyEligible && !externalSeen.has(seenKey);
+      const cls = isFirstExternal ? 'first_external_order' : classify(prev, next);
+      if (cmd.latencyEligible) externalSeen.add(seenKey);
       const final = effByTick.get(cmd.tick)?.get(id) || null;
       const immediateMatches = !!(cmd.orderVersion != null && next && next.version === cmd.orderVersion);
       const becameAtUpdate = !!(cmd.orderVersion != null && final && final.version === cmd.orderVersion);
@@ -79,9 +83,9 @@ for (const m of config.matchList) {
       const row = {
         ...ctx, decisionNumber: cmd.decisionNumber, commandSeq: cmd.seq, clientOrderId: cmd.clientOrderId,
         tick: cmd.tick, time: cmd.time, issueTick: cmd.tick, issueTime: cmd.time, phase: phase.key, commandType: cmd.commandType, action: cmd.action,
-        formation: cmd.formation, targetUnitId: targetUnitId(next) ?? targetUnitId(prev),
+        formation: cmd.formation, targetUnitId: targetUnitId(next), previousTargetUnitId: targetUnitId(prev),
         unitId: id, recipientType: cmd.recipientTypes[id], distance: cmd.commanderToRecipientDistance[id],
-        orderVersion: cmd.orderVersion, requestedUnitIds: cmd.requestedUnitIds, actualRecipientIds: cmd.actualRecipientIds,
+        orderVersion: cmd.orderVersion, latencyEligible: cmd.latencyEligible, requestedUnitIds: cmd.requestedUnitIds, actualRecipientIds: cmd.actualRecipientIds,
         recipientPositions: cmd.recipientPositions, commanderPosition: cmd.commanderPosition,
         previousAction: prev ? prev.action : null, nextAction: next ? next.action : null,
         previousEffectiveOrder: prev, newEffectiveOrder: next,
@@ -91,7 +95,8 @@ for (const m of config.matchList) {
         homeChanged: !!flags.homeChanged, formationTargetChanged: !!flags.formationTargetChanged,
         formationOffsetChanged: !!flags.formationOffsetChanged, formationChanged: !!flags.formationChanged,
         overwrittenBySeq: overwrittenSameTick ? versionToSeq.get(final.version) ?? null : null,
-        durationToNextEffectiveSec: null, durationRightCensored: null, durationCensoredAtSec: null,
+        durationToNextEffectiveSec: null, durationFromPreviousEffectiveSec: null,
+        durationRightCensored: null, durationCensoredAtSec: null, censoredReason: null,
       };
       if (cmd.latencyEligible && becameAtUpdate) {
         const list = timeline.get(id) || [];
@@ -102,6 +107,9 @@ for (const m of config.matchList) {
             row.durationRightCensored = true;
             const end = death ? death.tick : terminalTick;
             row.durationCensoredAtSec = Math.max(0, (end - cmd.tick) / 30);
+            row.censoredReason = death && death.tick < terminalTick ? 'unit_died_before_terminal'
+              : death && death.tick === terminalTick ? 'unit_died_on_terminal_tick'
+              : 'unit_alive_at_terminal';
           }
         }
       }
@@ -160,8 +168,44 @@ for (const m of config.matchList) {
 }
 allRecipient.sort((a, b) => a.matchId < b.matchId ? -1 : a.matchId > b.matchId ? 1 : a.commandSeq - b.commandSeq || a.unitId - b.unitId);
 allCommands.sort((a, b) => a.matchId < b.matchId ? -1 : a.matchId > b.matchId ? 1 : a.seq - b.seq);
-writeCsv(path.join(ANALYSIS, '_command-events.tmp.csv'), eventHeaders, allRecipient);
+// Construct each same-unit adjacent pair exactly once. A carries the interval
+// to B; B carries the interval from A. Null is missing, never zero.
+const adjacentPairs = [];
+for (const m of config.matchList) {
+  for (const side of ['player', 'enemy']) {
+    const byUnit = new Map();
+    for (const e of allRecipient.filter((x) => x.matchId === m.matchId && x.side === side && x.latencyEligible)) {
+      if (!byUnit.has(e.unitId)) byUnit.set(e.unitId, []);
+      byUnit.get(e.unitId).push(e);
+    }
+    for (const list of byUnit.values()) {
+      list.sort((a, b) => a.tick - b.tick || a.commandSeq - b.commandSeq);
+      for (let i = 0; i < list.length; i++) {
+        list[i].hasPrevious = i > 0; list[i].hasNext = i + 1 < list.length;
+        if (i > 0) list[i].durationFromPreviousEffectiveSec = (list[i].tick - list[i - 1].tick) / 30;
+        if (i + 1 < list.length) {
+          list[i].durationToNextEffectiveSec = (list[i + 1].tick - list[i].tick) / 30;
+          adjacentPairs.push({ ...list[i], nextTick: list[i + 1].tick, nextTime: list[i + 1].time,
+            intervalSec: (list[i + 1].tick - list[i].tick) / 30, nextAction: list[i + 1].action,
+            nextCommandSeq: list[i + 1].commandSeq, nextTransitionClass: list[i + 1].transitionClass });
+        }
+      }
+    }
+  }
+}
+for (const m of matchRows) {
+  m.intervalsCompleted = adjacentPairs.filter((p) => p.matchId === m.matchId).length;
+  m.tailRecordsWithoutSubsequentExternalCommand = allRecipient.filter((e) => e.matchId === m.matchId && e.latencyEligible && !e.hasNext).length;
+}
+// Split ordinary-unit recipient events from commander self-order rows.
+// command-events.csv.gz: 51,611 ordinary-unit recipient events only.
+// commander-order-events.csv.gz: 1,357 commander self-order recipient rows.
+const ordinaryRecipientRows = allRecipient.filter((e) => e.latencyEligible);
+const commanderRecipientRows = allRecipient.filter((e) => !e.latencyEligible);
+writeCsv(path.join(ANALYSIS, '_command-events.tmp.csv'), eventHeaders, ordinaryRecipientRows);
 gzipFile(path.join(ANALYSIS, '_command-events.tmp.csv'), path.join(ANALYSIS, 'command-events.csv.gz'));
+writeCsv(path.join(ANALYSIS, '_commander-order-events.tmp.csv'), eventHeaders, commanderRecipientRows);
+gzipFile(path.join(ANALYSIS, '_commander-order-events.tmp.csv'), path.join(ANALYSIS, 'commander-order-events.csv.gz'));
 const commandHeaders = Object.keys(allCommands[0]);
 writeCsv(path.join(ANALYSIS, '_commands.tmp.csv'), commandHeaders, allCommands);
 gzipFile(path.join(ANALYSIS, '_commands.tmp.csv'), path.join(ANALYSIS, 'commands.csv.gz'));
@@ -245,7 +289,8 @@ const completedDurations = allRecipient.filter((e) => e.durationToNextEffectiveS
 const censoredDur = allRecipient.filter((e) => e.durationRightCensored === true);
 const durByType = TYPE_ORDER.map((type) => ({ type, ...summarize(allRecipient.filter((e) => e.recipientType === type && e.durationToNextEffectiveSec !== null).map((e) => e.durationToNextEffectiveSec)) }));
 const durByAction = Object.keys(countMap(allRecipient, (e) => e.action)).sort().map((action) => ({ action, ...summarize(allRecipient.filter((e) => e.action === action && e.durationToNextEffectiveSec !== null).map((e) => e.durationToNextEffectiveSec)), censored: allRecipient.filter((e) => e.action === action && e.durationRightCensored).length }));
-for (const x of [...durByType, ...durByAction]) writeCsv(path.join(ANALYSIS, 'duration-by-' + (x.type ? 'type' : 'action') + '.csv'), Object.keys(x), [x]);
+writeCsv(path.join(ANALYSIS, 'duration-by-type.csv'), Object.keys(durByType[0]), durByType);
+writeCsv(path.join(ANALYSIS, 'duration-by-action.csv'), Object.keys(durByAction[0]), durByAction);
 const stateEffectByAction = {};
 for (const action of Object.keys(countMap(combatCommands, (c) => c.action))) {
   const cc = combatCommands.filter((c) => c.action === action), ee = unitEvents.filter((e) => e.action === action);
@@ -259,22 +304,29 @@ for (const action of Object.keys(countMap(combatCommands, (c) => c.action))) {
   };
 }
 const summary = {
-  schema: 'd011-command-analysis/1', generatedAt: new Date().toISOString(),
+  schema: 'd011-command-analysis/2-revised', generatedAt: new Date().toISOString(),
   counts: {
     acceptedCommands: allCommands.length, unitCommandsLatencyEligible: combatCommands.length, commanderSelfOrders: commanderCommands.length,
     allRecipientRowsIncludingCommanderSelf: allRecipient.length, actualUnitRecipientEvents: unitEvents.length,
+    commandEventsCsvRowsOrdinaryUnitOnly: ordinaryRecipientRows.length, commanderOrderEventsCsvRows: commanderRecipientRows.length,
     byCommandType: countMap(allCommands, (c) => c.commandType), byAction: countMap(allCommands, (c) => c.action),
     rejectedBatches: matchRows.reduce((s, m) => s + m.rejectedBatches, 0), rejectedCommands: matchRows.reduce((s, m) => s + m.rejectedCommands, 0), runtimeErrors: matchRows.reduce((s, m) => s + m.errors, 0),
     commandsWithAnyRecipient: combatCommands.filter((c) => c.actualRecipients > 0).length,
     appliedCommands: combatCommands.filter((c) => c.applied).length,
   },
   classificationRules: {
-    compared: 'previousEffectiveOrder[unit] immediately before apply versus newEffectiveOrder[unit] immediately after apply (orderFor resolution); bookkeeping fields version/issuedAt/source/agentId/unitIds ignored as semantically derived/not intent.',
-    order: ['initial_order(no previous)', 'action_changed', 'target_unit_changed', 'tracking_same_unit_moved(same unitId, x/z changed)', 'target_selector_changed(same x/z, priority/type/radius changed)', 'target_point_changed(x/z changed)', 'formation_context_changed(order.formation changed)', 'direction_context_changed(order.direction changed)', 'other_parameter_changed', 'repeat_same_intent(all compared fields equal)'],
+    compared: 'previousEffectiveOrder[unit] immediately before apply versus newEffectiveOrder[unit] immediately after apply (orderFor resolution); the first accepted external unit order of each unit is first_external_order (its before-state is the default hold, not an earlier external command). All remaining comparisons are between two adjacent accepted external commands. Bookkeeping fields version/issuedAt/source/agentId/unitIds ignored as semantically derived/not intent.',
+    order: ['first_external_order(default to first external command; excluded from adjacent-external transitions)', 'action_changed', 'target_unit_changed', 'tracking_same_unit_moved(same unitId, x/z changed)', 'target_selector_changed(same x/z, priority/type/radius changed)', 'target_point_changed(x/z changed)', 'formation_context_changed(order.formation changed)', 'direction_context_changed(order.direction changed)', 'other_parameter_changed', 'repeat_same_intent(all compared fields equal)'],
     publicIntentRepeat: 'same action and exact same target payload as previous effective order, regardless of derived direction/formation context; includes repeat_same_intent and derived-context-only changes',
     warning: 'A repeat is semantically identical at issue time, not behavior-neutral: every accepted unit order gets a fresh orderVersion and several actions rewrite homes immediately.',
   },
   commandClassCounts: { recipientEventEqual: classSummary(unitEvents), commandEqual: classSummary(combatCommands.map((c) => ({ transitionClass: c.commandClass, publicIntentRepeat: PUBLIC_REPEAT.has(c.commandClass), strictRepeat: c.commandClass === 'repeat_same_intent' }))), mixedCommands: combatCommands.filter((c) => c.commandClass === 'mixed').length, commandCountsRaw: countMap(combatCommands, (c) => c.commandClass) },
+  adjacentExternalTransitions: {
+    totalPairs: unitEvents.filter((e) => e.transitionClass !== 'first_external_order').length,
+    firstExternalEvents: unitEvents.filter((e) => e.transitionClass === 'first_external_order').length,
+    counts: classSummary(unitEvents.filter((e) => e.transitionClass !== 'first_external_order')),
+    note: 'TransitionClass on a recipient event B describes A→B relative to the immediately preceding accepted external unit order A. The first external order (default→external) is kept separately and is never called an action change between two external commands.',
+  },
   commanderSelfOrders: { count: commanderCommands.length, byAction: countMap(commanderCommands, (c) => c.action), note: 'kept separate from unit-order delay statistics; no commanderToRecipient latency is defined for this row class' },
   overwrittenSameTick: {
     recipientEvents: unitEvents.filter((e) => e.overwrittenSameTick).length, recipientEventsDenominator: unitEvents.length, recipientEventShare: ratio(unitEvents.filter((e) => e.overwrittenSameTick).length, unitEvents.length),
@@ -289,11 +341,13 @@ const summary = {
     gapsDenominator: intervalCompleted.length, byType: TYPE_ORDER.map((type) => ({ type, ...summarize(intervalCompleted.filter((x) => x.recipientType === type).map((x) => x.updateIntervalSec)) })),
     byAgent: ['apex','minimax','muse'].map((agent) => ({ agent, ...summarize(intervalCompleted.filter((x) => x.agentKey === agent).map((x) => x.updateIntervalSec)) })),
     rightCensoredEventsWithoutNextEffectiveChange: censoredDur.length,
+    intervalConstruction: 'Each row in intervalCompleted is the earlier event A with its following same-unit B; intervalSec=(B.tick-A.tick)/30. Raw recipient rows carry durationFromPreviousEffectiveSec on B and durationToNextEffectiveSec on A separately. First external event has no previous interval; last event has no next interval.',
   },
   durationToNextEffectiveChangeSec: {
     completed: summarize(completedDurations), censoredCount: censoredDur.length, completedCount: completedDurations.length,
     note: 'completed gaps only: accepted event that became effective at that tick, to the next effective-order change for the same unit; right-censored at death/terminal excluded from quantiles and reported separately.',
     byType: durByType, byAction: durByAction,
+    censoredByReason: countMap(censoredDur, (e) => e.censoredReason),
   },
   farDistanceExposureByType: TYPE_ORDER.map((type) => { const ee = unitEvents.filter((e) => e.recipientType === type); const ds = ee.map((e) => e.distance); return { type, events: ee.length, commands: countMap(combatCommands.filter((c) => c.actualRecipientIds.some((id) => c.recipientTypes[id] === type)), () => type)[type] || 0, distance: summarize(ds), shareGe45m: ratio(ds.filter((d) => d >= 45).length, ds.length), shareGe65m: ratio(ds.filter((d) => d >= 65).length, ds.length), shareGe85m: ratio(ds.filter((d) => d >= 85).length, ds.length), bins: distanceBins(ds) }; }),
   byAgent: ['apex','minimax','muse'].map((agent) => ({ agent, acceptedCommands: allCommands.filter((c) => c.agentKey === agent).length, unitOrders: combatCommands.filter((c) => c.agentKey === agent).length, recipientEvents: unitEvents.filter((e) => e.agentKey === agent).length, distance: summarize(unitEvents.filter((e) => e.agentKey === agent).map((e) => e.distance)), commandClasses: classSummary(unitEvents.filter((e) => e.agentKey === agent)) })),

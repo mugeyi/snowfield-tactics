@@ -1,6 +1,6 @@
 {
   "schema": "d011-position-analysis/1",
-  "generatedAt": "2026-12-15T05:05:26.885Z",
+  "generatedAt": "2026-12-15T10:29:13.308Z",
   "definitions": {
     "commander2D": "Commander self position (x,z) in raw world coordinates. Raw telemetry/CSV preserve x,z without rotation.",
     "ownPerspective": "For own-side visualizations only: ownX=x, ownZ=z for player; ownX=-x, ownZ=-z for enemy (180-degree rotation). +z is toward own side; plots place +z at bottom. Raw CSV stays world coordinates.",
