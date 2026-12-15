@@ -58,9 +58,9 @@ A strategy is a single zero-import `.mjs` file exporting `meta` and a synchronou
 | `reports/` | Tournament and iteration evaluation reports |
 | `management/` | Project-management handover archive: current independent-review snapshot, history and update rules ([README](management/README.md)) |
 | `original/` | Original local project (review snapshot, branch `feature/m8-v2-commander-control`) — the Windows/server version the web port derives from; mechanics/numbers have since evolved in `docs/` |
-| `stages/` | Accepted A/B/C/D1 archive (`stages/README.md`) and the D2.1 report, release notes, tests and evidence (`stages/D2.1/README.md`); large D1 raw traces are in one ZIP |
+| `stages/` | Accepted A/B/C/D1 archive (`stages/README.md`), D2.1 release records (`stages/D2.1/README.md`) and D2.2 report/release notes/tests/evidence (`stages/D2.2/README.md`); large D1 raw traces are in one ZIP |
 
-**Stable baselines:** [`STABLE_BASELINES.md`](STABLE_BASELINES.md) lists the preserved A/B/C/D1 baseline `stable-2026-12-15-b-c-d1` and the current D2.1 release `stable-2026-12-15-d2.1` (accepted M-01 lancer cooldown fix plus web battle-record rules-identity guard). D2.1 keeps old-rule results separate. Current issue status: [`ISSUES.md`](ISSUES.md) (M-01 closed).
+**Stable baselines:** [`STABLE_BASELINES.md`](STABLE_BASELINES.md) lists the preserved A/B/C/D1 baseline `stable-2026-12-15-b-c-d1`, D2.1 release `stable-2026-12-15-d2.1`, and current D2.2 release `stable-2026-12-15-d2.2` (accepted M-02 simultaneous army-wipe draw fix). Results and battle records across rule versions stay separate. Current issue status: [`ISSUES.md`](ISSUES.md) (M-01 and M-02 closed).
 
 **Project management:** [`management/README.md`](management/README.md) indexes the independent-review handover and its long-term archive; [`management/CURRENT_HANDOVER.md`](management/CURRENT_HANDOVER.md) is the current handover at the D2.1 stable node. Recommendations in the handover are not development authorization.
 

@@ -1,0 +1,13 @@
+{"rules":"d2.2-m02","engineVersion":"d2.2","baselineTag":"stable-2026-12-15-d2.1","baselineCommit":"372464d44d79b10063b34bed84492c021f0d6bf1","evaluatorVersion":"1.2.0","resultSchema":"snowfield-eval-result/1"}
+{
+  "game": "2e9d39dfbe93defa19c680b74c5e08cd97c2980a9d258d844d6296e97954167e",
+  "evaluator": "22f1bd3fdfaa5a0bab516d205bde233efc17e79ed79bcf562fead0bc2ceab3fd",
+  "index": "581c258418e05be0389df51725bf8da3ef3f8cc83e2ec153a690ded25eb8dd54",
+  "compat": "9bb3474c18c8d5c580d96f6509f41eb7d5d571b0c34a49a44c20d075e1f52522",
+  "loader": "f0ed73da715c58cd111a89d14691594b8870ecf03afbd06bf76bab9de519e112",
+  "newFixtures": "e3833224fce1c90e4e7279756deeb8dc032c48dbbc392ccc579af6067c268c04",
+  "newReference": "39042df7ee4c1f14e54b2e4ceea5d555cb64f787dfbffa0cfb419dbd13efef8e",
+  "oldD21Trace": "03f2bfad408a2f36b60ea900259a2f3f20b311e239a6859c2e10e0c042908855",
+  "oldD21Ref": "fdea27ea489439f9f2c62cceaf2fbf9739717daaf328081506c3bceec9feba42",
+  "oldConflictFixture": "390a5d05e2a9d757c23c153d5a77b632b009e700ace68488cda3a499656d64c1"
+}

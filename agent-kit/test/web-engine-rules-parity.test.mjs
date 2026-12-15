@@ -50,3 +50,10 @@ test('D2.2 both terminal functions add the neutral mutual-wipe draw before singl
     assert.ok(bothCommanders >= 0 && bothCommanders < onlyPlayerCommander && onlyPlayerCommander < onlyEnemyCommander && onlyEnemyCommander < combined && combined < enemyWin && enemyWin < playerLoss, `${label} terminal priority order`);
   }
 });
+
+test('D2.2 English translation dictionary covers the mutual-wipe terminal reason verbatim', () => {
+  const zh = '两军士卒尽没，双方主帅各自收兵，此战不分胜负。';
+  const en = 'Both armies are wiped out. Both Commanders withdraw, and the battle ends in a draw.';
+  assert.ok(web.includes(`"${zh}":"${en}",`));
+  assert.equal(functionText(web, 'checkBattleEnd').includes(`endBattle("draw","${zh}")`), true);
+});

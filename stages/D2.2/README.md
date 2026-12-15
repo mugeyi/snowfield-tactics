@@ -1,9 +1,12 @@
 # D2.2 证据索引 — M-02 双方普通部队同时全灭
 
-状态：**开发完成、待独立评审**。独立开发分支 `feature/d2.2-mutual-elimination`，
-基于包含管理归档的 `main@bc8c967c808a59f0b454db5e31ad2763cadf66d0`；战斗行为对照基线为 D2.1
-稳定标签 `stable-2026-12-15-d2.1`（`372464d44d79b10063b34bed84492c021f0d6bf1`）。
-**未合并 main、未创建 D2.2 稳定标签；正式稳定版本仍是 D2.1。**
+状态：**已通过独立评审并正式发布为 `stable-2026-12-15-d2.2`**。验收提交
+`c17615edab959a2d4ecf9d16ba1b46b1bfe301e0`，独立评审结论“通过（Accepted for release）”、
+阻塞问题0；项目负责人明确批准发布。唯一非阻塞英文翻译遗漏已在发布收尾补齐（见
+[RELEASE_NOTES.md](RELEASE_NOTES.md)）。开发分支 `feature/d2.2-mutual-elimination`，
+基于 `main@bc8c967c808a59f0b454db5e31ad2763cadf66d0`；战斗行为对照/来源基线是 D2.1
+稳定标签 `stable-2026-12-15-d2.1`（`372464d44d79b10063b34bed84492c021f0d6bf1`），
+**不改写为 D2.2 发布标签**。
 
 ## 文档
 
@@ -11,6 +14,7 @@
 |---|---|
 | [REPORT.md](REPORT.md) | D2.2 开发报告：根因、修复、测试、前后对照、身份、浏览器验证、限制 |
 | [M02_RULE_CHANGE.md](M02_RULE_CHANGE.md) | M-02 规则定义、完整 tick 语义、终局优先级和最小代码变更 |
+| [RELEASE_NOTES.md](RELEASE_NOTES.md) | D2.2 正式发布说明：验收入口、负责人批准、版本冻结、翻译补齐、发布检查与证据 |
 | [MANIFEST.sha256](MANIFEST.sha256) | `stages/D2.2/` 证据文件的 SHA-256 清单（自身除外） |
 
 ## 原始与派生证据
@@ -26,12 +30,16 @@
 | [`raw/before/non-m02-d2.1.json`](raw/before/non-m02-d2.1.json)、[`raw/after/non-m02-d2.2.json`](raw/after/non-m02-d2.2.json) | 3 个已有确定性非 M-02 场景各重复2次的前后完整结果；行为摘要相同、重复摘要相同、版本化 resultDigest 不同。 |
 | [`analysis/evidence-summary.json`](analysis/evidence-summary.json) | 上述对照的紧凑机器可读摘要（M-02 字段前后对照、镜像摘要、非 M-02 行为摘要/resultDigest 对比）。 |
 | [`analysis/source-identities.json`](analysis/source-identities.json) | D2.2 变更源码/测试/fixture/当前文档与保留历史文件的 canonical-LF SHA-256。 |
-| [`test-output/full-npm-test.log`](test-output/full-npm-test.log) | 最终 `cd agent-kit && npm test`：**43 tests, 43 pass, 0 fail**。 |
+| [`test-output/full-npm-test.log`](test-output/full-npm-test.log) | D2.2 验收时完整 `npm test`：**43 tests, 43 pass, 0 fail**。 |
+| [`release-evidence/full-npm-test.log`](release-evidence/full-npm-test.log) | 发布收尾（补齐英文翻译并添加1项翻译覆盖测试后）完整 `npm test`：**44/44**。 |
+| [`release-evidence/translation-check-results.json`](release-evidence/translation-check-results.json) | 发布收尾的真实 Chrome 中英文切换检查：6/6，通过结果页与 review 的英文同灭原因显示，并验证切回中文；3张截图、0浏览器错误。 |
+| [`release-evidence/`](release-evidence) | 发布检查日志：翻译检查原始 JSON、中/英文结果截图、全量测试日志、Chrome stderr。 |
 | [`test-output/new-m02-tests.log`](test-output/new-m02-tests.log) | 新增 M-02、历史证据保护、D2.2 版本身份与网页/无头 parity 的定向测试输出。 |
 | [`test-output/cli-smoke.log`](test-output/cli-smoke.log) | `tools/run-match.mjs` 实际输出显示 `snowfield-tick-exact v1.2.0`。 |
 | [`browser-smoke/browser-smoke-results.json`](browser-smoke/browser-smoke-results.json) | Chrome 159 headless (CDP、临时 profile) 真实浏览器结果：**32/32 checks**，四类捕获错误数组均为空；步骤明细与截图索引。 |
 | [`browser-smoke/`](browser-smoke) | 9 张 PNG 截图、结果 JSON、运行输出与 Chrome stderr（含 `08-m02-draw-result.png`、`09-m02-draw-review.png`）。 |
-| [`scripts/browser_smoke.mjs`](scripts/browser_smoke.mjs) | 可复现浏览器冒烟，含受控 M-02 浏览器场景与正常 D2.2 战录重演。 |
+| [`scripts/browser_smoke.mjs`](scripts/browser_smoke.mjs) | 可复现浏览器冒烟，含受控 M-02 浏览器场景与正常 D2.2 战录重演（重跑请传独立输出目录，避免覆盖验收证据）。 |
+| [`scripts/release_translation_check.mjs`](scripts/release_translation_check.mjs) | 发布收尾的中英文切换/同灭原因显示检查，仅写入 `release-evidence/`。 |
 | [`scripts/repro_m02.mjs`](scripts/repro_m02.mjs)、[`scripts/non_m02_regression.mjs`](scripts/non_m02_regression.mjs)、[`scripts/summarize_evidence.mjs`](scripts/summarize_evidence.mjs)、[`scripts/hash_sources.mjs`](scripts/hash_sources.mjs) | 生成原始证据、前后回归摘要和哈希的脚本。改动前 raw 文件在修改代码前生成，之后未重写。 |
 | [`scripts/verify_manifest.mjs`](scripts/verify_manifest.mjs) | `node stages/D2.2/scripts/verify_manifest.mjs` 校验本目录 manifest。 |
 
@@ -61,9 +69,11 @@ cd agent-kit && npm test
 # 修复后 M-02 完整 evaluator JSON（请给临时输出路径，避免覆盖已归档 raw）
 node stages/D2.2/scripts/repro_m02.mjs <result.json> <observations.json> [mirrored.json]
 
-# 必要浏览器冒烟（本机 Chrome；输出至 stages/D2.2/browser-smoke）
-node stages/D2.2/scripts/browser_smoke.mjs
+# 发布收尾翻译检查（只写 release-evidence，不改验收冒烟证据）
+node stages/D2.2/scripts/release_translation_check.mjs
+# 重新运行验收冒烟时请另给输出目录，避免覆盖已验收 browser-smoke
+node stages/D2.2/scripts/browser_smoke.mjs <另一个输出目录>
 node stages/D2.2/scripts/verify_manifest.mjs
 ```
 
-**停止位置：D2.2 待独立评审；未合并 main，未创建 D2.2 稳定标签，未启动后续阶段。**
+**停止位置：D2.2 已正式发布；M-01、M-02 关闭；未启动 D2.3。**

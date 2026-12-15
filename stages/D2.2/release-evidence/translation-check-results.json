@@ -1,0 +1,132 @@
+{
+  "startedAt": "2026-12-15T03:55:38.542Z",
+  "checks": [
+    {
+      "name": "controlled mutual-wipe scenario starts",
+      "pass": true,
+      "detail": {
+        "phase": "battle",
+        "tick": 0
+      }
+    },
+    {
+      "name": "Chinese mutual-wipe result displays original phrase",
+      "pass": true,
+      "detail": {
+        "lang": "zh-CN",
+        "title": "和",
+        "subtitle": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "controllers": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+        "resultVisible": true,
+        "reviewSubtitle": "伤害账本、决策日志与生命曲线对齐到同一条时间线，用来回答为什么赢、为什么输。",
+        "reviewOpen": false
+      }
+    },
+    {
+      "name": "English toggle translates the mutual-wipe result phrase exactly",
+      "pass": true,
+      "detail": {
+        "lang": "en",
+        "title": "Draw",
+        "subtitle": "Both armies are wiped out. Both Commanders withdraw, and the battle ends in a draw.",
+        "controllers": "Blue Manual · Red Manual · Draw",
+        "resultVisible": true,
+        "reviewSubtitle": "Damage ledger, decision log and HP curves aligned on one timeline — why you won, why you lost.",
+        "reviewOpen": false
+      }
+    },
+    {
+      "name": "English mutual-wipe review contains the translated phrase",
+      "pass": true,
+      "detail": {
+        "lang": "en",
+        "title": "Draw",
+        "subtitle": "Both armies are wiped out. Both Commanders withdraw, and the battle ends in a draw.",
+        "controllers": "Blue Manual · Red Manual · Draw",
+        "resultVisible": true,
+        "reviewSubtitle": "平局 · Blue Manual指挥 vs Red Manual指挥 · Seed 12345 · Duration 00:00 · D2.2 规则 · d2.2-m02. Both armies are wiped out. Both Commanders withdraw, and the battle ends in a draw.",
+        "reviewOpen": true
+      }
+    },
+    {
+      "name": "toggle back restores original Chinese mutual-wipe phrase",
+      "pass": true,
+      "detail": {
+        "lang": "zh-CN",
+        "title": "和",
+        "subtitle": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "controllers": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+        "resultVisible": true,
+        "reviewSubtitle": "平局 · 蓝方 手动指挥 vs 红方 手动指挥 · 种子 12345 · 用时 00:00 · D2.2 规则 · d2.2-m02。两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+        "reviewOpen": true
+      }
+    },
+    {
+      "name": "no browser errors in translation check",
+      "pass": true,
+      "detail": {
+        "exceptions": [],
+        "consoleErrors": [],
+        "logErrors": [],
+        "networkFailures": []
+      }
+    }
+  ],
+  "browser": {
+    "Browser": "Chrome/159.0.8154.58",
+    "File-Path-Style": "windows",
+    "Protocol-Version": "1.3",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "V8-Version": "15.9.128.52",
+    "WebKit-Version": "537.36 (@dddaafb376caed960222ec039fe068737c3bb2db)",
+    "webSocketDebuggerUrl": "ws://127.0.0.1:53848/devtools/browser/d44f4dc7-21db-41c7-a163-5c3a96af1008"
+  },
+  "chinese": {
+    "lang": "zh-CN",
+    "title": "和",
+    "subtitle": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+    "controllers": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+    "resultVisible": true,
+    "reviewSubtitle": "伤害账本、决策日志与生命曲线对齐到同一条时间线，用来回答为什么赢、为什么输。",
+    "reviewOpen": false
+  },
+  "screenshots": [
+    "zh-m02-draw-result.png",
+    "en-m02-draw-result.png",
+    "en-m02-draw-review.png"
+  ],
+  "english": {
+    "lang": "en",
+    "title": "Draw",
+    "subtitle": "Both armies are wiped out. Both Commanders withdraw, and the battle ends in a draw.",
+    "controllers": "Blue Manual · Red Manual · Draw",
+    "resultVisible": true,
+    "reviewSubtitle": "Damage ledger, decision log and HP curves aligned on one timeline — why you won, why you lost.",
+    "reviewOpen": false
+  },
+  "englishReview": {
+    "lang": "en",
+    "title": "Draw",
+    "subtitle": "Both armies are wiped out. Both Commanders withdraw, and the battle ends in a draw.",
+    "controllers": "Blue Manual · Red Manual · Draw",
+    "resultVisible": true,
+    "reviewSubtitle": "平局 · Blue Manual指挥 vs Red Manual指挥 · Seed 12345 · Duration 00:00 · D2.2 规则 · d2.2-m02. Both armies are wiped out. Both Commanders withdraw, and the battle ends in a draw.",
+    "reviewOpen": true
+  },
+  "chineseAgain": {
+    "lang": "zh-CN",
+    "title": "和",
+    "subtitle": "两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+    "controllers": "蓝方 手动指挥 · 红方 手动指挥 · 平局",
+    "resultVisible": true,
+    "reviewSubtitle": "平局 · 蓝方 手动指挥 vs 红方 手动指挥 · 种子 12345 · 用时 00:00 · D2.2 规则 · d2.2-m02。两军士卒尽没，双方主帅各自收兵，此战不分胜负。",
+    "reviewOpen": true
+  },
+  "browserErrors": {
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": [],
+    "networkFailures": []
+  },
+  "finishedAt": "2026-12-15T03:55:45.823Z"
+}

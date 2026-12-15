@@ -2,9 +2,9 @@
 
 本文件是 `snowfield-tick-exact` 的使用说明。B 阶段只改评测和记录方式，不修改
 战斗规则、数值、Agent V1/V2 协议语义或历史成绩；之后的规则修订分别记录。
-当前 D2.2 开发分支（M-02，待独立评审）的规则和身份见
+当前 D2.2 正式发布（M-02，`stable-2026-12-15-d2.2`）的规则和身份见
 [`RULES_IDENTITY.md`](RULES_IDENTITY.md)；D2.1 M-01 的报告和证据保留在
-`stages/D2.1/`，D2.2 的报告和证据在 `stages/D2.2/`。
+`stages/D2.1/`，D2.2 的报告、发布说明和证据在 `stages/D2.2/`。
 
 当前默认 CLI：
 
@@ -12,15 +12,16 @@
 - `tools/evaluate.mjs`
 
 两者都使用 `sim/evaluator.mjs`，评测器标识为
-`snowfield-tick-exact`、D2.2 开发版本 `1.2.0`，结果 schema 为
+`snowfield-tick-exact`、D2.2 发布版本 `1.2.0`，结果 schema 为
 `snowfield-eval-result/1`。
 `sim/harness.mjs` 仍是旧帧驱动评测器（`legacy-frame-harness`），保留在仓库中，
 但不再是这两个工具的实现。
 
-当前 D2.2 开发分支的规则身份为 `rules.version: d2.2-m02`、
+当前 D2.2 正式发布的规则身份为 `rules.version: d2.2-m02`、
 `rules.engineVersion: d2.2`、`rules.baselineTag: stable-2026-12-15-d2.1`、
 `rules.baselineCommit: 372464d44d79b10063b34bed84492c021f0d6bf1`。
-D2.1 正式稳定基线仍是 `stable-2026-12-15-d2.1`；更早的
+D2.2 正式稳定基线是 `stable-2026-12-15-d2.2`；D2.2 的规则来源基线为
+`stable-2026-12-15-d2.1`；更早的
 `stable-2026-12-15-b-c-d1`（`snowfield-tick-exact` v1.0.0、原 `rules.engineSha256`）
 也保留。各身份轴和旧/新规则不可混用的说明见 [`RULES_IDENTITY.md`](RULES_IDENTITY.md)。
 
@@ -352,8 +353,8 @@ node tools/evaluate.mjs strategies/template-agent.mjs 10 10000
 ## 9. B 阶段当时没有修复、后续状态
 
 - 枪骑 `chargeCooldown` 在同一 tick 的双重递减：已由 D2.1（M-01，`d2.1-m01`）修复并正式发布；
-- 双方非主帅部队同时全灭时，引擎与旧 evaluator 胜者判定不一致：D2.2（M-02，`d2.2-m02`）已开发，
-  待独立评审；见本文 §3 与 `stages/D2.2/`；
+- 双方非主帅部队同时全灭时，引擎与旧 evaluator 胜者判定不一致：已由 D2.2（M-02，`d2.2-m02`）
+  修复并正式发布；见本文 §3 与 `stages/D2.2/`；
 - V2 `prioritize` 静默丢弃 `x`/`z`/`radius` 等字段；
 - 首次 Agent 决策时刻（仍为 tick 1，之后每 36 tick）；
 - 其他规则/数值/阵容成本/平衡，以及全历史联赛重跑（属于 C 或以后）。

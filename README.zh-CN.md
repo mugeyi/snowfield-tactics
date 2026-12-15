@@ -58,9 +58,9 @@ node tools/evaluate.mjs strategies/template-agent.mjs 10 20000
 | `reports/` | 循环赛与迭代评测报告 |
 | `management/` | 项目管理归档：现行独立评审交接稿、历史快照与更新规范（[README](management/README.md)） |
 | `original/` | 本地原版工程（评审快照，分支 `feature/m8-v2-commander-control`）——网页版的来源；机制数值此后已在 `docs/` 演进 |
-| `stages/` | 已验收的 A/B/C/D1 归档（见 `stages/README.md`）及 D2.1 报告、发布说明、测试与证据（见 `stages/D2.1/README.md`）；D1 大型原始轨迹为一个 ZIP |
+| `stages/` | 已验收的 A/B/C/D1 归档（见 `stages/README.md`）、D2.1 发布记录（见 `stages/D2.1/README.md`）及 D2.2 报告/发布说明/测试与证据（见 `stages/D2.2/README.md`）；D1 大型原始轨迹为一个 ZIP |
 
-**稳定基线：** [`STABLE_BASELINES.md`](STABLE_BASELINES.md) 列出保留的 A/B/C/D1 基线 `stable-2026-12-15-b-c-d1` 与当前 D2.1 正式发布 `stable-2026-12-15-d2.1`（已验收的 M-01 枪骑冷却修复及网页战录规则身份保护）。D2.1 的旧规则成绩不混入新基线。当前问题状态见 [`ISSUES.md`](ISSUES.md)（M-01 已关闭）。
+**稳定基线：** [`STABLE_BASELINES.md`](STABLE_BASELINES.md) 列出保留的 A/B/C/D1 基线 `stable-2026-12-15-b-c-d1`、D2.1 发布 `stable-2026-12-15-d2.1` 与当前 D2.2 正式发布 `stable-2026-12-15-d2.2`（已验收的 M-02 双方普通部队同时全灭判平修复）。不同规则版本的赛果与战录不混排。当前问题状态见 [`ISSUES.md`](ISSUES.md)（M-01、M-02 已关闭）。
 
 **项目管理文档：** [`management/README.md`](management/README.md) 是独立评审交接与长期管理归档的索引；当前版本见 [`management/CURRENT_HANDOVER.md`](management/CURRENT_HANDOVER.md)（D2.1 正式发布后）。交接文档中的建议不构成开发授权。
 
